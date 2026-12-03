@@ -5,6 +5,32 @@ function element(tag, text = '', className = '') {
   return node;
 }
 
+function wireframeBlocks(kind, count) {
+  const block = element('span', '', 'report-wireframe__blocks report-wireframe__blocks--' + kind);
+  block.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < count; index++) block.append(element('span'));
+  return block;
+}
+
+function reportWireframeArea({ label, items, layout }, refined) {
+  const area = element('li');
+  area.dataset.layout = layout;
+  const details = element('ul');
+  details.setAttribute('role', 'list');
+  for (const text of items) details.append(element('li', text));
+
+  const main = details.firstElementChild;
+  if (layout === 'metrics') main.append(wireframeBlocks('metrics', refined ? 2 : 3));
+  if (layout === 'focus') {
+    main.append(wireframeBlocks('priority', 2));
+    details.lastElementChild.append(wireframeBlocks(refined ? 'summary' : 'status', refined ? 1 : 3));
+  }
+  if (layout === 'expanded') main.append(wireframeBlocks('evidence', 4));
+  if (layout === 'progressive') main.append(wireframeBlocks('path', 3));
+  area.append(element('strong', label), details);
+  return area;
+}
+
 class ReportHierarchyFigure extends HTMLElement {
   connectedCallback() {
     if (this.firstChild) return;
@@ -16,24 +42,14 @@ class ReportHierarchyFigure extends HTMLElement {
 
     for (const { name, areas, annotation } of states) {
       const specimen = element('div', '', 'report-wireframe');
+      const refined = areas.some(area => area.layout === 'progressive');
+      const sheet = element('div', '', 'report-wireframe__sheet');
+      sheet.dataset.model = refined ? 'refined' : 'prior';
       const structure = element('ol', '', 'report-wireframe__areas');
       structure.setAttribute('role', 'list');
-      for (const { label, items, layout } of areas) {
-        const area = element('li');
-        area.dataset.layout = layout;
-        const details = element('ul');
-        details.setAttribute('role', 'list');
-        for (const text of items) details.append(element('li', text));
-        area.append(element('strong', label), details);
-        if (layout === 'metrics') {
-          const metrics = element('span', '', 'report-wireframe__metrics');
-          metrics.setAttribute('aria-hidden', 'true');
-          metrics.append(element('span'), element('span'), element('span'));
-          area.append(metrics);
-        }
-        structure.append(area);
-      }
-      specimen.append(element('h4', name), structure, element('p', annotation));
+      for (const area of areas) structure.append(reportWireframeArea(area, refined));
+      sheet.append(wireframeBlocks('masthead', 2), structure);
+      specimen.append(element('h4', name), sheet, element('p', annotation));
       comparison.append(specimen);
     }
     figure.append(heading, comparison, element('figcaption', caption));
