@@ -109,6 +109,66 @@
 }
 .ds-ecosystem__note { margin-block-start: 20px; }
 
+@media (min-width: 1101px) {
+  .case-scan > .deep-dive[open]:has(.ds-ecosystem) { border-color: transparent; }
+  .ds-ecosystem__architecture {
+    grid-template-columns: minmax(0,1fr);
+    gap: 20px;
+  }
+  .ds-ecosystem__scope,
+  .ds-ecosystem__map { grid-area: auto; }
+  .ds-ecosystem__scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 8px 12px;
+    border: 0;
+    background: var(--ds-tint);
+  }
+  .ds-ecosystem__scope strong { color: var(--ds-accent); }
+  .ds-ecosystem__scope p { margin: 0; }
+
+  .ds-ecosystem__branches {
+    --skills-gap: 22px;
+    grid-template-rows: auto auto;
+    row-gap: var(--skills-gap);
+  }
+  .ds-ecosystem__branches > li {
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: subgrid;
+  }
+  .ds-ecosystem__skills {
+    position: relative;
+    grid-row: 2;
+    justify-self: end;
+    inline-size: calc(300% + 4 * var(--ecosystem-inset));
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .ds-ecosystem__skills::before {
+    content: "";
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 83.333%;
+    block-size: var(--skills-gap);
+    border-inline-start: 1px dashed var(--ds-connector);
+  }
+  .ds-ecosystem__skills > strong,
+  .ds-ecosystem__skills > p {
+    display: block;
+    margin-inline-start: 66.667%;
+  }
+  .ds-ecosystem__skill-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px 24px;
+    margin-block-start: 12px;
+  }
+}
+
 @media (max-width: 760px) {
   .ds-ecosystem__architecture { grid-template-columns: minmax(0,1fr); }
   .ds-ecosystem__scope,

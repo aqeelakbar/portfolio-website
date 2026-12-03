@@ -241,11 +241,13 @@ function createEcosystemDiagram(block){
   branches.setAttribute('role','list');
   for(const environment of environments.items){
     const branch=document.createElement('li');
-    branch.append(
+    const summary=document.createElement('div');
+    summary.append(
       diagramText('strong',environment.label),
       diagramText('span',environment.status,'ds-ecosystem__status'),
       diagramText('p',environment.description)
     );
+    branch.append(summary);
     if(environment.skills){
       const skills=environment.skills;
       const examples=document.createElement('div');
