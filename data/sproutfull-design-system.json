@@ -1,9 +1,9 @@
 {
   "hero": {
-    "src": "/assets/sproutfull-design-system/overview.svg",
-    "alt": "Product Book, Playbook and Design System connect product intent, decision guidance and implementation. Captured montage pending publication approval.",
+    "src": "/assets/sproutfull-design-system/captures/montage.svg",
+    "alt": "Three captured extracts show a composed report, semantic typography and button states.",
     "width": 1200,
-    "height": 630
+    "height": 920
   },
   "summary": {
     "narrative": [
@@ -244,13 +244,25 @@
           "key": "brand",
           "label": "Brand expression",
           "alt": "Design System preview showing its brand expression palette and examples",
-          "caption": "Brand expression across editorial and marketing surfaces."
+          "caption": "Brand expression across editorial and marketing surfaces.",
+          "src": "/assets/sproutfull-design-system/captures/brand.jpg",
+          "detailSrc": "/assets/sproutfull-design-system/captures/brand-detail.jpg",
+          "width": 720,
+          "height": 592,
+          "detailWidth": 1772,
+          "detailHeight": 4866
         },
         {
           "key": "palette",
           "label": "Product palette",
           "alt": "Product swatches with primitive colour names and hexadecimal values",
-          "caption": "Product colours for interaction and status."
+          "caption": "Product colours for interaction and status.",
+          "src": "/assets/sproutfull-design-system/captures/palette.jpg",
+          "detailSrc": "/assets/sproutfull-design-system/captures/palette-detail.jpg",
+          "width": 720,
+          "height": 312,
+          "detailWidth": 1688,
+          "detailHeight": 1496
         }
       ],
       "layout": "responsive",
@@ -277,19 +289,37 @@
           "key": "type",
           "label": "Typography",
           "alt": "Semantic typography extract comparing display, extra-large heading and large heading roles",
-          "caption": "Semantic typography roles"
+          "caption": "Semantic typography roles",
+          "src": "/assets/sproutfull-design-system/captures/type.jpg",
+          "detailSrc": "/assets/sproutfull-design-system/captures/type-detail.jpg",
+          "width": 1400,
+          "height": 886,
+          "detailWidth": 1688,
+          "detailHeight": 3488
         },
         {
           "key": "spacing",
           "label": "Spacing",
           "alt": "Spacing scale with visual samples of the intervals",
-          "caption": "Spacing and density"
+          "caption": "Spacing and density",
+          "src": "/assets/sproutfull-design-system/captures/spacing.jpg",
+          "detailSrc": "/assets/sproutfull-design-system/captures/spacing-detail.jpg",
+          "width": 720,
+          "height": 614,
+          "detailWidth": 1772,
+          "detailHeight": 4118
         },
         {
           "key": "geometry",
           "label": "Geometry",
           "alt": "Card and raised-surface shadow specimens with different levels of elevation",
-          "caption": "Card and raised-surface elevation"
+          "caption": "Card and raised-surface elevation",
+          "src": "/assets/sproutfull-design-system/captures/geometry.jpg",
+          "detailSrc": "/assets/sproutfull-design-system/captures/geometry-detail.jpg",
+          "width": 720,
+          "height": 638,
+          "detailWidth": 1772,
+          "detailHeight": 2910
         }
       ],
       "layout": "lead",
@@ -440,13 +470,25 @@
           "key": "report",
           "label": "Composed report",
           "alt": "Report specimen with headline metrics, a priority insight and a supporting evidence sequence",
-          "caption": "Headline metrics above interpretation and supporting evidence. Enlarge to see the full specimen."
+          "caption": "Headline metrics above interpretation and supporting evidence. Enlarge to see the full specimen.",
+          "src": "/assets/sproutfull-design-system/captures/report.jpg",
+          "detailSrc": "/assets/sproutfull-design-system/captures/report-detail.jpg",
+          "width": 1400,
+          "height": 918,
+          "detailWidth": 1688,
+          "detailHeight": 2154
         },
         {
           "key": "mobile",
           "label": "Mobile",
           "alt": "Mobile report extract with the same three headline metrics stacked vertically",
-          "caption": "Narrow specimen. The same metrics stack vertically."
+          "caption": "Narrow specimen. The same metrics stack vertically.",
+          "src": "/assets/sproutfull-design-system/captures/mobile.jpg",
+          "detailSrc": "/assets/sproutfull-design-system/captures/mobile-detail.jpg",
+          "width": 562,
+          "height": 1246,
+          "detailWidth": 616,
+          "detailHeight": 4374
         }
       ],
       "layout": "responsive",
@@ -562,7 +604,12 @@
           "imageTitle": "Default",
           "alt": "Default card capture with the unchanged 400 t CO₂e headline metric and two supporting cards.",
           "caption": "Approximately 119 px per supporting card.",
-          "status": "Capture pending publication approval"
+          "src": "/assets/sproutfull-design-system/captures/density-default-cards.png",
+          "detailSrc": "/assets/sproutfull-design-system/captures/density-default-cards.png",
+          "width": 724,
+          "height": 790,
+          "detailWidth": 724,
+          "detailHeight": 790
         },
         {
           "key": "density-compact-cards",
@@ -570,7 +617,12 @@
           "imageTitle": "Compact",
           "alt": "Compact card capture with the unchanged 400 t CO₂e headline metric and two shorter supporting cards.",
           "caption": "Approximately 76 px per supporting card.",
-          "status": "Capture pending publication approval"
+          "src": "/assets/sproutfull-design-system/captures/density-compact-cards.png",
+          "detailSrc": "/assets/sproutfull-design-system/captures/density-compact-cards.png",
+          "width": 724,
+          "height": 619,
+          "detailWidth": 724,
+          "detailHeight": 619
         }
       ],
       "visual": "V04-D",
@@ -646,14 +698,24 @@
               "label": "Desktop comparison",
               "alt": "Matched default and compact metric cards at desktop width",
               "caption": "Current desktop demonstration using synthetic data.",
-              "status": "Capture pending publication approval"
+              "src": "/assets/sproutfull-design-system/captures/density-desktop-comparison.png",
+              "detailSrc": "/assets/sproutfull-design-system/captures/density-desktop-comparison.png",
+              "width": 4336,
+              "height": 1268,
+              "detailWidth": 4336,
+              "detailHeight": 1268
             },
             {
               "key": "density-narrow",
               "label": "Narrow comparison",
               "alt": "Matched default and compact metric cards at narrow width",
               "caption": "Current narrow demonstration using synthetic data.",
-              "status": "Capture pending publication approval"
+              "src": "/assets/sproutfull-design-system/captures/density-narrow-comparison.png",
+              "detailSrc": "/assets/sproutfull-design-system/captures/density-narrow-comparison.png",
+              "width": 1672,
+              "height": 1648,
+              "detailWidth": 1672,
+              "detailHeight": 1648
             }
           ]
         }
