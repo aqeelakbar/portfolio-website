@@ -225,6 +225,14 @@ sproutfull-contributor-demo {
 }
 
 @media (max-width: 900px) {
+  .snapshot-shift {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .snapshot-shift strong {
+    overflow-wrap: anywhere;
+  }
+
   .trust-model__head[role="row"] {
     display: grid;
     position: absolute;
