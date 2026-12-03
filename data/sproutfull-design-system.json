@@ -31,6 +31,10 @@
       [
         "Technology:",
         "React, TypeScript, Tailwind CSS and JSON design tokens"
+      ],
+      [
+        "Status:",
+        "In active development — foundations and reusable patterns implemented, with ongoing refinement."
       ]
     ],
     "blocks": [
@@ -1304,6 +1308,26 @@
         ]
       ],
       "caption": ""
+    },
+    {
+      "type": "h3",
+      "text": "An evolving design system"
+    },
+    {
+      "type": "p",
+      "text": "The design system is still a work in progress. While shared foundations and reusable patterns have been established, there is more work to be done."
+    },
+    {
+      "type": "p",
+      "text": "This includes refining the token architecture, reducing legacy styling, optimising component implementations and improving the consistency between documented patterns and their production equivalents."
+    },
+    {
+      "type": "p",
+      "text": "As the product evolves, I see opportunities to strengthen validation, improve accessibility coverage and better understand how people use and contribute to the system."
+    },
+    {
+      "type": "p",
+      "text": "For me, building a design system is as much about maintaining and questioning existing decisions as it is about introducing new ones."
     },
     {
       "type": "h3",
