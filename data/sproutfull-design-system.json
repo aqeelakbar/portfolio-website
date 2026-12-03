@@ -529,7 +529,8 @@
           "width": 2400,
           "height": 1250,
           "nativeResolution": true,
-          "alt": "Annotated button specimens show height, icon, label and spacing, with a matrix of appearance variants and interaction states."
+          "alt": "Annotated button specimens show height, icon, label and spacing, with a matrix of sizes and interaction states.",
+          "caption": "Annotated primary button specimens show three sizes, consistent geometry and five interaction states."
         }
       ]
     },
@@ -552,7 +553,7 @@
     {
       "type": "media-composition",
       "title": "Disclosure anatomy",
-      "caption": "Retrospective component artwork based on the React implementation. The expanded action label is corrected in this illustration. Browser accessibility was not verified for this artwork.",
+      "caption": "Retrospective component reconstruction illustrating the shared disclosure interaction and its React component contract.",
       "width": "expanded",
       "items": [
         {
@@ -770,7 +771,7 @@
     {
       "type": "media-composition",
       "title": "Metric card production contract",
-      "caption": "Source-derived illustration. The typography and surfaces are illustrative. The measured browser captures above provide the evidence for the comparison.",
+      "caption": "Source-derived illustration showing the standalone headline card and the default and compact supporting card treatments.",
       "width": "expanded",
       "items": [
         {
@@ -920,7 +921,8 @@
           "width": 2400,
           "height": 1600,
           "nativeResolution": true,
-          "alt": "Annotated reliability examples show assessment, caution and Not assessed states and how labels, explanations and tones communicate their meaning."
+          "alt": "Annotated reliability examples show assessment, caution and Not assessed states and how labels, explanations and tones communicate their meaning.",
+          "caption": "Annotated reliability specimens show how semantic tones, labels and supporting information communicate different assessment states across confidence, coverage and data quality."
         }
       ]
     },

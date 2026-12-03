@@ -355,7 +355,7 @@ function appendBlock(container,block,context){
     }
     const grid=document.createElement('div');grid.className='case-composition__grid'+(block.layout?' case-composition__grid--'+block.layout:'');
     block.items.forEach(item=>{
-      if(item.src){appendBlock(grid,{...item,type:'image'},context);return}
+      if(item.src){appendBlock(grid,{...item,type:'image'},item.nativeResolution?(block.title||context):context);return}
       const placeholder=document.createElement('div');placeholder.className='case-composition__placeholder';
       const label=document.createElement('strong');label.textContent=item.label;
       const status=document.createElement('span');status.textContent=item.status||'Capture pending publication approval';
@@ -435,7 +435,24 @@ function appendBlock(container,block,context){
     const img=document.createElement('img');img.src=block.src;img.alt=block.alt||('Visual supporting '+context);img.loading='lazy';img.decoding='async';
     if(block.width>0&&block.height>0){img.width=block.width;img.height=block.height}
     const captionText=block.caption||(slug!=='sproutfull'?block.alt:'');
-    if(!iconPattern.test(block.src)){const trigger=document.createElement('button');trigger.type='button';trigger.className='case-figure__trigger';trigger.setAttribute('aria-label','Enlarge project image: '+(block.alt||context));trigger.addEventListener('click',()=>openImageDialog({...block,label:'Project evidence',question:captionText||block.alt}));trigger.append(img);figure.append(trigger)}else figure.append(img);
+    if(!iconPattern.test(block.src)){
+      const trigger=document.createElement('button');
+      trigger.type='button';
+      trigger.className='case-figure__trigger';
+      trigger.append(img);
+      if(block.nativeResolution){
+        const label=document.createElement('span');
+        label.className='case-figure__enlarge';
+        label.textContent='Enlarge image';
+        trigger.setAttribute('aria-label',label.textContent+': '+context);
+        trigger.setAttribute('aria-haspopup','dialog');
+        trigger.append(label);
+      }else{
+        trigger.setAttribute('aria-label','Enlarge project image: '+(block.alt||context));
+      }
+      trigger.addEventListener('click',()=>openImageDialog({...block,label:'Project evidence',question:captionText||block.alt}));
+      figure.append(trigger);
+    }else figure.append(img);
     if(captionText||block.imageDisclosure){const caption=document.createElement('figcaption');caption.textContent=captionText;appendImageDisclosure(caption,block.imageDisclosure);figure.append(caption)}container.append(figure);return;
   }
   if(block.type==='embed'){
