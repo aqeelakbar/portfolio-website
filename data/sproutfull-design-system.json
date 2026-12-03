@@ -7,8 +7,8 @@
   },
   "summary": {
     "narrative": [
-      "I designed and built a design system for Sproutfull's sustainability platform, covering visual foundations, reusable components and reporting patterns.",
-      "As I began working with AI, I introduced shared product documentation, instructions and workflows to help preserve design decisions throughout development.",
+      "I designed and built a code-first design system for Sproutfull's sustainability platform, developing its visual foundations, design tokens, React components and reusable reporting patterns alongside the product.",
+      "As the system evolved, I introduced shared product documentation, regression checks and AI-assisted development workflows to help preserve design decisions throughout implementation.",
       "The experience raised a question I'm still exploring: how do we help people and AI work towards the same product goals while giving people the freedom to choose how they work?"
     ],
     "facts": [
@@ -86,11 +86,15 @@
     },
     {
       "type": "p",
-      "text": "As the platform evolved, I found myself addressing similar design problems across different reports. These ranged from how we present headline figures to how we communicate uncertainty and make technical information accessible."
+      "text": "As the platform evolved, I found myself addressing similar design and engineering problems across Organisation, Location and Product reporting. These ranged from establishing a consistent visual hierarchy to communicating uncertainty and making supporting information accessible."
     },
     {
       "type": "p",
-      "text": "I wanted to address these problems through a shared system that could adapt to different product requirements."
+      "text": "Rather than solving these problems independently, I wanted to establish shared foundations and reusable patterns that could accommodate different product requirements."
+    },
+    {
+      "type": "p",
+      "text": "The challenge was to achieve consistency without making every reporting experience look or behave identically."
     },
     {
       "type": "h2",
@@ -102,7 +106,7 @@
     },
     {
       "type": "p",
-      "text": "Before developing the visual foundations, I needed to understand what we wanted users to achieve and how that should influence our design decisions."
+      "text": "Before establishing the visual foundations, I needed to understand what users were trying to achieve, how the product should behave and which decisions needed to remain consistent across different reporting contexts."
     },
     {
       "type": "p",
@@ -193,19 +197,15 @@
     },
     {
       "type": "p",
-      "text": "One example is how we present environmental reports."
+      "text": "Users should be able to understand their environmental results without first having to understand every calculation behind them."
     },
     {
       "type": "p",
-      "text": "Users should be able to understand their results without first having to understand every calculation behind them."
+      "text": "This principle informed how I structured the reporting experience: headline results and interpretation first, followed by supporting evidence and traceability."
     },
     {
       "type": "p",
-      "text": "This principle informed how we organise information, starting with headline results and interpretation before introducing supporting evidence."
-    },
-    {
-      "type": "p",
-      "text": "Report summaries, metric cards, disclosures and inspection modules give us reusable ways to support this experience across different areas of the product."
+      "text": "Shared metric cards, disclosure components and inspection modules allowed me to carry this principle across different reporting contexts without imposing an identical structure on every report."
     },
     {
       "type": "h2",
@@ -229,7 +229,7 @@
     },
     {
       "type": "p",
-      "text": "Green was reserved for functional meanings such as success and completion. Whitespace, subtle borders and restrained elevation helped organise information without adding visual noise."
+      "text": "Green was reserved for functional meanings such as success and completion. Typography, whitespace, subtle borders and restrained elevation helped establish hierarchy without adding visual noise."
     },
     {
       "type": "p",
@@ -336,11 +336,11 @@
     },
     {
       "type": "p",
-      "text": "Semantic tokens allow developers to select a value based on its intended use. A primary action, for example, has an assigned colour role rather than requiring an independent colour decision each time."
+      "text": "Rather than selecting colours or spacing values independently, developers could refer to tokens based on their intended use."
     },
     {
       "type": "p",
-      "text": "I used a canonical JSON source, generated CSS variables and a TypeScript representation to connect the foundations to the application."
+      "text": "I established a canonical JSON source, generated CSS variables and a TypeScript representation to connect these decisions to the application."
     },
     {
       "type": "p",
@@ -400,12 +400,28 @@
       "note": "CSS declarations were compared after whitespace and hex-case normalisation. Token reference counts come from static analysis of route-reachable application source and exclude indirect and dynamic references. They are not an adoption rate or proof of runtime usage in every state."
     },
     {
+      "type": "h3",
+      "text": "Bridging code and design"
+    },
+    {
+      "type": "p",
+      "text": "At Sproutfull, I developed the design system in code alongside the product. This allowed me to explore visual decisions in the context of actual components, data and interactions."
+    },
+    {
+      "type": "p",
+      "text": "As a retrospective exercise, I reconstructed selected parts of the system in Figma, using the existing token definitions and React component contracts as references. The reconstruction includes primitive and semantic variables, typography styles, component variants, editable properties and auto layout."
+    },
+    {
+      "type": "p",
+      "text": "For me, the important consideration is not whether a design system starts in Figma or code, but how we maintain alignment between the two as the product evolves."
+    },
+    {
       "type": "h2",
       "text": "04. From foundations to reusable patterns"
     },
     {
       "type": "p",
-      "text": "I developed the system alongside the product. Real requirements helped me determine which components and patterns should be shared."
+      "text": "I developed the design system alongside the product rather than building a component library in isolation. As similar requirements emerged across reporting contexts, I identified which behaviours and component responsibilities could be shared, and which needed to remain flexible."
     },
     {
       "type": "h3",
@@ -496,19 +512,102 @@
     },
     {
       "type": "h3",
+      "text": "Designing component contracts"
+    },
+    {
+      "type": "p",
+      "text": "For buttons, establishing shared colour roles, sizes and interaction states allowed developers to select the appropriate treatment without independently defining its styling. The React implementation exposes size and appearance variants; the retrospective Figma reconstruction represents these through component variants, editable properties and shared variables."
+    },
+    {
+      "type": "media-composition",
+      "title": "Button anatomy",
+      "caption": "Retrospective Figma reconstruction informed by the React implementation. The artwork distinguishes the 2 px focus outline in the reconstruction from the 3 px outline in production.",
+      "width": "expanded",
+      "items": [
+        {
+          "src": "/assets/sproutfull-design-system/artwork/button-anatomy.png",
+          "width": 2400,
+          "height": 1250,
+          "nativeResolution": true,
+          "alt": "Matrix of primary button sizes and states.",
+          "caption": "Annotated primary button specimens show three sizes, consistent geometry and five interaction states."
+        }
+      ],
+      "description": [
+        {
+          "type": "item",
+          "text": "The primary “View report” button is shown in three sizes. Default is 36 px high with a 16 px horizontal inset, small is 32 px high with a 12 px inset, and large is 40 px high with a 24 px inset. All three have a 10 px corner radius."
+        },
+        {
+          "type": "item",
+          "text": "Each size shows default, hover, active, focus and disabled states. Primary surface tokens distinguish the default, hover and active fills."
+        },
+        {
+          "type": "item",
+          "text": "The Figma reconstruction shows a 2 px focus outline. The artwork documents a 3 px focus ring in production CSS."
+        },
+        {
+          "type": "item",
+          "text": "The disabled treatment uses 50% opacity and a native disabled state in React."
+        },
+        {
+          "type": "p",
+          "text": "This retrospective Figma reconstruction preserves the original export. Production sizing was verified in React."
+        }
+      ]
+    },
+    {
+      "type": "h3",
       "text": "Extending component reuse"
     },
     {
       "type": "p",
-      "text": "The shared disclosure component provides a consistent way to expand and collapse supporting information."
+      "text": "The shared disclosure component provides a consistent way to expand and collapse supporting information across reporting experiences."
     },
     {
       "type": "p",
-      "text": "It is used directly by features and indirectly through shared compositions, including inspection modules."
+      "text": "Its React interface supports controlled and uncontrolled states, configurable action labels and caller-owned content. Common interaction behaviour is maintained within one implementation, while surrounding components remain responsible for their content."
     },
     {
       "type": "p",
-      "text": "Common interaction behaviour can be maintained within one implementation, with the surrounding components responsible for their own content."
+      "text": "The component uses a native button, with aria-expanded and aria-controls communicating its state and relationship to supporting content."
+    },
+    {
+      "type": "media-composition",
+      "title": "Disclosure anatomy",
+      "caption": "Retrospective component reconstruction illustrating the shared disclosure interaction and its React component contract.",
+      "width": "expanded",
+      "items": [
+        {
+          "src": "/assets/sproutfull-design-system/artwork/disclosure-anatomy.png",
+          "width": 2400,
+          "height": 1130,
+          "nativeResolution": true,
+          "alt": "Collapsed and expanded states of the shared disclosure."
+        }
+      ],
+      "description": [
+        {
+          "type": "item",
+          "text": "The collapsed native button reads “View supporting evidence”. The expanded button reads “Hide supporting evidence” and reveals supporting evidence and calculation details. A chevron reflects the expanded state."
+        },
+        {
+          "type": "item",
+          "text": "The open prop sets a controlled state. The defaultOpen prop sets the initial state when the component manages it itself."
+        },
+        {
+          "type": "item",
+          "text": "The component can render its own panel or reference content owned by the caller through controlledContentId."
+        },
+        {
+          "type": "item",
+          "text": "The native button uses aria-expanded to communicate state and aria-controls to identify the content it controls. The contract includes reduced-motion support."
+        },
+        {
+          "type": "p",
+          "text": "This retrospective Figma reconstruction shows a corrected expanded label. Browser accessibility of the illustrated product component was not verified."
+        }
+      ]
     },
     {
       "type": "evidence-table",
@@ -575,23 +674,31 @@
     },
     {
       "type": "h3",
+      "text": "Accessibility within shared components"
+    },
+    {
+      "type": "p",
+      "text": "I wanted accessibility considerations to form part of the component contract rather than be addressed independently by each feature."
+    },
+    {
+      "type": "p",
+      "text": "This included visible focus states, native HTML controls and communicating interaction states and relationships through appropriate accessibility attributes."
+    },
+    {
+      "type": "p",
+      "text": "Establishing these behaviours within shared components allowed them to be reused across reporting experiences. Structural regression checks help protect selected requirements, while browser interaction and assistive technology testing remain important areas for further validation."
+    },
+    {
+      "type": "h3",
       "text": "Adapting components to different needs"
     },
     {
       "type": "p",
-      "text": "When designing an emissions comparison, I found that supporting metric cards competed visually with the headline figures."
+      "text": "As reporting requirements evolved, I needed to accommodate more supporting metrics without weakening the prominence of headline results. Rather than introducing a separate card implementation, I introduced a compact treatment within the shared component."
     },
     {
       "type": "p",
-      "text": "I added a compact variant to the existing metric card. The variant adjusts typography and spacing while retaining the component's structure and surface treatment."
-    },
-    {
-      "type": "p",
-      "text": "Browser measurements showed that the supporting cards decreased in height from approximately 119px to 76px, a reduction of 35.8%. Headline figures retained their original size."
-    },
-    {
-      "type": "p",
-      "text": "I reproduced these measurements using the current shared component and synthetic data at desktop and mobile widths."
+      "text": "Browser measurements showed that supporting cards became approximately 35.8% shorter, while headline figures retained their original size. I reproduced these measurements using synthetic data at desktop and mobile widths."
     },
     {
       "type": "media-composition",
@@ -722,6 +829,116 @@
       ]
     },
     {
+      "type": "media-composition",
+      "title": "Metric card production contract",
+      "caption": "Source-derived illustration showing the standalone headline card and the default and compact supporting card treatments.",
+      "width": "expanded",
+      "items": [
+        {
+          "src": "/assets/sproutfull-design-system/artwork/metric-card-production-contract.png",
+          "width": 2400,
+          "height": 1298,
+          "nativeResolution": true,
+          "alt": "Comparison of standalone, default supporting and compact supporting metric cards."
+        }
+      ],
+      "description": [
+        {
+          "type": "item",
+          "text": "The standalone headline example shows 400 t CO₂e. The default and compact supporting examples both show 240 t CO₂e. These values illustrate the visual hierarchy."
+        },
+        {
+          "type": "item",
+          "text": "The metric label is 12 px, semibold and uppercase, using the KPI title colour. The value is 30 px in the standalone and default supporting cards and 24 px in the compact supporting card. The description is 13 px."
+        },
+        {
+          "type": "item",
+          "text": "Cards use a 16 px corner radius and 16 px horizontal padding, with no shadow."
+        },
+        {
+          "type": "item",
+          "text": "Density is set by the ReportMetricCards collection. Default supporting cards use 16 px vertical padding and 8 px content gaps. Compact supporting cards use 4 px vertical padding and 2 px gaps. The standalone component is ReportMetricCard."
+        },
+        {
+          "type": "item",
+          "text": "In the historical matched-width browser measurements, supporting card height went from approximately 119 px to 76 px, a 35.8% reduction using unrounded measurements. The headline stayed unchanged. The heights are browser measurements rather than fixed CSS values."
+        },
+        {
+          "type": "p",
+          "text": "This illustration is derived from source, with illustrative Inter typography and simplified surface colours."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Extending a component without disrupting its consumers"
+    },
+    {
+      "type": "p",
+      "text": "As reporting requirements evolved, I needed to accommodate an accounting basis selector within the headline metric card. The challenge was to introduce this functionality without changing the existing behaviour of other reporting experiences."
+    },
+    {
+      "type": "p",
+      "text": "An optional controls property allowed the standalone metric card to accommodate additional interactions while preserving its existing content hierarchy. The header could wrap at narrower widths without requiring a separate card implementation."
+    },
+    {
+      "type": "p",
+      "text": "To protect existing consumers, regression checks were defined against previously recorded markup, covering both standalone cards and the existing collection of supporting metric cards."
+    },
+    {
+      "type": "editorial-diagram",
+      "variant": "branch",
+      "visual": "metric-controls-contract",
+      "title": "An optional extension to the standalone metric card",
+      "anchor": "controls?: ReactNode",
+      "groups": [
+        {
+          "label": "Controls supplied",
+          "items": [
+            "The headline card can include the accounting basis selector.",
+            "The header can wrap at narrower widths."
+          ]
+        },
+        {
+          "label": "Controls omitted",
+          "items": [
+            "Existing standalone markup remains the baseline.",
+            "Supporting metric collections are covered separately."
+          ]
+        }
+      ],
+      "note": "Regression definitions cover placement and wrapping when controls are supplied, and compare existing cases against recorded markup. Test execution was not independently verified for this example."
+    },
+    {
+      "type": "evidence-detail",
+      "title": "Regression check definitions",
+      "blocks": [
+        {
+          "type": "evidence-table",
+          "title": "Regression protection",
+          "headings": [
+            "Scope",
+            "Test definitions"
+          ],
+          "rows": [
+            [
+              "Existing metric collection",
+              "8 combinations of density, featured state and optional header action"
+            ],
+            [
+              "Standalone metric card",
+              "2 frozen baseline markup comparisons"
+            ],
+            [
+              "Optional controls",
+              "1 check for placement and wrapping structure"
+            ]
+          ],
+          "caption": "Test definitions inspected in source; execution results were not independently established for this example."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "Defining what reliability means",
       "anchor": "defining-what-reliability-means",
@@ -737,11 +954,15 @@
     },
     {
       "type": "p",
-      "text": "Where the evidence was insufficient to assess data quality, the interface needed to say so."
+      "text": "Each dimension answers a different question about the information being presented. Where the evidence was insufficient to assess data quality, the interface needed to communicate that limitation."
     },
     {
       "type": "p",
-      "text": "These distinctions influenced the component states and the information required to support them."
+      "text": "These distinctions informed a shared reliability component with defined semantic colour roles, assessment states and supporting explanations."
+    },
+    {
+      "type": "p",
+      "text": "The intention was to help users understand the limitations of their results rather than imply a level of certainty that the underlying evidence could not support."
     },
     {
       "type": "editorial-diagram",
@@ -776,6 +997,40 @@
       "caption": "Moving from a broad notion of trust to three distinct dimensions of reliability."
     },
     {
+      "type": "media-composition",
+      "title": "Reliability anatomy",
+      "caption": "Retrospective component artwork. Representative tones illustrate the role of colour and simplify the production colour mixing.",
+      "width": "expanded",
+      "items": [
+        {
+          "src": "/assets/sproutfull-design-system/artwork/reliability-anatomy.png",
+          "width": 2400,
+          "height": 1600,
+          "nativeResolution": true,
+          "alt": "Nine illustrative assessment cards for confidence, coverage and data quality.",
+          "caption": "Annotated reliability specimens show how semantic tones, labels and supporting information communicate different assessment states across confidence, coverage and data quality."
+        }
+      ],
+      "description": [
+        {
+          "type": "item",
+          "text": "Confidence uses High in blue, Medium in cyan and Low in amber. Coverage uses Full in green, Partial in amber and Limited in red. Data quality uses Good in green, Warning in amber and Risk in red."
+        },
+        {
+          "type": "item",
+          "text": "The dimension names different properties of a result. The badge text states the assessment, and its tone reinforces that assessment. An editable value and supporting text explain it."
+        },
+        {
+          "type": "item",
+          "text": "The specimen is a flat card. Production uses tone-based colour mixing and no shadow."
+        },
+        {
+          "type": "p",
+          "text": "This retrospective Figma reconstruction uses corrected state labels and simplified production colour mixing."
+        }
+      ]
+    },
+    {
       "type": "h2",
       "text": "05. Designing for people and AI"
     },
@@ -801,7 +1056,7 @@
     },
     {
       "type": "p",
-      "text": "The product knowledge remains within the repository, where it can be reviewed and updated by the team."
+      "text": "Rather than relying on individual conversation histories, product knowledge remains within the repository, where it can be reviewed, challenged and updated."
     },
     {
       "type": "h3",
@@ -860,23 +1115,52 @@
     },
     {
       "type": "h3",
-      "text": "Capturing intent"
+      "text": "From intent to implementation requirements"
     },
     {
       "type": "p",
-      "text": "I also introduced workflow definitions that support the exploration of requirements before implementation."
+      "text": "An early application of this approach was an intent-review workflow for Product Templates. The workflow reviewed existing documentation, identified inconsistencies and surfaced questions that required human judgement."
     },
     {
       "type": "p",
-      "text": "AI helps identify questions, assumptions and constraints. A person reviews the findings and makes decisions, which are recorded for future reference."
+      "text": "The resulting decisions were reviewed and recorded as product intent, implementation rules and validation requirements. One example concerned the retention and restoration of official reporting versions."
+    },
+    {
+      "type": "evidence-detail",
+      "title": "Product Templates intent-review decisions",
+      "blocks": [
+        {
+          "type": "evidence-table",
+          "title": "From product decisions to validation requirements",
+          "headings": [
+            "Approved product decision",
+            "Requirement for subsequent engineering work"
+          ],
+          "rows": [
+            [
+              "Lightweight reporting history",
+              "Retain current and immediate previous official version for the same reporting period"
+            ],
+            [
+              "Controlled publication",
+              "Require explicit manager confirmation; operators remain read-only"
+            ],
+            [
+              "Restore accountability",
+              "Record actor, timestamp and source on publication and restore"
+            ],
+            [
+              "Comparable reporting",
+              "Preserve comparable impact outputs across varied inputs"
+            ]
+          ],
+          "caption": "Approved intent documentation from May 2026. This workflow established requirements and follow-up tasks, not completion of their implementation."
+        }
+      ]
     },
     {
       "type": "p",
-      "text": "An early application of this approach was an intent-review workflow for Product Templates."
-    },
-    {
-      "type": "p",
-      "text": "Recording these decisions gives others access to the reasoning behind the work without relying on someone's conversation history."
+      "text": "Rather than leaving these decisions within an AI conversation, the workflow persisted the approved knowledge in the repository for future use."
     },
     {
       "type": "h3",
@@ -938,7 +1222,7 @@
     },
     {
       "type": "p",
-      "text": "Before changing a shared component, I check where it is used and which parts of the product could be affected."
+      "text": "A change to a shared component or foundation can affect several areas of the product. Before introducing a change, I review where the existing implementation is used, which decisions need to be preserved and whether the change introduces compatibility issues."
     },
     {
       "type": "p",
@@ -954,7 +1238,7 @@
     },
     {
       "type": "p",
-      "text": "These checks are useful for identifying changes to styling, component structure and disclosure semantics, but they do not tell us everything about how someone experiences the interface."
+      "text": "These checks cover styling, component structure, reporting patterns, disclosure semantics and documentation contracts."
     },
     {
       "type": "evidence-grid",
@@ -987,19 +1271,11 @@
     },
     {
       "type": "p",
-      "text": "A broader audit helped me understand where the documented design system and its implementation had started to diverge."
+      "text": "As the system evolved, I conducted a broader audit to understand where the documented design system and its implementation had started to diverge."
     },
     {
       "type": "p",
-      "text": "One finding was that some preview specimens used a different implementation from their production equivalents."
-    },
-    {
-      "type": "p",
-      "text": "Although they could look the same, this did not guarantee that they behaved in the same way."
-    },
-    {
-      "type": "p",
-      "text": "It highlighted the importance of reviewing the relationship between documentation, implementation and validation as the system evolves."
+      "text": "One finding was that some preview specimens used a different implementation from their production equivalents. Although they could look the same, this did not guarantee that they behaved in the same way."
     },
     {
       "type": "evidence-table",
@@ -1030,6 +1306,18 @@
       "caption": ""
     },
     {
+      "type": "h3",
+      "text": "Supporting the people using the system"
+    },
+    {
+      "type": "p",
+      "text": "The shared documentation, component previews and implementation guidance provide a foundation for developer enablement. However, making these resources available does not guarantee their use."
+    },
+    {
+      "type": "p",
+      "text": "I'd like to better understand how developers discover existing components, interpret guidance and decide when to introduce something new."
+    },
+    {
       "type": "h2",
       "text": "07. Beyond context: designing the working environment"
     },
@@ -1043,48 +1331,7 @@
     },
     {
       "type": "p",
-      "text": "This is a familiar problem in design system adoption. AI introduces another dimension because of the speed at which people can produce new implementations."
-    },
-    {
-      "type": "editorial-diagram",
-      "visual": "V07-A",
-      "variant": "workflow-convergence",
-      "title": "Two approaches to the same task",
-      "groups": [
-        {
-          "label": "Shared workflow",
-          "items": [
-            "Retrieve shared context.",
-            "Check existing patterns."
-          ]
-        },
-        {
-          "label": "Independent workflow",
-          "items": [
-            "Start with an individual prompt.",
-            "Infer or retrieve context."
-          ]
-        }
-      ],
-      "ordered": true,
-      "note": "The paths start with different information. Both require validation.",
-      "task": "New product requirement.",
-      "sharedSteps": [
-        "Plan and implement.",
-        "Validate."
-      ]
-    },
-    {
-      "type": "p",
-      "text": "I think it's important to understand why someone might choose to work outside an established process."
-    },
-    {
-      "type": "p",
-      "text": "It could be that the process is difficult to follow, the documentation is hard to find or the person doesn't see enough value in following it for the task at hand."
-    },
-    {
-      "type": "p",
-      "text": "Before introducing more rules, I'd like to understand where people encounter friction and how the environment could better support the way they work."
+      "text": "Rather than introducing more rules, I'd like to understand why someone might choose to work outside an established process and how the working environment could better support them."
     },
     {
       "type": "p",
@@ -1096,50 +1343,7 @@
     },
     {
       "type": "p",
-      "text": "I've started to distinguish between three areas:"
-    },
-    {
-      "type": "p",
-      "text": "Context: What people and AI need to know about the product.",
-      "inline": [
-        {
-          "text": "Context:",
-          "strong": true
-        },
-        {
-          "text": " What people and AI need to know about the product."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "text": "Environment: The tools, resources and constraints available to them.",
-      "inline": [
-        {
-          "text": "Environment:",
-          "strong": true
-        },
-        {
-          "text": " The tools, resources and constraints available to them."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "text": "Workflow: How work progresses from intent to implementation and review.",
-      "inline": [
-        {
-          "text": "Workflow:",
-          "strong": true
-        },
-        {
-          "text": " How work progresses from intent to implementation and review."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "text": "We have made progress in documenting product knowledge. I'd like to explore how the environment can make that knowledge easier to use during everyday work."
+      "text": "I've started to distinguish between three areas: context, environment and workflow. While we've made progress in documenting product knowledge, I'd like to explore how the environment can make that knowledge easier to access and apply during everyday development."
     },
     {
       "type": "editorial-diagram",
@@ -1178,23 +1382,15 @@
     },
     {
       "type": "p",
-      "text": "I don't believe every task needs to follow the same process."
-    },
-    {
-      "type": "p",
       "text": "Exploring an idea carries different risks from introducing a production feature or changing a component used across the platform."
     },
     {
       "type": "p",
-      "text": "For experiments, a lightweight process may be sufficient. Changes to production need appropriate validation. Changes to shared foundations need greater consideration of their wider impact."
-    },
-    {
-      "type": "p",
-      "text": "I'd like people to retain the freedom to choose suitable AI tools while working with the same product knowledge and standards."
-    },
-    {
-      "type": "p",
       "text": "Where a rule can be checked through automation, we should consider doing so. Where a decision requires judgement, people should have room to question the guidance and explain their reasoning."
+    },
+    {
+      "type": "p",
+      "text": "People should have the freedom to choose their tools while working with shared product knowledge and standards."
     },
     {
       "type": "evidence-table",
@@ -1222,35 +1418,11 @@
     },
     {
       "type": "h3",
-      "text": "Further improvements"
+      "text": "Further exploration"
     },
     {
       "type": "p",
-      "text": "I would like to explore:"
-    },
-    {
-      "type": "item",
-      "text": "Providing relevant context at the start of a task."
-    },
-    {
-      "type": "item",
-      "text": "Creating a common entry point for AI-assisted development."
-    },
-    {
-      "type": "item",
-      "text": "Connecting implementation, validation and review through shared workflows."
-    },
-    {
-      "type": "item",
-      "text": "Recording decisions, assumptions and exceptions."
-    },
-    {
-      "type": "item",
-      "text": "Understanding why people follow or bypass established workflows."
-    },
-    {
-      "type": "p",
-      "text": "The next step would be to evaluate these approaches with the people using them and assess whether they improve consistency and collaboration."
+      "text": "The next step would be to explore how shared context, implementation guidance and validation can become more accessible within everyday development. I'd like to evaluate these approaches with the people using them, understand where they encounter friction and assess whether the environment improves consistency and collaboration."
     },
     {
       "type": "p",
@@ -1266,15 +1438,15 @@
     },
     {
       "type": "p",
-      "text": "What I've found particularly interesting is how AI has changed some of the questions I ask about design systems."
+      "text": "It has reinforced the importance of understanding not just what we build, but why we build it, how people use it and how those decisions are carried forward."
     },
     {
       "type": "p",
-      "text": "I'm increasingly interested in the environments in which we design and build products, how knowledge moves between people and how we support better decisions throughout that process."
+      "text": "AI has introduced another dimension to this. I'm increasingly interested in the environments in which we design and build products, how knowledge moves between people and how we support better decisions throughout that process."
     },
     {
       "type": "p",
-      "text": "I see this as an area I'd like to continue exploring."
+      "text": "For me, a design system is part of that wider environment."
     }
   ]
 }
