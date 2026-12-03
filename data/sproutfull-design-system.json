@@ -529,8 +529,30 @@
           "width": 2400,
           "height": 1250,
           "nativeResolution": true,
-          "alt": "Annotated button specimens show height, icon, label and spacing, with a matrix of sizes and interaction states.",
+          "alt": "Matrix of primary button sizes and states.",
           "caption": "Annotated primary button specimens show three sizes, consistent geometry and five interaction states."
+        }
+      ],
+      "description": [
+        {
+          "type": "item",
+          "text": "The primary “View report” button is shown in three sizes. Default is 36 px high with a 16 px horizontal inset, small is 32 px high with a 12 px inset, and large is 40 px high with a 24 px inset. All three have a 10 px corner radius."
+        },
+        {
+          "type": "item",
+          "text": "Each size shows default, hover, active, focus and disabled states. Primary surface tokens distinguish the default, hover and active fills."
+        },
+        {
+          "type": "item",
+          "text": "The Figma reconstruction shows a 2 px focus outline. The artwork documents a 3 px focus ring in production CSS."
+        },
+        {
+          "type": "item",
+          "text": "The disabled treatment uses 50% opacity and a native disabled state in React."
+        },
+        {
+          "type": "p",
+          "text": "This retrospective Figma reconstruction preserves the original export. Production sizing was verified in React."
         }
       ]
     },
@@ -561,7 +583,29 @@
           "width": 2400,
           "height": 1130,
           "nativeResolution": true,
-          "alt": "Annotated collapsed and expanded disclosure states show the native button, action label, controlled panel and caller-owned content."
+          "alt": "Collapsed and expanded states of the shared disclosure."
+        }
+      ],
+      "description": [
+        {
+          "type": "item",
+          "text": "The collapsed native button reads “View supporting evidence”. The expanded button reads “Hide supporting evidence” and reveals supporting evidence and calculation details. A chevron reflects the expanded state."
+        },
+        {
+          "type": "item",
+          "text": "The open prop sets a controlled state. The defaultOpen prop sets the initial state when the component manages it itself."
+        },
+        {
+          "type": "item",
+          "text": "The component can render its own panel or reference content owned by the caller through controlledContentId."
+        },
+        {
+          "type": "item",
+          "text": "The native button uses aria-expanded to communicate state and aria-controls to identify the content it controls. The contract includes reduced-motion support."
+        },
+        {
+          "type": "p",
+          "text": "This retrospective Figma reconstruction shows a corrected expanded label. Browser accessibility of the illustrated product component was not verified."
         }
       ]
     },
@@ -627,6 +671,22 @@
       "metricTitle": "Growth in shared disclosure component reuse",
       "metricUnit": "source files",
       "metricDescription": "The number of source files directly importing ReportDisclosure increased from five in August 2026 to 17 in December 2026. This measures code-level reuse, not user adoption."
+    },
+    {
+      "type": "h3",
+      "text": "Accessibility within shared components"
+    },
+    {
+      "type": "p",
+      "text": "I wanted accessibility considerations to form part of the component contract rather than be addressed independently by each feature."
+    },
+    {
+      "type": "p",
+      "text": "This included visible focus states, native HTML controls and communicating interaction states and relationships through appropriate accessibility attributes."
+    },
+    {
+      "type": "p",
+      "text": "Establishing these behaviours within shared components allowed them to be reused across reporting experiences. Structural regression checks help protect selected requirements, while browser interaction and assistive technology testing remain important areas for further validation."
     },
     {
       "type": "h3",
@@ -779,7 +839,33 @@
           "width": 2400,
           "height": 1298,
           "nativeResolution": true,
-          "alt": "Annotated metric card contracts show the headline and supporting cards, where density is configured, and which measurements differ between default and compact."
+          "alt": "Comparison of standalone, default supporting and compact supporting metric cards."
+        }
+      ],
+      "description": [
+        {
+          "type": "item",
+          "text": "The standalone headline example shows 400 t CO₂e. The default and compact supporting examples both show 240 t CO₂e. These values illustrate the visual hierarchy."
+        },
+        {
+          "type": "item",
+          "text": "The metric label is 12 px, semibold and uppercase, using the KPI title colour. The value is 30 px in the standalone and default supporting cards and 24 px in the compact supporting card. The description is 13 px."
+        },
+        {
+          "type": "item",
+          "text": "Cards use a 16 px corner radius and 16 px horizontal padding, with no shadow."
+        },
+        {
+          "type": "item",
+          "text": "Density is set by the ReportMetricCards collection. Default supporting cards use 16 px vertical padding and 8 px content gaps. Compact supporting cards use 4 px vertical padding and 2 px gaps. The standalone component is ReportMetricCard."
+        },
+        {
+          "type": "item",
+          "text": "In the historical matched-width browser measurements, supporting card height went from approximately 119 px to 76 px, a 35.8% reduction using unrounded measurements. The headline stayed unchanged. The heights are browser measurements rather than fixed CSS values."
+        },
+        {
+          "type": "p",
+          "text": "This illustration is derived from source, with illustrative Inter typography and simplified surface colours."
         }
       ]
     },
@@ -921,8 +1007,26 @@
           "width": 2400,
           "height": 1600,
           "nativeResolution": true,
-          "alt": "Annotated reliability examples show assessment, caution and Not assessed states and how labels, explanations and tones communicate their meaning.",
+          "alt": "Nine illustrative assessment cards for confidence, coverage and data quality.",
           "caption": "Annotated reliability specimens show how semantic tones, labels and supporting information communicate different assessment states across confidence, coverage and data quality."
+        }
+      ],
+      "description": [
+        {
+          "type": "item",
+          "text": "Confidence uses High in blue, Medium in cyan and Low in amber. Coverage uses Full in green, Partial in amber and Limited in red. Data quality uses Good in green, Warning in amber and Risk in red."
+        },
+        {
+          "type": "item",
+          "text": "The dimension names different properties of a result. The badge text states the assessment, and its tone reinforces that assessment. An editable value and supporting text explain it."
+        },
+        {
+          "type": "item",
+          "text": "The specimen is a flat card. Production uses tone-based colour mixing and no shadow."
+        },
+        {
+          "type": "p",
+          "text": "This retrospective Figma reconstruction uses corrected state labels and simplified production colour mixing."
         }
       ]
     },
@@ -1278,10 +1382,6 @@
     },
     {
       "type": "p",
-      "text": "I don't believe every task needs to follow the same process."
-    },
-    {
-      "type": "p",
       "text": "Exploring an idea carries different risks from introducing a production feature or changing a component used across the platform."
     },
     {
@@ -1290,7 +1390,7 @@
     },
     {
       "type": "p",
-      "text": "I'd like people to retain the freedom to choose suitable AI tools while working with the same product knowledge and standards."
+      "text": "People should have the freedom to choose their tools while working with shared product knowledge and standards."
     },
     {
       "type": "evidence-table",
