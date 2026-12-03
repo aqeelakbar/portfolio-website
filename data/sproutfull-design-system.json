@@ -76,6 +76,78 @@
           ]
         ],
         "metricValues": true
+      },
+      {
+        "type": "evidence-detail",
+        "title": "The design system ecosystem",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "As the design system evolved, its role extended beyond reusable components and visual foundations. I began exploring how shared product knowledge, design principles and implementation guidance could support different disciplines and working environments."
+          },
+          {
+            "type": "editorial-diagram",
+            "variant": "converge",
+            "visual": "ecosystem-foundations",
+            "title": "Shared product knowledge and standards",
+            "groups": [
+              {
+                "label": "Product Book",
+                "items": [
+                  "Product intent, user needs and domain knowledge."
+                ]
+              },
+              {
+                "label": "Playbook",
+                "items": [
+                  "Principles, interaction guidance and validation."
+                ]
+              },
+              {
+                "label": "Design System",
+                "items": [
+                  "Canonical tokens, React components and reusable patterns."
+                ]
+              }
+            ],
+            "anchor": "Shared foundations"
+          },
+          {
+            "type": "editorial-diagram",
+            "variant": "branch",
+            "visual": "ecosystem-consumers",
+            "title": "Applying the shared foundations",
+            "anchor": "Shared foundations",
+            "groups": [
+              {
+                "label": "React / CSS",
+                "items": [
+                  "Product design and front-end implementation."
+                ]
+              },
+              {
+                "label": "Figma · In progress",
+                "items": [
+                  "Retrospective library reconstruction for design exploration."
+                ]
+              },
+              {
+                "label": "AI skills and workflows · Evolving",
+                "items": [
+                  "AI-assisted engineering",
+                  "Marketing skills",
+                  "PowerPoint skills",
+                  "Sproutfull Framer skill — website design and implementation guidance"
+                ]
+              }
+            ],
+            "note": "Conceptual ecosystem map. Relationships represent shared knowledge and design direction, not automated synchronisation or verified integration between tools."
+          },
+          {
+            "type": "p",
+            "text": "The intention is to establish common foundations while giving people the freedom to choose the tools and approaches that best support their work."
+          }
+        ]
       }
     ]
   },
