@@ -519,6 +519,21 @@
       "text": "For buttons, establishing shared colour roles, sizes and interaction states allowed developers to select the appropriate treatment without independently defining its styling. The React implementation exposes size and appearance variants; the retrospective Figma reconstruction represents these through component variants, editable properties and shared variables."
     },
     {
+      "type": "media-composition",
+      "title": "Button anatomy",
+      "caption": "Retrospective Figma reconstruction informed by the React implementation. The artwork distinguishes the 2 px focus outline in the reconstruction from the 3 px outline in production.",
+      "width": "expanded",
+      "items": [
+        {
+          "src": "/assets/sproutfull-design-system/artwork/button-anatomy.png",
+          "width": 2400,
+          "height": 1250,
+          "nativeResolution": true,
+          "alt": "Annotated button specimens show height, icon, label and spacing, with a matrix of appearance variants and interaction states."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "Extending component reuse"
     },
@@ -533,6 +548,21 @@
     {
       "type": "p",
       "text": "The component uses a native button, with aria-expanded and aria-controls communicating its state and relationship to supporting content."
+    },
+    {
+      "type": "media-composition",
+      "title": "Disclosure anatomy",
+      "caption": "Retrospective component artwork based on the React implementation. The expanded action label is corrected in this illustration. Browser accessibility was not verified for this artwork.",
+      "width": "expanded",
+      "items": [
+        {
+          "src": "/assets/sproutfull-design-system/artwork/disclosure-anatomy.png",
+          "width": 2400,
+          "height": 1130,
+          "nativeResolution": true,
+          "alt": "Annotated collapsed and expanded disclosure states show the native button, action label, controlled panel and caller-owned content."
+        }
+      ]
     },
     {
       "type": "evidence-table",
@@ -738,6 +768,21 @@
       ]
     },
     {
+      "type": "media-composition",
+      "title": "Metric card production contract",
+      "caption": "Source-derived illustration. The typography and surfaces are illustrative. The measured browser captures above provide the evidence for the comparison.",
+      "width": "expanded",
+      "items": [
+        {
+          "src": "/assets/sproutfull-design-system/artwork/metric-card-production-contract.png",
+          "width": 2400,
+          "height": 1298,
+          "nativeResolution": true,
+          "alt": "Annotated metric card contracts show the headline and supporting cards, where density is configured, and which measurements differ between default and compact."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "Extending a component without disrupting its consumers"
     },
@@ -754,27 +799,57 @@
       "text": "To protect existing consumers, regression checks were defined against previously recorded markup, covering both standalone cards and the existing collection of supporting metric cards."
     },
     {
-      "type": "evidence-table",
-      "title": "Regression protection",
-      "headings": [
-        "Scope",
-        "Test definitions"
+      "type": "editorial-diagram",
+      "variant": "branch",
+      "visual": "metric-controls-contract",
+      "title": "An optional extension to the standalone metric card",
+      "anchor": "controls?: ReactNode",
+      "groups": [
+        {
+          "label": "Controls supplied",
+          "items": [
+            "The headline card can include the accounting basis selector.",
+            "The header can wrap at narrower widths."
+          ]
+        },
+        {
+          "label": "Controls omitted",
+          "items": [
+            "Existing standalone markup remains the baseline.",
+            "Supporting metric collections are covered separately."
+          ]
+        }
       ],
-      "rows": [
-        [
-          "Existing metric collection",
-          "8 combinations of density, featured state and optional header action"
-        ],
-        [
-          "Standalone metric card",
-          "2 frozen baseline markup comparisons"
-        ],
-        [
-          "Optional controls",
-          "1 check for placement and wrapping structure"
-        ]
-      ],
-      "caption": "Test definitions inspected in source; execution results were not independently established for this example."
+      "note": "Regression definitions cover placement and wrapping when controls are supplied, and compare existing cases against recorded markup. Test execution was not independently verified for this example."
+    },
+    {
+      "type": "evidence-detail",
+      "title": "Regression check definitions",
+      "blocks": [
+        {
+          "type": "evidence-table",
+          "title": "Regression protection",
+          "headings": [
+            "Scope",
+            "Test definitions"
+          ],
+          "rows": [
+            [
+              "Existing metric collection",
+              "8 combinations of density, featured state and optional header action"
+            ],
+            [
+              "Standalone metric card",
+              "2 frozen baseline markup comparisons"
+            ],
+            [
+              "Optional controls",
+              "1 check for placement and wrapping structure"
+            ]
+          ],
+          "caption": "Test definitions inspected in source; execution results were not independently established for this example."
+        }
+      ]
     },
     {
       "type": "h3",
@@ -833,6 +908,21 @@
         "A broad concept"
       ],
       "caption": "Moving from a broad notion of trust to three distinct dimensions of reliability."
+    },
+    {
+      "type": "media-composition",
+      "title": "Reliability anatomy",
+      "caption": "Retrospective component artwork. Representative tones illustrate the role of colour and simplify the production colour mixing.",
+      "width": "expanded",
+      "items": [
+        {
+          "src": "/assets/sproutfull-design-system/artwork/reliability-anatomy.png",
+          "width": 2400,
+          "height": 1600,
+          "nativeResolution": true,
+          "alt": "Annotated reliability examples show assessment, caution and Not assessed states and how labels, explanations and tones communicate their meaning."
+        }
+      ]
     },
     {
       "type": "h2",
@@ -930,31 +1020,37 @@
       "text": "The resulting decisions were reviewed and recorded as product intent, implementation rules and validation requirements. One example concerned the retention and restoration of official reporting versions."
     },
     {
-      "type": "evidence-table",
-      "title": "From product decisions to validation requirements",
-      "headings": [
-        "Approved product decision",
-        "Requirement for subsequent engineering work"
-      ],
-      "rows": [
-        [
-          "Lightweight reporting history",
-          "Retain current and immediate previous official version for the same reporting period"
-        ],
-        [
-          "Controlled publication",
-          "Require explicit manager confirmation; operators remain read-only"
-        ],
-        [
-          "Restore accountability",
-          "Record actor, timestamp and source on publication and restore"
-        ],
-        [
-          "Comparable reporting",
-          "Preserve comparable impact outputs across varied inputs"
-        ]
-      ],
-      "caption": "Approved intent documentation from May 2026. This workflow established requirements and follow-up tasks, not completion of their implementation."
+      "type": "evidence-detail",
+      "title": "Product Templates intent-review decisions",
+      "blocks": [
+        {
+          "type": "evidence-table",
+          "title": "From product decisions to validation requirements",
+          "headings": [
+            "Approved product decision",
+            "Requirement for subsequent engineering work"
+          ],
+          "rows": [
+            [
+              "Lightweight reporting history",
+              "Retain current and immediate previous official version for the same reporting period"
+            ],
+            [
+              "Controlled publication",
+              "Require explicit manager confirmation; operators remain read-only"
+            ],
+            [
+              "Restore accountability",
+              "Record actor, timestamp and source on publication and restore"
+            ],
+            [
+              "Comparable reporting",
+              "Preserve comparable impact outputs across varied inputs"
+            ]
+          ],
+          "caption": "Approved intent documentation from May 2026. This workflow established requirements and follow-up tasks, not completion of their implementation."
+        }
+      ]
     },
     {
       "type": "p",

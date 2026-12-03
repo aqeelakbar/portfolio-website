@@ -279,6 +279,7 @@ html.intro-will-play .topbar .topnav,html.intro-will-play .topbar .socials{opaci
 .image-modal--detail .image-modal__panel{padding-top:12px}
 .image-modal--detail .image-modal__close{position:sticky;top:12px;display:block;margin:0 0 12px auto;z-index:1}
 .image-modal--detail img{max-height:none}
+.image-modal__original:not([hidden]){display:inline-block;margin-top:12px;font-size:.875rem;text-decoration:underline;text-underline-offset:.2em}
 
 .case-scan > .evidence-grid--metrics{margin:28px 0 0}
 .case-scan > .evidence-grid--metrics p{max-width:38ch}

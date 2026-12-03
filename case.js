@@ -114,11 +114,20 @@ function openImageDialog(item){
     const dialog=document.createElement('dialog'),panel=document.createElement('div'),close=document.createElement('button'),figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption'),label=document.createElement('span'),question=document.createElement('strong');
     dialog.className='image-modal';dialog.setAttribute('aria-labelledby','project-image-caption');question.id='project-image-caption';panel.className='image-modal__panel';close.type='button';close.className='image-modal__close';close.setAttribute('aria-label','Close image');close.textContent='×';label.className='meta';caption.append(label,question);figure.append(img,caption);panel.append(close,figure);dialog.append(panel);close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));document.body.append(dialog);const disclosure=appendImageDisclosure(caption,' ');
     disclosure.id='project-image-disclosure';
-    reportDialog={dialog,img,label,question,disclosure};
+    const original=document.createElement('a');
+    original.className='image-modal__original';
+    original.target='_blank';
+    original.rel='noopener';
+    original.textContent='Open full-resolution artwork (new tab)';
+    figure.append(original);
+    reportDialog={dialog,img,label,question,disclosure,original};
   }
-  reportDialog.dialog.classList.toggle('image-modal--detail',Boolean(item.detailSrc));
+  reportDialog.dialog.classList.toggle('image-modal--detail',Boolean(item.detailSrc||item.nativeResolution));
   reportDialog.dialog.scrollTop=0;
   reportDialog.img.src=item.detailSrc||item.src;reportDialog.img.alt=item.alt||'';const width=item.detailWidth||item.width,height=item.detailHeight||item.height;if(width>0&&height>0){reportDialog.img.width=width;reportDialog.img.height=height}else{reportDialog.img.removeAttribute('width');reportDialog.img.removeAttribute('height')}reportDialog.label.textContent=item.label||'Project evidence';reportDialog.question.textContent=item.question||item.caption||item.alt||'';
+  reportDialog.original.hidden=!item.nativeResolution;
+  if(item.nativeResolution)reportDialog.original.href=item.detailSrc||item.src;
+  else reportDialog.original.removeAttribute('href');
   reportDialog.disclosure.textContent=item.imageDisclosure||'';
   if(item.imageDisclosure){reportDialog.dialog.setAttribute('aria-describedby',reportDialog.disclosure.id)}
   else{reportDialog.dialog.removeAttribute('aria-describedby')}document.body.classList.add('modal-open');reportDialog.dialog.showModal();
