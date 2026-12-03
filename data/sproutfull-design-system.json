@@ -34,7 +34,7 @@
       ],
       [
         "Status:",
-        "In active development — foundations and reusable patterns implemented, with ongoing refinement."
+        "In active development. Foundations and reusable patterns are implemented, with ongoing refinement."
       ]
     ],
     "blocks": [
@@ -79,6 +79,7 @@
       }
     ]
   },
+  "showSupportingDetailControl": false,
   "blocks": [
     {
       "type": "h2",

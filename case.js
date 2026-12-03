@@ -611,7 +611,7 @@ async function renderCase(){
     });
   });
   const prev=meta.prev,next=meta.next;document.querySelector('#prevCase').href='/work/'+prev+'/';document.querySelector('#prevTitle').textContent=LABELS[prev];document.querySelector('#nextCase').href='/work/'+next+'/';document.querySelector('#nextTitle').textContent=LABELS[next];
-  addSupportingDetailControl(article,mobileMenu);
+  if(data.showSupportingDetailControl!==false)addSupportingDetailControl(article,mobileMenu);
   const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')}),{rootMargin:'0px 0px -8%'});[...article.children].forEach(element=>reveal.observe(element));
   const sections=[...article.querySelectorAll('.case-section')],links=[...rail.querySelectorAll('a'),...mobileNav.querySelectorAll('a')];
   let currentChapter;
