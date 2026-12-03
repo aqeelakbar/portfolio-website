@@ -1,5 +1,5 @@
 /* Figure treatments for the Design System case study. */
-[data-case="sproutfull-design-system"] .case-article {
+[data-case="sproutfull-design-system"] :is(.case-article,.case-scan) {
   --ds-accent: #3459a3;
   --ds-connector: #6981ad;
   --ds-tint: #f2f5fa;
@@ -20,6 +20,87 @@
 }
 
 .case-editorial-diagram > figcaption { margin-block-end: var(--ds-figure-gap); }
+
+.ds-ecosystem {
+  --ecosystem-gap: 24px;
+  margin: 28px 0;
+  overflow-wrap: anywhere;
+}
+.ds-ecosystem__layers {
+  display: grid;
+  gap: var(--ecosystem-gap);
+}
+.ds-ecosystem__layer {
+  position: relative;
+  min-width: 0;
+  padding: 14px clamp(12px,2.1vw,22px);
+  background: var(--paper);
+  border-block-start: 1px solid var(--line);
+}
+.ds-ecosystem__layer + .ds-ecosystem__layer::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  height: var(--ecosystem-gap);
+  border-inline-start: 1px solid var(--ds-connector);
+}
+.ds-ecosystem__label {
+  display: block;
+  line-height: 1.35;
+}
+.ds-ecosystem__layer--knowledge,
+.ds-ecosystem__layer--judgement {
+  text-align: center;
+  background: var(--ds-tint);
+  border-block-start-color: var(--ds-accent);
+}
+.ds-ecosystem__layer--knowledge .ds-ecosystem__label {
+  color: var(--ds-accent);
+}
+.ds-ecosystem__layer + .ds-ecosystem__layer--skills::before {
+  inset-inline-start: 83.333%;
+  border-inline-start-style: dashed;
+}
+.ds-ecosystem__description,
+.ds-ecosystem__items dd,
+.ds-ecosystem__note {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.ds-ecosystem__description { margin: 4px 0 0; }
+.ds-ecosystem__items {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+  margin: 12px 0 0;
+}
+.ds-ecosystem__layer--skills .ds-ecosystem__items {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.ds-ecosystem__items > div {
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--line);
+}
+.ds-ecosystem__items dt { font-weight: 700; }
+.ds-ecosystem__items dd { margin: 4px 0 0; }
+.ds-ecosystem__status {
+  display: block;
+  color: var(--ds-accent);
+  font-size: .8125rem;
+  font-weight: 500;
+}
+.ds-ecosystem__note { margin: 16px 0 0; }
+
+@media (max-width: 600px) {
+  .ds-ecosystem :is(.ds-ecosystem__items,.ds-ecosystem__layer--skills .ds-ecosystem__items) {
+    grid-template-columns: minmax(0,1fr);
+    gap: 10px;
+  }
+  .ds-ecosystem__layer + .ds-ecosystem__layer--skills::before { inset-inline-start: 50%; }
+}
+
 .case-editorial-diagram .case-editorial-diagram__note {
   margin-block-start: 16px;
   line-height: 1.55;

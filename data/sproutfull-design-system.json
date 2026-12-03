@@ -87,59 +87,79 @@
           },
           {
             "type": "editorial-diagram",
-            "variant": "converge",
-            "visual": "ecosystem-foundations",
-            "title": "Shared product knowledge and standards",
-            "groups": [
+            "variant": "ecosystem",
+            "title": "How shared foundations inform different working environments",
+            "layers": [
               {
-                "label": "Product Book",
+                "id": "foundations",
+                "label": "Shared foundations",
                 "items": [
-                  "Product intent, user needs and domain knowledge."
+                  {
+                    "label": "Product Book",
+                    "description": "Product intent, user needs and domain knowledge."
+                  },
+                  {
+                    "label": "Playbook",
+                    "description": "Principles, interaction guidance, constraints and validation."
+                  },
+                  {
+                    "label": "Design System",
+                    "description": "Canonical tokens, React components and reusable patterns."
+                  }
                 ]
               },
               {
-                "label": "Playbook",
+                "id": "knowledge",
+                "label": "Shared product knowledge and standards"
+              },
+              {
+                "id": "environments",
+                "label": "Working environments",
                 "items": [
-                  "Principles, interaction guidance and validation."
+                  {
+                    "label": "React / CSS",
+                    "description": "Product design and front-end implementation.",
+                    "status": "In use"
+                  },
+                  {
+                    "label": "Figma",
+                    "description": "Retrospective library reconstruction for design exploration.",
+                    "status": "In progress"
+                  },
+                  {
+                    "label": "AI-assisted working environments",
+                    "description": "Shared context and task-specific guidance.",
+                    "status": "Evolving"
+                  }
                 ]
               },
               {
-                "label": "Design System",
+                "id": "skills",
+                "label": "Specialist AI skills and workflows",
+                "description": "Examples within AI-assisted working environments.",
                 "items": [
-                  "Canonical tokens, React components and reusable patterns."
-                ]
-              }
-            ],
-            "anchor": "Shared foundations"
-          },
-          {
-            "type": "editorial-diagram",
-            "variant": "branch",
-            "visual": "ecosystem-consumers",
-            "title": "Applying the shared foundations",
-            "anchor": "Shared foundations",
-            "groups": [
-              {
-                "label": "React / CSS",
-                "items": [
-                  "Product design and front-end implementation."
-                ]
-              },
-              {
-                "label": "Figma · In progress",
-                "items": [
-                  "Retrospective library reconstruction for design exploration."
+                  {
+                    "label": "Engineering",
+                    "description": "Implementation and validation."
+                  },
+                  {
+                    "label": "Sproutfull Social Images",
+                    "description": "Branded social content."
+                  },
+                  {
+                    "label": "PowerPoint",
+                    "description": "Presentation creation."
+                  },
+                  {
+                    "label": "Framer Design Guardian",
+                    "description": "Website review and governance."
+                  }
                 ]
               },
               {
-                "label": "AI skills and workflows · Evolving",
-                "items": [
-                  "Shared context and task-specific guidance",
-                  "AI-assisted engineering",
-                  "Sproutfull Social Images — branded social content",
-                  "PowerPoint — presentation creation",
-                  "Framer Design Guardian — website review"
-                ]
+                "id": "judgement",
+                "label": "Human judgement",
+                "description": "Review, decisions, exceptions and approval across the ecosystem."
               }
             ],
             "note": "Conceptual ecosystem map. Shared knowledge can inform specialist skills and workflows, with human review and approval. The root-agent approach is an exploration, not a verified common runtime or automated synchronisation between tools."

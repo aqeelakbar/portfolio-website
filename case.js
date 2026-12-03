@@ -200,7 +200,40 @@ function diagramText(tag,text,className){
   return element;
 }
 
+function createEcosystemDiagram(block){
+  const figure=document.createElement('figure');
+  figure.className='case-editorial-diagram ds-ecosystem';
+  figure.append(diagramText('figcaption',block.title));
+  const layers=document.createElement('ol');
+  layers.className='ds-ecosystem__layers';
+  layers.setAttribute('role','list');
+
+  for(const layer of block.layers){
+    const row=document.createElement('li');
+    row.className='ds-ecosystem__layer ds-ecosystem__layer--'+layer.id;
+    row.append(diagramText('strong',layer.label,'ds-ecosystem__label'));
+    if(layer.description)row.append(diagramText('p',layer.description,'ds-ecosystem__description'));
+    if(layer.items){
+      const terms=document.createElement('dl');
+      terms.className='ds-ecosystem__items';
+      for(const item of layer.items){
+        const group=document.createElement('div');
+        const term=diagramText('dt',item.label);
+        if(item.status)term.append(diagramText('span',item.status,'ds-ecosystem__status'));
+        group.append(term,diagramText('dd',item.description));
+        terms.append(group);
+      }
+      row.append(terms);
+    }
+    layers.append(row);
+  }
+
+  figure.append(layers,diagramText('p',block.note,'ds-ecosystem__note'));
+  return figure;
+}
+
 function createEditorialDiagram(block){
+  if(block.variant==='ecosystem')return createEcosystemDiagram(block);
   const figure=document.createElement('figure');figure.className='case-editorial-diagram case-editorial-diagram--'+block.variant;
   if(block.visual)figure.dataset.visual=block.visual;
   const isTransformation=block.variant==='transformation';
