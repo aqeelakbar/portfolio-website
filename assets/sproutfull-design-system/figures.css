@@ -73,6 +73,47 @@
 .case-editorial-diagram .ds-diagram-output .case-editorial-diagram__anchor { margin: 0; }
 
 
+.case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups {
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: var(--ds-figure-gap);
+}
+.case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups > li {
+  position: relative;
+}
+.case-article .case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups li li {
+  font-size: .875rem;
+}
+.case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups ul li + li {
+  margin-block-start: 5px;
+}
+.case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: .875rem;
+  inset-inline-end: calc(var(--ds-figure-gap) / -2 + 2px);
+  width: 7px;
+  height: 7px;
+  border-block-start: 1px solid var(--ds-connector);
+  border-inline-end: 1px solid var(--ds-connector);
+  transform: rotate(45deg);
+}
+@media (max-width: 600px) {
+  .case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups > li:first-child {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+  .case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups > li:not(:last-child)::after {
+    inset-block-start: auto;
+    inset-block-end: calc(var(--ds-figure-gap) / -2 + 1px);
+    inset-inline: .25rem auto;
+    transform: rotate(135deg);
+  }
+}
+
 .case-editorial-diagram[data-visual="V03-C roles"] .case-editorial-diagram__groups { gap: var(--ds-figure-gap); }
 .case-article .case-editorial-diagram[data-visual="V03-C roles"] .case-editorial-diagram__groups > li {
   display: flex;
