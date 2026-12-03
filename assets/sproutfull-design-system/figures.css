@@ -130,7 +130,7 @@
   .ds-ecosystem__scope p { margin: 0; }
 
   .ds-ecosystem__branches {
-    --skills-gap: 22px;
+    --skills-gap: 32px;
     grid-template-rows: auto auto;
     row-gap: var(--skills-gap);
   }
@@ -146,26 +146,39 @@
     justify-self: end;
     inline-size: calc(300% + 4 * var(--ecosystem-inset));
     margin: 0;
-    padding: 0;
+    padding: clamp(16px,2vw,24px);
     border: 0;
+    background: var(--paper);
   }
-  .ds-ecosystem__skills::before {
+  .ds-ecosystem__skills::before,
+  .ds-ecosystem__skills::after {
     content: "";
     position: absolute;
+    inset-inline-start: 50%;
+    block-size: calc(var(--skills-gap) / 2);
+    pointer-events: none;
+  }
+  .ds-ecosystem__skills::before {
+    inset-block-end: calc(100% + var(--skills-gap) / 2);
+    inline-size: 33.333%;
+    border-inline-end: 1px dashed var(--ds-connector);
+    border-block-end: 1px dashed var(--ds-connector);
+  }
+  .ds-ecosystem__skills::after {
     inset-block-end: 100%;
-    inset-inline-start: 83.333%;
-    block-size: var(--skills-gap);
     border-inline-start: 1px dashed var(--ds-connector);
   }
   .ds-ecosystem__skills > strong,
   .ds-ecosystem__skills > p {
     display: block;
-    margin-inline-start: 66.667%;
+    max-inline-size: 58ch;
+    margin-inline: auto;
+    text-align: center;
   }
   .ds-ecosystem__skill-list {
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 12px 24px;
-    margin-block-start: 12px;
+    gap: 16px clamp(20px,3vw,36px);
+    margin-block-start: 18px;
   }
 }
 
