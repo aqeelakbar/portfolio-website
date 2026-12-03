@@ -1,14 +1,14 @@
 const CASES={
   'sproutfull':{
     title:'Turning environmental reporting into a decision-support tool',eyebrow:'Sproutfull · UX Engineering / Product Design',
-    intro:'Sproutfull began as a tool for calculating environmental footprints. I helped evolve it into a decision-support tool that helps people understand what is driving the result and decide what to do next.',
+    intro:'Sproutfull began as a tool for calculating environmental footprints. I helped evolve it into a decision-support tool where people could understand what was driving a result, judge its reliability and decide what to investigate next.',
     facts:[['Role','UX Engineer / Product Designer'],['Scope','Research, product design, testing and front-end development'],['Product','B2B environmental footprinting platform'],['Product shift','From calculation to decision support']],
     snapshot:{
       narrative:['The calculation MVP began in September 2025 and made environmental footprinting more structured. In January 2026, stakeholder feedback exposed the next product problem: once the number appeared, users still needed to understand what drove it, decide whether they trusted it and know where to investigate.','I reframed the reporting experience around those decisions and carried the model from research and usability testing into React and TypeScript implementation across Organisation, Location and Product.'],
       facts:[['Role','UX Engineer / Product Designer'],['Case-study timeframe','January 2026 – present; calculation MVP began September 2025'],['Team','CTO/backend engineer, sustainability specialists and LCA experts'],['Status','Working product; reporting model still being extended']],
       shift:'From producing an environmental number to helping people understand, trust and act on it.',
-      story:[['Starting point','Calculation and reporting were treated as the end of the workflow.'],['Product signal','“What can we do with this number?”'],['New direction','Result → Focus → Reliability → Evidence → Investigation']],
-      evidence:'In usability testing, a sustainability specialist could identify the main priority, understand why it had been selected and follow the evidence into the underlying contributors.'
+      story:[['Starting point','Calculation and reporting were treated as the end of the workflow.'],['Product signal','“What can we do with this number?”'],['New direction','Result → Focus → Reliability → Evidence → Traceability → Detailed inspection']],
+      evidence:'A focused usability test with one sustainability specialist demonstrated that they could identify the main priority, understand why it had been selected and follow the evidence into the underlying contributors. A shared reporting model was subsequently implemented across Organisation, Location and Product.'
     },
     core:['First, we had to make the calculation usable','The number exposed a bigger question','I redesigned the report around decisions','The direction held. The hierarchy changed.','I made trust inspectable','I carried the product model into code','The number became the starting point'],
     supporting:{
@@ -373,7 +373,25 @@ function createEditorialDiagram(block){
   return figure;
 }
 
+function addProductComparisonSemantics(table,label,rowHeadings=false){
+  if(slug!=='sproutfull')return;
+  table.setAttribute('role','table');
+  table.setAttribute('aria-label',label);
+  [...table.children].forEach((row,index)=>{
+    row.setAttribute('role','row');
+    [...row.children].forEach((cell,column)=>{
+      cell.setAttribute('role',index===0?'columnheader':rowHeadings&&column===0?'rowheader':'cell');
+    });
+  });
+}
+
 function appendBlock(container,block,context){
+  if(slug==='sproutfull'&&(block.type==='report-hierarchy-figure'||block.type==='contributor-demo')){
+    const visual=document.createElement('sproutfull-'+block.type);
+    visual.block=block;
+    container.append(visual);
+    return;
+  }
   if(block.type==='evidence-table'){
     const region=document.createElement('div');region.className='case-evidence-table';
     if(block.visual)region.dataset.visual=block.visual;
@@ -458,7 +476,7 @@ function appendBlock(container,block,context){
     const link=document.createElement('a');link.className='explore case-external-link';link.href=block.href;link.target='_blank';link.rel='noopener noreferrer';const label=document.createElement('span'),arrow=document.createElement('span');label.textContent=block.label;arrow.textContent='↗';link.append(label,arrow);container.append(link);return;
   }
   if(block.type==='report-levels'){
-    const grid=document.createElement('div');grid.className='report-levels';block.items.forEach(item=>{const article=document.createElement('article'),trigger=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span'),question=document.createElement('strong');trigger.type='button';trigger.className='report-levels__trigger';trigger.setAttribute('aria-label','Enlarge '+item.label+' report detail');trigger.addEventListener('click',()=>openImageDialog(item));img.src=item.src;img.alt=item.alt;img.loading='lazy';img.decoding='async';img.width=item.width;img.height=item.height;trigger.append(img);label.className='meta';label.textContent=item.label;question.textContent=item.question;article.append(trigger,label,question);appendImageDisclosure(article,item.imageDisclosure);grid.append(article)});container.append(grid);return;
+    const grid=document.createElement('div');grid.className='report-levels';block.items.forEach(item=>{const article=document.createElement('article'),trigger=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span'),question=document.createElement('strong');trigger.type='button';trigger.className='report-levels__trigger';trigger.setAttribute('aria-label','Enlarge '+item.label+' report detail');if(item.nativeResolution)trigger.setAttribute('aria-haspopup','dialog');trigger.addEventListener('click',()=>openImageDialog(item));img.src=item.src;img.alt=item.alt;img.loading='lazy';img.decoding='async';img.width=item.width;img.height=item.height;trigger.append(img);label.className='meta';label.textContent=item.label;question.textContent=item.question;article.append(trigger,label,question);appendImageDisclosure(article,item.imageDisclosure);grid.append(article)});container.append(grid);return;
   }
   if(block.type==='workflow-chain'){
     const list=document.createElement('ol');list.setAttribute('role','list');list.className='workflow-chain';if(block.items.length!==4)list.classList.add('workflow-chain--flex');block.items.forEach(text=>{const item=document.createElement('li');item.textContent=text;list.append(item)});container.append(list);return;
@@ -466,7 +484,9 @@ function appendBlock(container,block,context){
   if(block.type==='trust-model'){
     const model=document.createElement('div');model.className='trust-model';
     const labels=block.headings||['Layer','User question','What the interface reveals'];const head=document.createElement('div');head.className='trust-model__head';labels.forEach(text=>{const cell=document.createElement('span');cell.textContent=text;head.append(cell)});model.append(head);
-    block.rows.forEach(([layer,question,reveals])=>{const row=document.createElement('div');row.className='trust-model__row';[layer,question,reveals].forEach((text,index)=>{const cell=document.createElement(index===0?'strong':'p');cell.textContent=text;if(index>0)cell.dataset.label=labels[index];row.append(cell)});model.append(row)});container.append(model);return;
+    block.rows.forEach(([layer,question,reveals])=>{const row=document.createElement('div');row.className='trust-model__row';[layer,question,reveals].forEach((text,index)=>{const cell=document.createElement(index===0?'strong':'p');cell.textContent=text;if(index>0)cell.dataset.label=labels[index];row.append(cell)});model.append(row)});
+    addProductComparisonSemantics(model,'Reliability and evidence layers',true);
+    container.append(model);return;
   }
   if(block.type==='hierarchy-sequence'){
     const list=document.createElement('ol');list.className='hierarchy-sequence';block.items.forEach(text=>{const item=document.createElement('li');item.textContent=text;list.append(item)});container.append(list);return;
@@ -479,7 +499,9 @@ function appendBlock(container,block,context){
   }
   if(block.type==='evidence-grid'){
     const grid=document.createElement('div');grid.className='evidence-grid'+(block.variant?' evidence-grid--'+block.variant:'');
-    if(block.metricValues)grid.classList.add('evidence-grid--metric-values');block.items.forEach(([name,value])=>{const item=document.createElement('div'),heading=document.createElement('strong'),copy=document.createElement('p');if(block.metricValues)setEvidenceValue(heading,name);else heading.textContent=name;copy.textContent=value;item.append(heading,copy);grid.append(item)});
+    if(block.metricValues)grid.classList.add('evidence-grid--metric-values');block.items.forEach(([name,value,qualification])=>{const item=document.createElement('div'),heading=document.createElement('strong'),copy=document.createElement('p');if(block.metricValues)setEvidenceValue(heading,name);else heading.textContent=name;copy.textContent=value;item.append(heading,copy);
+      if(qualification)item.append(diagramText('p',qualification,'case-evidence-qualification'));
+      grid.append(item)});
     block.entries?.forEach(parts=>{const item=document.createElement('div'),copy=document.createElement('p');appendInline(copy,parts,block.metricValues);item.append(copy);grid.append(item)});
     container.append(grid);return;
   }
@@ -496,7 +518,9 @@ function appendBlock(container,block,context){
   if(block.type==='comparison'){
     const comparison=document.createElement('div');comparison.className='workflow-comparison'+(block.variant?' workflow-comparison--'+block.variant:'');
     const labels=block.headings||['Existing workflow','First MVP target'];const headings=document.createElement('div');headings.className='workflow-comparison__head';labels.forEach(text=>{const heading=document.createElement('span');heading.textContent=text;headings.append(heading)});comparison.append(headings);
-    block.rows.forEach(([before,after])=>{const row=document.createElement('div');row.className='workflow-comparison__row';const first=document.createElement('p'),second=document.createElement('p');first.textContent=before;first.dataset.label=labels[0];second.textContent=after;second.dataset.label=labels[1];row.append(first,second);comparison.append(row)});container.append(comparison);return;
+    block.rows.forEach(([before,after])=>{const row=document.createElement('div');row.className='workflow-comparison__row';const first=document.createElement('p'),second=document.createElement('p');first.textContent=before;first.dataset.label=labels[0];second.textContent=after;second.dataset.label=labels[1];row.append(first,second);comparison.append(row)});
+    addProductComparisonSemantics(comparison,labels.join(' compared with '));
+    container.append(comparison);return;
   }
   if(block.type==='engineering-evidence'){
     const evidence=document.createElement('aside');evidence.className='engineering-evidence';
@@ -522,7 +546,7 @@ function appendBlock(container,block,context){
         const label=document.createElement('span');
         label.className='case-figure__enlarge';
         label.textContent='Enlarge image';
-        trigger.setAttribute('aria-label',label.textContent+': '+context);
+        trigger.setAttribute('aria-label',label.textContent+': '+(slug==='sproutfull'?block.alt||context:context));
         trigger.setAttribute('aria-haspopup','dialog');
         trigger.append(label);
       }else{
