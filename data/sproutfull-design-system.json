@@ -1391,6 +1391,7 @@
       "type": "editorial-diagram",
       "variant": "sequence",
       "title": "Rethinking transparency",
+      "visual": "transparency-refinement",
       "groups": [
         {
           "label": "Research and stakeholder feedback",
