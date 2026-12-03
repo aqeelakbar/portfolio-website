@@ -122,7 +122,7 @@
       "type": "p"
     },
     {
-      "text": "There was no new brief. I treated the feedback as a product signal, returned to the research and reconsidered the wider job surrounding the calculation.",
+      "text": "There was no new brief. I treated the feedback as a product signal and returned to the research to understand what users needed beyond the calculation. This meant questioning the original scope of the product, rather than simply improving the existing reporting experience.",
       "type": "p"
     },
     {
@@ -204,8 +204,8 @@
       "type": "image",
       "variant": "domain-map",
       "width": 2207,
-      "zoom": true,
-      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
+      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed.",
+      "nativeResolution": true
     },
     {
       "text": "How I tested the direction",
@@ -258,11 +258,11 @@
       "type": "decision-questions"
     },
     {
-      "text": "I brought the interpretation needed for a next decision closer to the result.",
+      "text": "Rather than asking users to work through the underlying data to establish what mattered, I wanted the report to give them a starting point for their investigation.",
       "type": "p"
     },
     {
-      "text": "Across Organisation, Location and Product, that meant surfacing hotspots, contributors, comparisons and evidence while preserving access to the calculation.",
+      "text": "Across Organisation, Location and Product, I introduced hotspots, contributors, comparisons and supporting evidence. The intention was to help users establish where to focus while retaining access to the underlying calculation.",
       "type": "p"
     },
     {
@@ -273,7 +273,8 @@
       "type": "image",
       "variant": "concept-primary",
       "width": 1500,
-      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+      "nativeResolution": true
     },
     {
       "alt": "Early Location report with environmental impact, Scope breakdown and main contributor information",
@@ -283,7 +284,8 @@
       "type": "image",
       "variant": "concept-secondary",
       "width": 1500,
-      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+      "nativeResolution": true
     },
     {
       "alt": "Early Product report organised around lifecycle stages, hotspots and contributor analysis",
@@ -293,7 +295,8 @@
       "type": "image",
       "variant": "concept-secondary",
       "width": 1425,
-      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+      "nativeResolution": true
     },
     {
       "text": "These versions moved interpretation closer to the result, but useful information now competed for attention.",
@@ -406,10 +409,11 @@
       "type": "image",
       "variant": "test-revision",
       "width": 1423,
-      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+      "nativeResolution": true
     },
     {
-      "text": "Reviewing the first revision against the feedback, I simplified the hierarchy again. The refined reporting sequence became:",
+      "text": "The first revision addressed the individual findings, but I wanted to reconsider how the report worked as a whole. Returning to the feedback, I simplified the hierarchy further, organising the report around the order in which users needed information.",
       "type": "p"
     },
     {
@@ -426,6 +430,67 @@
     {
       "text": "Each layer answered the next question while allowing supporting detail to remain available without competing with the primary decision.",
       "type": "p"
+    },
+    {
+      "type": "report-hierarchy-figure",
+      "title": "How the Location report hierarchy changed",
+      "caption": "Simplified reconstruction of the reporting hierarchy. The first state follows the post-test Location capture. The refined state combines the Location driver and linked-product detail with the shared reporting sequence visible in the Product report. No further usability test of the refined model is documented.",
+      "states": [
+        {
+          "name": "First post-test revision",
+          "areas": [
+            {
+              "label": "Result",
+              "items": [
+                "Headline metrics"
+              ]
+            },
+            {
+              "label": "Focus",
+              "items": [
+                "Priority and interpretation",
+                "Reliability moved earlier"
+              ]
+            },
+            {
+              "label": "Supporting investigation",
+              "items": [
+                "Evidence steps exposed together",
+                "Full calculation details",
+                "Linked-product context lower on the page"
+              ]
+            }
+          ],
+          "annotation": "Reliability moved closer to the result, but evidence still competed for attention. Linked-product context remained separate from the investigation path."
+        },
+        {
+          "name": "Refined reporting model",
+          "areas": [
+            {
+              "label": "Result",
+              "items": [
+                "Headline metrics"
+              ]
+            },
+            {
+              "label": "Focus",
+              "items": [
+                "Priority and interpretation",
+                "Reliability in the decision path"
+              ]
+            },
+            {
+              "label": "Supporting investigation",
+              "items": [
+                "Focused evidence with linked-product context",
+                "Traceability",
+                "Detailed inspection"
+              ]
+            }
+          ],
+          "annotation": "Product context became part of the evidence trail. Supporting detail became available progressively."
+        }
+      ]
     },
     {
       "label": "What testing changed",
@@ -485,16 +550,18 @@
       "type": "image",
       "variant": "trust-overview",
       "width": 1500,
-      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+      "nativeResolution": true
     },
     {
-      "alt": "Reliability section showing confidence, lifecycle-stage coverage and data quality",
+      "alt": "Product Reliability detail showing High confidence, 100.0% lifecycle-stage attribution coverage and no unresolved issues",
       "caption": "Reliability makes the basis for confidence explicit: the dominant lifecycle stage, coverage and unresolved data issues.",
       "height": 245,
       "src": "/assets/sproutfull-review/reliability-detail.png",
       "type": "image",
       "variant": "trust-detail",
-      "width": 748
+      "width": 748,
+      "nativeResolution": true
     },
     {
       "alt": "Evidence trail connecting the impact category to the hotspot and main contributor",
@@ -504,7 +571,8 @@
       "type": "image",
       "variant": "trust-detail",
       "width": 730,
-      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+      "nativeResolution": true
     },
     {
       "alt": "Traceability and detailed inspection controls for verifying the product result",
@@ -513,10 +581,19 @@
       "src": "/assets/sproutfull-review/verification-detail.png",
       "type": "image",
       "variant": "trust-detail",
-      "width": 748
+      "width": 748,
+      "nativeResolution": true
     },
     {
-      "text": "The same structure also needed to expose missing inputs, coverage gaps and assumptions when they were present. A cleaner interface could not come at the cost of hiding uncertainty.",
+      "text": "The same structure needed to work when the underlying data was incomplete. Missing inputs, coverage gaps and assumptions could change how someone interpreted the result and whether they had enough information to act on it.",
+      "type": "p"
+    },
+    {
+      "text": "The challenge was to make those limitations visible without overwhelming the user with information that wasn't relevant to their next decision.",
+      "type": "p"
+    },
+    {
+      "text": "A cleaner interface could not come at the cost of hiding uncertainty.",
       "type": "p"
     },
     {
@@ -611,38 +688,45 @@
       "type": "engineering-evidence"
     },
     {
-      "text": "I implemented the shared logic across Organisation, Location and Product, then validated the cases most likely to make the interface say something misleading:",
+      "text": "I implemented the shared logic across Organisation, Location and Product.",
       "type": "p"
     },
     {
-      "items": [
-        [
-          "Missing values",
-          "Missing does not become zero"
-        ],
-        [
-          "Zeroes",
-          "Only meaningful positive values can lead"
-        ],
-        [
-          "Ties",
-          "Equal leaders remain visible"
-        ],
-        [
-          "Hierarchy",
-          "Comparison follows the valid reporting context"
-        ],
-        [
-          "Denominators",
-          "Percentages use the correct total"
-        ],
-        [
-          "Consistency",
-          "Shared rules keep their meaning across reports"
-        ]
-      ],
-      "type": "evidence-grid",
-      "variant": "validation"
+      "type": "contributor-demo",
+      "title": "How contributor data changes the result",
+      "caption": "Fictional data. The assertions describe expected behaviour under the documented ranking contract.",
+      "scenarios": [
+        {
+          "name": "Missing data",
+          "values": [
+            420,
+            null,
+            0
+          ],
+          "decision": "A leads among known contributors. B remains unknown and C is a measured zero.",
+          "assertion": "Missing values remain distinguishable from measured zeroes."
+        },
+        {
+          "name": "Equal leaders",
+          "values": [
+            420,
+            420,
+            120
+          ],
+          "decision": "A and B remain joint leaders.",
+          "assertion": "Equal highest values are returned as joint leaders."
+        },
+        {
+          "name": "Rounding",
+          "values": [
+            420.14,
+            420.12,
+            120
+          ],
+          "decision": "A leads even though both values display as 420 kg CO₂e.",
+          "assertion": "Ranking uses unrounded values, not display values."
+        }
+      ]
     },
     {
       "text": "I used Codex to audit existing ranking paths, refactor shared logic and generate regression cases. It increased the breadth and speed of validation, but it did not decide what the product rules should mean.",
@@ -662,88 +746,17 @@
       "type": "h3"
     },
     {
-      "text": "As the reporting model matured, I wanted the reasoning behind it to survive beyond individual screens and individual contributors.",
+      "text": "The reporting work also informed how we documented product intent, implementation rules and reusable interface patterns. I carried this work into the wider design system so subsequent development could build on those decisions rather than revisit them.",
       "type": "p"
     },
     {
-      "text": "Organisation became the first reference implementation. Once that model stabilised, I used the same product questions to shape Location and Product rather than redesigning each reporting level from scratch.",
-      "type": "p"
-    },
-    {
-      "items": [
-        "Product intent",
-        "UX rules",
-        "Interface patterns",
-        "Shipped experience"
-      ],
-      "type": "workflow-chain"
-    },
-    {
-      "text": "I captured the learning in three connected layers:",
-      "type": "p"
-    },
-    {
-      "text": "Product Book: Intent",
-      "type": "h4"
-    },
-    {
-      "text": "A plain-English reference for what Sproutfull is, the problem it addresses and the purpose of the reporting experience.",
-      "type": "p"
-    },
-    {
-      "alt": "Sproutfull Product Book documenting the intent behind the reporting model",
-      "caption": "Sanitised reconstruction of the Product Book interface showing product purpose, audience and related resources.",
-      "height": 1840,
-      "src": "/assets/sproutfull-review/documentation-intent.png",
-      "type": "image",
-      "width": 2500,
-      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
-    },
-    {
-      "text": "Playbook: Rules",
-      "type": "h4"
-    },
-    {
-      "text": "The operational rules for hierarchy, reliability, evidence, traceability and inspection.",
-      "type": "p"
-    },
-    {
-      "alt": "Sproutfull Playbook documenting reusable product and UX rules",
-      "caption": "Sanitised reconstruction of the Playbook interface showing illustrative guidance for presenting a result and its supporting detail.",
-      "height": 1840,
-      "src": "/assets/sproutfull-review/documentation-guidance.png",
-      "type": "image",
-      "width": 2500,
-      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
-    },
-    {
-      "text": "Design system: Patterns",
-      "type": "h4"
-    },
-    {
-      "text": "The tokens, components and applied interface patterns that carry those rules into the product.",
-      "type": "p"
-    },
-    {
-      "alt": "Sproutfull Design System documenting reusable reporting interface patterns",
-      "caption": "Sanitised reconstruction of the Design System interface showing a reusable metric summary and disclosure patterns with fictional data.",
-      "height": 1990,
-      "src": "/assets/sproutfull-review/documentation-patterns.png",
-      "type": "image",
-      "width": 2500,
-      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
-    },
-    {
-      "text": "New reporting work could now start from an established product model rather than reopening the same structural questions each time.",
-      "type": "p"
-    },
-    {
-      "text": "Shared components and automated tests then helped protect those semantics in the implementation.",
-      "type": "p"
-    },
-    {
-      "text": "The aim was not to make every report identical. It was to preserve the same decision model while allowing Organisation, Location and Product to keep their own meaning.",
-      "type": "p"
+      "type": "p",
+      "inline": [
+        {
+          "text": "Explore how this evolved in the Sproutfull Design System case study.",
+          "href": "https://www.aqeelakbar.me/work/sproutfull-design-system/"
+        }
+      ]
     },
     {
       "text": "10 - SHIPPED SYSTEM",
@@ -770,7 +783,8 @@
           "question": "Where is impact concentrated, and where should we focus?",
           "src": "/assets/sproutfull-review/organisation-final.png",
           "width": 720,
-          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+          "nativeResolution": true
         },
         {
           "alt": "Location report tracing the main driver and linked product context",
@@ -779,7 +793,8 @@
           "question": "What is driving the footprint here?",
           "src": "/assets/sproutfull-review/location-final.png",
           "width": 720,
-          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+          "nativeResolution": true
         },
         {
           "alt": "Product report showing the main contributor and reliability information",
@@ -788,7 +803,8 @@
           "question": "What is contributing most to this footprint?",
           "src": "/assets/sproutfull-review/product-final.png",
           "width": 720,
-          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
+          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality.",
+          "nativeResolution": true
         }
       ],
       "type": "report-levels"
@@ -807,30 +823,38 @@
       "type": "h3"
     },
     {
-      "text": "The clearest early evidence came from the focused usability test; the product outcome was a shared reporting model implemented across all three levels.",
-      "type": "p"
-    },
-    {
-      "text": "One sustainability specialist could identify the main priority, understand why it had been selected and follow the evidence into the underlying contributors. They also connected the model to a practical commercial use case: identifying higher-impact products and considering lower-impact alternatives for customers.",
-      "type": "p"
-    },
-    {
-      "text": "The work established change at three levels:",
-      "type": "p"
+      "type": "evidence-grid",
+      "variant": "outcomes",
+      "items": [
+        [
+          "What testing demonstrated",
+          "In a focused usability test, a sustainability specialist could identify the main priority, understand why it had been selected and follow the evidence into the underlying contributors.",
+          "Directional evidence from one participant."
+        ],
+        [
+          "What was implemented",
+          "A shared reporting model across Organisation, Location and Product, supported by reusable interface patterns, documented product rules and automated regression tests."
+        ],
+        [
+          "The commercial opportunity",
+          "The participant identified a practical use case: comparing the environmental impact of products and considering lower-impact alternatives for customers.",
+          "Customer-identified opportunity, not a measured commercial outcome."
+        ]
+      ]
     },
     {
       "items": [
         [
           "For users",
-          "A footprint became something people could understand, question and investigate."
+          "The footprint became a starting point for investigation, with access to the evidence, limitations and underlying contributors needed to make an informed judgement."
         ],
         [
           "For the product",
-          "Organisation, Location and Product reports now support decisions beyond the calculation."
+          "Organisation, Location and Product moved beyond presenting environmental calculations, sharing a decision-support model adapted to each reporting context."
         ],
         [
           "For the team",
-          "The three reporting levels now share a model supported by documentation, components and automated tests."
+          "Product decisions were carried into reusable interface patterns, documented rules and automated tests, providing a foundation for extending the reporting experience."
         ]
       ],
       "type": "evidence-grid",
