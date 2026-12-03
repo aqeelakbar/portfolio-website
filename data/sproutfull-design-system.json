@@ -114,6 +114,61 @@
       "text": "Before establishing the visual foundations, I needed to understand what users were trying to achieve, how the product should behave and which decisions needed to remain consistent across different reporting contexts."
     },
     {
+      "type": "h3",
+      "text": "Establishing shared design principles"
+    },
+    {
+      "type": "p",
+      "text": "I facilitated a workshop with the team to explore how the Sproutfull experience should feel, what it should avoid, how it should sound and how it should look. We used an importance scale to help prioritise the qualities that mattered."
+    },
+    {
+      "type": "p",
+      "text": "I wanted to understand different perspectives and establish a common direction rather than impose my own interpretation of what the product should be. I synthesised the findings into principles centred around clarity, trust, practical simplicity, human communication and a calm, structured visual experience."
+    },
+    {
+      "type": "editorial-diagram",
+      "variant": "sequence",
+      "title": "From shared perspectives to design direction",
+      "groups": [
+        {
+          "label": "Team workshop",
+          "items": [
+            "Should feel: trustworthy, actionable, intelligent and human.",
+            "Should never feel: overly technical, aggressive, unreliable or unnecessarily complex.",
+            "Sounds like: calm, confident, honest and knowledgeable.",
+            "Look like: clean, structured, minimal and fresh."
+          ]
+        },
+        {
+          "label": "Synthesised principles",
+          "items": [
+            "Trust through clarity",
+            "Practical, not burdensome",
+            "Intelligent but human",
+            "Calm confidence",
+            "Structured and fresh"
+          ]
+        },
+        {
+          "label": "Design direction",
+          "items": [
+            "Visual hierarchy and restrained colour",
+            "Clear, evidence-led language",
+            "Progressive disclosure and reliability patterns"
+          ]
+        }
+      ],
+      "note": "Retrospective synthesis of the June 2026 workshop discussion and subsequent documented design direction. Not a reproduction of the original workshop board."
+    },
+    {
+      "type": "p",
+      "text": "These themes helped inform the visual direction and supporting guidance, alongside the product's functional requirements."
+    },
+    {
+      "type": "h3",
+      "text": "Connecting product knowledge"
+    },
+    {
       "type": "p",
       "text": "I organised this knowledge into three connected resources: the Product Book, Playbook and Design System."
     },
@@ -227,6 +282,10 @@
     {
       "type": "p",
       "text": "My challenge was to translate that identity into a visual language suited to a data-heavy software product."
+    },
+    {
+      "type": "p",
+      "text": "The workshop themes of calm confidence, clarity and structure provided a useful reference when translating the brand into the product interface."
     },
     {
       "type": "p",
