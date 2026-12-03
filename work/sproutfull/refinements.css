@@ -23,6 +23,19 @@
   font-size: .75rem;
 }
 
+.snapshot-story > div {
+  min-block-size: 0;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+@media (min-width: 561px) {
+  .report-levels article {
+    padding-inline: 18px;
+    border-inline-start: 1px solid transparent;
+  }
+}
+
 .evidence-grid--outcomes > div {
   min-inline-size: 0;
   min-block-size: 0;
