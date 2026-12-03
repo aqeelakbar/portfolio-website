@@ -134,14 +134,15 @@
               {
                 "label": "AI skills and workflows · Evolving",
                 "items": [
+                  "Shared context and task-specific guidance",
                   "AI-assisted engineering",
-                  "Marketing skills",
-                  "PowerPoint skills",
-                  "Sproutfull Framer skill — website design and implementation guidance"
+                  "Sproutfull Social Images — branded social content",
+                  "PowerPoint — presentation creation",
+                  "Framer Design Guardian — website review"
                 ]
               }
             ],
-            "note": "Conceptual ecosystem map. Relationships represent shared knowledge and design direction, not automated synchronisation or verified integration between tools."
+            "note": "Conceptual ecosystem map. Shared knowledge can inform specialist skills and workflows, with human review and approval. The root-agent approach is an exploration, not a verified common runtime or automated synchronisation between tools."
           },
           {
             "type": "p",
@@ -1303,6 +1304,55 @@
     {
       "type": "p",
       "text": "Rather than leaving these decisions within an AI conversation, the workflow persisted the approved knowledge in the repository for future use."
+    },
+    {
+      "type": "h3",
+      "text": "Extending shared foundations beyond engineering"
+    },
+    {
+      "type": "p",
+      "text": "I wanted the knowledge we had established to be useful to people outside product design and engineering. I explored specialist AI skills that could apply the same foundations within different working environments."
+    },
+    {
+      "type": "p",
+      "text": "The Sproutfull Social Images skill was developed to support branded social content. The Framer Design Guardian takes a different approach: reviewing website changes against existing brand guidance, accessibility requirements and product knowledge, while distinguishing genuine inconsistencies from opportunities to evolve the system."
+    },
+    {
+      "type": "evidence-detail",
+      "title": "Specialist skills and their responsibilities",
+      "blocks": [
+        {
+          "type": "evidence-table",
+          "title": "Applying shared foundations",
+          "headings": [
+            "Skill or workflow",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "Engineering",
+              "Implementation guidance, constraints and validation."
+            ],
+            [
+              "Social Images",
+              "Branded visual content generation and review."
+            ],
+            [
+              "Framer Design Guardian",
+              "Evidence-led website review and design governance."
+            ],
+            [
+              "PowerPoint",
+              "Presentation creation using shared foundations."
+            ]
+          ],
+          "caption": "The Framer Guardian has a documented 15-scenario evaluation set and calibration fixtures. Wider adoption, evaluation results and automated integration across these skills have not been established."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The distinction is important to me: AI can help someone create something or review it against established guidance, but decisions about what is appropriate and when the system should evolve remain with people."
     },
     {
       "type": "h3",
