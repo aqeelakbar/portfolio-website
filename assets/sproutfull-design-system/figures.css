@@ -1,5 +1,5 @@
 /* Figure treatments for the Design System case study. */
-[data-case="sproutfull-design-system"] .case-article {
+[data-case="sproutfull-design-system"] :is(.case-article,.case-scan) {
   --ds-accent: #3459a3;
   --ds-connector: #6981ad;
   --ds-tint: #f2f5fa;
@@ -20,6 +20,204 @@
 }
 
 .case-editorial-diagram > figcaption { margin-block-end: var(--ds-figure-gap); }
+
+.ds-ecosystem {
+  --ecosystem-inset: clamp(8px,1.5vw,16px);
+  margin: 28px 0;
+  overflow-wrap: anywhere;
+}
+.ds-ecosystem > figcaption {
+  padding: 0;
+  border: 0;
+}
+.ds-ecosystem__architecture {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(128px,16%,180px);
+  gap: var(--ds-figure-gap);
+}
+.ds-ecosystem__scope {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  align-content: center;
+  padding-inline-start: var(--ecosystem-inset);
+  border-inline-start: 2px solid var(--ds-connector);
+}
+.ds-ecosystem__map {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.ds-ecosystem__label { display: block; margin-block-end: 10px; }
+.ds-ecosystem__label--environments {
+  margin: 12px 0 0;
+  text-align: center;
+}
+.ds-ecosystem__foundations,
+.ds-ecosystem .ds-ecosystem__branches {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 0;
+}
+.ds-ecosystem__foundations > div,
+.ds-ecosystem__branches > li {
+  min-width: 0;
+  padding-inline: var(--ecosystem-inset);
+}
+.ds-ecosystem__foundations dt,
+.ds-ecosystem__skill-list dt { font-weight: 700; }
+.ds-ecosystem__foundations dd,
+.ds-ecosystem__skill-list dd,
+.ds-ecosystem__architecture p,
+.ds-ecosystem__note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.ds-ecosystem__map > .ds-connector {
+  height: 28px;
+  margin: 8px 0;
+}
+.ds-ecosystem__map > .ds-connector--merge { transform: scaleY(-1); }
+.ds-ecosystem__knowledge {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 8px 14px;
+  color: var(--ds-accent);
+  background: var(--ds-tint);
+  text-align: center;
+}
+.ds-ecosystem__status {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--ds-accent);
+  font-size: .8125rem;
+  font-weight: 500;
+}
+.ds-ecosystem__skills {
+  margin-block-start: 12px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px dashed var(--ds-connector);
+}
+.ds-ecosystem__skill-list {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: .875rem;
+}
+.ds-ecosystem__note { margin-block-start: 20px; }
+
+@media (min-width: 1101px) {
+  .case-scan > .deep-dive[open]:has(.ds-ecosystem) { border-color: transparent; }
+  .ds-ecosystem__architecture {
+    grid-template-columns: minmax(0,1fr);
+    gap: 20px;
+  }
+  .ds-ecosystem__scope,
+  .ds-ecosystem__map { grid-area: auto; }
+  .ds-ecosystem__scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 8px 12px;
+    border: 0;
+    background: var(--ds-tint);
+  }
+  .ds-ecosystem__scope strong { color: var(--ds-accent); }
+  .ds-ecosystem__scope p { margin: 0; }
+
+  .ds-ecosystem__branches {
+    --skills-gap: 32px;
+    grid-template-rows: auto auto;
+    row-gap: var(--skills-gap);
+  }
+  .ds-ecosystem__branches > li {
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: subgrid;
+  }
+  .ds-ecosystem__skills {
+    position: relative;
+    grid-row: 2;
+    justify-self: end;
+    inline-size: calc(300% + 4 * var(--ecosystem-inset));
+    margin: 0;
+    padding: clamp(16px,2vw,24px);
+    border: 0;
+    background: var(--paper);
+  }
+  .ds-ecosystem__skills::before,
+  .ds-ecosystem__skills::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 50%;
+    block-size: calc(var(--skills-gap) / 2);
+    pointer-events: none;
+  }
+  .ds-ecosystem__skills::before {
+    inset-block-end: calc(100% + var(--skills-gap) / 2);
+    inline-size: 33.333%;
+    border-inline-end: 1px dashed var(--ds-connector);
+    border-block-end: 1px dashed var(--ds-connector);
+  }
+  .ds-ecosystem__skills::after {
+    inset-block-end: 100%;
+    border-inline-start: 1px dashed var(--ds-connector);
+  }
+  .ds-ecosystem__skills > strong,
+  .ds-ecosystem__skills > p {
+    display: block;
+    max-inline-size: 58ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .ds-ecosystem__skill-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px clamp(20px,3vw,36px);
+    margin-block-start: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ds-ecosystem__architecture { grid-template-columns: minmax(0,1fr); }
+  .ds-ecosystem__scope,
+  .ds-ecosystem__map { grid-area: auto; }
+  .ds-ecosystem__map > .ds-connector { display: none; }
+  .ds-ecosystem__knowledge {
+    margin: 12px 0 0;
+    text-align: start;
+  }
+  .ds-ecosystem__label--environments {
+    margin-block: 16px 10px;
+    text-align: start;
+  }
+  .ds-ecosystem__foundations,
+  .ds-ecosystem .ds-ecosystem__branches {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    padding-inline-start: 14px;
+    border-inline-start: 1px solid var(--ds-connector);
+  }
+  .ds-ecosystem__foundations > div,
+  .ds-ecosystem__branches > li {
+    position: relative;
+    padding-inline: 0;
+  }
+  .ds-ecosystem__foundations > div::before,
+  .ds-ecosystem__branches > li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: .72em;
+    inset-inline-start: -14px;
+    width: 9px;
+    border-block-start: 1px solid var(--ds-connector);
+  }
+}
+
 .case-editorial-diagram .case-editorial-diagram__note {
   margin-block-start: 16px;
   line-height: 1.55;
@@ -72,6 +270,83 @@
 .ds-diagram-output .ds-stage { margin-block-end: 1px; }
 .case-editorial-diagram .ds-diagram-output .case-editorial-diagram__anchor { margin: 0; }
 
+
+.case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) {
+  --sequence-gap: clamp(26px,3vw,36px);
+  --sequence-inset: 24px;
+}
+.case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) > figcaption {
+  border: 0;
+  padding: 0;
+}
+.case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups {
+  grid-template-columns: minmax(0,1fr);
+  grid-auto-flow: row;
+  gap: var(--sequence-gap);
+}
+.case-article .case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,.66fr) minmax(0,1.34fr);
+  gap: clamp(10px,2.1vw,22px);
+  border: 0;
+  padding: 0 0 0 var(--sequence-inset);
+}
+.case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups > li::before,
+.case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 5px;
+}
+.case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups > li::before {
+  width: 7px;
+  height: 7px;
+  inset-block-start: .46rem;
+  transform: translateX(-3px) rotate(45deg);
+  border-block-end: 1px solid var(--ds-connector);
+  border-inline-end: 1px solid var(--ds-connector);
+}
+.case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups > li:first-child::before {
+  border: 1px solid var(--ds-accent);
+  border-radius: 50%;
+  transform: translateX(-3px);
+}
+.case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups > li:not(:last-child)::after {
+  inset-block: .9rem calc(-1 * var(--sequence-gap) - .55rem);
+  border-inline-start: 1px solid var(--ds-connector);
+}
+.case-article .case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups > li > ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.case-article .case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups li li {
+  font-size: .875rem;
+}
+.case-article .case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups > li:nth-child(-n+2) > ul {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: clamp(12px,2.4vw,24px);
+}
+.case-article .case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups > li:first-child > ul {
+  row-gap: 12px;
+}
+.ds-sequence__prompt {
+  color: var(--ink);
+  margin-block-end: 4px;
+}
+.case-article .case-editorial-diagram[data-visual="transparency-refinement"] .case-editorial-diagram__groups > li:last-child li:last-child {
+  color: var(--ds-accent);
+  font-size: clamp(1.05rem,2.1vw,1.35rem);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+  .case-article .case-editorial-diagram:is([data-visual="workshop-principles"],[data-visual="transparency-refinement"]) .case-editorial-diagram__groups > li,
+  .case-article .case-editorial-diagram[data-visual="workshop-principles"] .case-editorial-diagram__groups > li:nth-child(-n+2) > ul {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
 
 .case-editorial-diagram[data-visual="V03-C roles"] .case-editorial-diagram__groups { gap: var(--ds-figure-gap); }
 .case-article .case-editorial-diagram[data-visual="V03-C roles"] .case-editorial-diagram__groups > li {

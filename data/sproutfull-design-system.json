@@ -76,6 +76,98 @@
           ]
         ],
         "metricValues": true
+      },
+      {
+        "type": "evidence-detail",
+        "title": "The design system ecosystem",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "As the design system evolved, its role extended beyond reusable components and visual foundations. I began exploring how shared product knowledge, design principles and implementation guidance could support different disciplines and working environments."
+          },
+          {
+            "type": "editorial-diagram",
+            "variant": "ecosystem",
+            "title": "How shared foundations inform different working environments",
+            "layers": [
+              {
+                "id": "foundations",
+                "label": "Shared foundations",
+                "items": [
+                  {
+                    "label": "Product Book",
+                    "description": "Product intent, user needs and domain knowledge."
+                  },
+                  {
+                    "label": "Playbook",
+                    "description": "Principles, interaction guidance, constraints and validation."
+                  },
+                  {
+                    "label": "Design System",
+                    "description": "Canonical tokens, React components and reusable patterns."
+                  }
+                ]
+              },
+              {
+                "id": "knowledge",
+                "label": "Shared product knowledge and standards"
+              },
+              {
+                "id": "environments",
+                "label": "Working environments",
+                "items": [
+                  {
+                    "label": "React / CSS",
+                    "description": "Product design and front-end implementation.",
+                    "status": "In use"
+                  },
+                  {
+                    "label": "Figma",
+                    "description": "Retrospective library reconstruction for design exploration.",
+                    "status": "In progress"
+                  },
+                  {
+                    "label": "AI-assisted working environments",
+                    "description": "Shared context and task-specific guidance.",
+                    "status": "Evolving",
+                    "skills": {
+                      "label": "Specialist AI skills and workflows",
+                      "description": "Examples within AI-assisted working environments.",
+                      "items": [
+                        {
+                          "label": "Engineering",
+                          "description": "Implementation and validation."
+                        },
+                        {
+                          "label": "Sproutfull Social Images",
+                          "description": "Branded social content."
+                        },
+                        {
+                          "label": "PowerPoint",
+                          "description": "Presentation creation."
+                        },
+                        {
+                          "label": "Framer Design Guardian",
+                          "description": "Website review and governance."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "judgement",
+                "label": "Human judgement",
+                "description": "Review, decisions, exceptions and approval across the ecosystem."
+              }
+            ],
+            "note": "Conceptual ecosystem map. Shared knowledge can inform specialist skills and workflows, with human review and approval. The root-agent approach is an exploration, not a verified common runtime or automated synchronisation between tools."
+          },
+          {
+            "type": "p",
+            "text": "The intention is to establish common foundations while giving people the freedom to choose the tools and approaches that best support their work."
+          }
+        ]
       }
     ]
   },
@@ -111,7 +203,76 @@
     },
     {
       "type": "p",
-      "text": "Before establishing the visual foundations, I needed to understand what users were trying to achieve, how the product should behave and which decisions needed to remain consistent across different reporting contexts."
+      "text": "As the visual foundations evolved, I needed to understand what users were trying to achieve, how the product should behave and which decisions needed to remain consistent across different reporting contexts."
+    },
+    {
+      "type": "h3",
+      "text": "Establishing shared design principles"
+    },
+    {
+      "type": "p",
+      "text": "I facilitated a workshop with the team to explore how the Sproutfull experience should feel, what it should avoid, how it should sound and how it should look. We used an importance scale to help prioritise the qualities that mattered."
+    },
+    {
+      "type": "p",
+      "text": "I wanted to understand different perspectives and establish a common direction rather than impose my own interpretation of what the product should be. I synthesised the findings into principles centred around clarity, trust, practical simplicity, human communication and a calm, structured visual experience."
+    },
+    {
+      "type": "editorial-diagram",
+      "variant": "sequence",
+      "title": "From shared perspectives to design direction",
+      "visual": "workshop-principles",
+      "groups": [
+        {
+          "label": "Team workshop",
+          "items": [
+            {
+              "label": "Should feel:",
+              "text": "trustworthy, actionable, intelligent and human."
+            },
+            {
+              "label": "Should never feel:",
+              "text": "overly technical, aggressive, unreliable or unnecessarily complex."
+            },
+            {
+              "label": "Sounds like:",
+              "text": "calm, confident, honest and knowledgeable."
+            },
+            {
+              "label": "Look like:",
+              "text": "clean, structured, minimal and fresh."
+            }
+          ]
+        },
+        {
+          "label": "Synthesised principles",
+          "items": [
+            "Trust through clarity",
+            "Practical, not burdensome",
+            "Intelligent but human",
+            "Calm confidence",
+            "Structured and fresh",
+            "Product-connected expression"
+          ]
+        },
+        {
+          "label": "Design direction",
+          "items": [
+            "Visual hierarchy and restrained colour",
+            "Clear, evidence-led language",
+            "Progressive disclosure and reliability patterns"
+          ]
+        }
+      ],
+      "note": "Retrospective synthesis of the June 2026 workshop discussion and subsequent documented design direction. Not a reproduction of the original workshop board."
+    },
+    {
+      "type": "p",
+      "text": "These themes helped inform the visual direction and supporting guidance, alongside the product's functional requirements."
+    },
+    {
+      "type": "h3",
+      "text": "Connecting product knowledge"
     },
     {
       "type": "p",
@@ -227,6 +388,10 @@
     {
       "type": "p",
       "text": "My challenge was to translate that identity into a visual language suited to a data-heavy software product."
+    },
+    {
+      "type": "p",
+      "text": "The workshop themes of calm confidence, clarity and structure provided a useful reference when translating the brand into the product interface."
     },
     {
       "type": "p",
@@ -410,7 +575,11 @@
     },
     {
       "type": "p",
-      "text": "At Sproutfull, I developed the design system in code alongside the product. This allowed me to explore visual decisions in the context of actual components, data and interactions."
+      "text": "Given the pace of development at Sproutfull and my responsibility for both design and front-end implementation, I often moved directly from wireframes into code."
+    },
+    {
+      "type": "p",
+      "text": "This allowed me to refine design decisions in the context of actual data, responsive behaviour and interactions, rather than maintaining a separate high-fidelity design for every product change. The design system evolved alongside this process, providing shared foundations and reusable patterns that could be applied directly within the product."
     },
     {
       "type": "p",
@@ -1169,6 +1338,55 @@
     },
     {
       "type": "h3",
+      "text": "Extending shared foundations beyond engineering"
+    },
+    {
+      "type": "p",
+      "text": "I wanted the knowledge we had established to be useful to people outside product design and engineering. I explored specialist AI skills that could apply the same foundations within different working environments."
+    },
+    {
+      "type": "p",
+      "text": "The Sproutfull Social Images skill was developed to support branded social content. The Framer Design Guardian takes a different approach: reviewing website changes against existing brand guidance, accessibility requirements and product knowledge, while distinguishing genuine inconsistencies from opportunities to evolve the system."
+    },
+    {
+      "type": "evidence-detail",
+      "title": "Specialist skills and their responsibilities",
+      "blocks": [
+        {
+          "type": "evidence-table",
+          "title": "Applying shared foundations",
+          "headings": [
+            "Skill or workflow",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "Engineering",
+              "Implementation guidance, constraints and validation."
+            ],
+            [
+              "Social Images",
+              "Branded visual content generation and review."
+            ],
+            [
+              "Framer Design Guardian",
+              "Evidence-led website review and design governance."
+            ],
+            [
+              "PowerPoint",
+              "Presentation creation using shared foundations."
+            ]
+          ],
+          "caption": "The Framer Guardian has a documented 15-scenario evaluation set and calibration fixtures. Wider adoption, evaluation results and automated integration across these skills have not been established."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The distinction is important to me: AI can help someone create something or review it against established guidance, but decisions about what is appropriate and when the system should evolve remain with people."
+    },
+    {
+      "type": "h3",
       "text": "Carrying context forward"
     },
     {
@@ -1312,6 +1530,58 @@
     },
     {
       "type": "h3",
+      "text": "Challenging existing design decisions"
+    },
+    {
+      "type": "p",
+      "text": "One of the principles I've placed considerable emphasis on at Sproutfull is transparency. I believe users should understand the information they're presented with, including its limitations."
+    },
+    {
+      "type": "p",
+      "text": "However, usability testing with Vreugdenhil and feedback from our CEO challenged how far we had taken this. While supporting evidence was useful, the amount of information, repeated explanations and competing visual elements made the experience harder to scan."
+    },
+    {
+      "type": "editorial-diagram",
+      "variant": "sequence",
+      "title": "Rethinking transparency",
+      "visual": "transparency-refinement",
+      "groups": [
+        {
+          "label": "Research and stakeholder feedback",
+          "items": [
+            "Too much text and repeated explanation.",
+            "Reliability information needed earlier.",
+            "A clearer distinction between the basics and deeper inspection."
+          ]
+        },
+        {
+          "label": "Implementation response",
+          "items": [
+            "Bring relevant results and reliability forward.",
+            "Separate evidence, traceability and detailed inspection.",
+            "Reduce competing visual emphasis and repeated explanations."
+          ]
+        },
+        {
+          "label": "Ongoing refinement",
+          "items": [
+            "Does the user need this information at this point?",
+            "Will this information help the user move forward?"
+          ]
+        }
+      ],
+      "note": "Synthesis of a June 2026 unmoderated questionnaire with one Vreugdenhil sustainability-team participant, subsequent internal implementation reviews and CEO feedback. No subsequent customer retest is established."
+    },
+    {
+      "type": "p",
+      "text": "These decisions subsequently informed our shared reporting patterns and components."
+    },
+    {
+      "type": "p",
+      "text": "It's an area I want to continue refining. Transparency should empower users to make informed decisions, not become an obstacle in their workflow."
+    },
+    {
+      "type": "h3",
       "text": "An evolving design system"
     },
     {
@@ -1336,11 +1606,19 @@
     },
     {
       "type": "p",
-      "text": "The shared documentation, component previews and implementation guidance provide a foundation for developer enablement. However, making these resources available does not guarantee their use."
+      "text": "At Sproutfull, I was responsible for both product design and front-end implementation. The design system was initially developed around the needs of the product, but its foundations also had value beyond engineering."
     },
     {
       "type": "p",
-      "text": "I'd like to better understand how developers discover existing components, interpret guidance and decide when to introduce something new."
+      "text": "I worked with marketing to incorporate design tokens into their workflow, extending the use of our shared visual language beyond the product interface."
+    },
+    {
+      "type": "p",
+      "text": "The shared documentation, component previews and implementation guidance provide a foundation for developer enablement, but technical consumption is not evidence of adoption across a wider engineering team."
+    },
+    {
+      "type": "p",
+      "text": "This raised an interesting consideration: how can we establish common foundations that support different disciplines without prescribing how each person should work?"
     },
     {
       "type": "h2",
