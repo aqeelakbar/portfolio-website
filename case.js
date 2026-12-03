@@ -15,7 +15,13 @@ const CASES={
       'Learning the domain and finding the bigger need':{label:'Domain evidence',summary:'Turning this signal into a product direction meant understanding both the environmental model and the limits of the data.'},
       'Making the learning reusable':{label:'Product system evidence',summary:'I turned the reporting model into reusable intent, rules and interface patterns so new work did not have to reopen the same decisions.'}
     },
-    promote:[],prev:'prototyping-framework',next:'how-sure'
+    promote:[],prev:'prototyping-framework',next:'sproutfull-design-system'
+  },
+  'sproutfull-design-system':{
+    title:'Building a design system for people and AI',eyebrow:'Sproutfull · Design System',
+    intro:'From reusable reporting patterns to a shared foundation for AI-assisted development.',
+    core:['Overview','Start with meaning, not components','Establishing a visual language','From foundations to reusable patterns','Designing for people and AI','Maintaining the system','Beyond context: designing the working environment','Reflection'],
+    promote:[],prev:'sproutfull',next:'how-sure'
   },
   'how-sure':{
     title:'Designing an AI tool that helps people judge claims, not just get answers',eyebrow:'How Sure · AI-assisted critical thinking / UX Engineering',
@@ -29,7 +35,7 @@ const CASES={
       evidence:'A 10-person usability study changed the result order, source language and evidence interactions. In a separate 10-claim quality check, every analysis completed without hard or unresolved quality failures; three needed vocabulary-only repair.'
     },
     core:['AI makes certainty cheap','I designed the reasoning model before the interface','The score was telling the wrong story','Transparency needed a hierarchy','Feedback changed the product','I designed for failure, not only the happy path','Edge cases changed the system','From verdict to critical thinking'],
-    promote:[],prev:'sproutfull',next:'adoption-tool'
+    promote:[],prev:'sproutfull-design-system',next:'adoption-tool'
   },
   'adoption-tool':{
     title:'Turning design-system scoring into a product workflow',eyebrow:'Philips · UX Research / Product Design / React',
@@ -88,36 +94,274 @@ const CASES={
     promote:[],prev:'digital-asset-repository',next:'sproutfull'
   }
 };
-const LABELS={'sproutfull':'Sproutfull','how-sure':'How Sure','adoption-tool':'Adoption tool','design-system-a11y':'Accessibility audit','digital-asset-repository':'Digital asset repository','prototyping-framework':'Prototyping framework'};
+const LABELS={'sproutfull-design-system':'Sproutfull — Design System','sproutfull':'Sproutfull','how-sure':'How Sure','adoption-tool':'Adoption tool','design-system-a11y':'Accessibility audit','digital-asset-repository':'Digital asset repository','prototyping-framework':'Prototyping framework'};
 const navHeadings=new Set(['Sproutfull LCA Platform - UX Engineering / Product Design','Design System Adoption Tool - UX Research / Product Design','Design System Accessibility - UX / Design Systems','Digital Asset Repository - UX Design / Front-end Development','Scaling Experimentation - UX Strategy / Prototyping']);
 const iconPattern=/(wheelchair|flow-arrow|sparkle|book-open|presentation|shield-check|list-checks|calendar-check|scroll\.png|users-three|rocket-launch|arrow-fat|product-owner|product-designer|business-partner|user-round|panels-top-left|waypoints|workflow|refresh-cw)/i;
 const slug=document.body.dataset.case,meta=CASES[slug];
 let reportDialog;
 
+function appendImageDisclosure(element, text){
+  if(!text)return;
+  const note=document.createElement('span');
+  note.className='case-image-disclosure';
+  note.textContent=text;
+  element.append(note);
+  return note;
+}
+
 function openImageDialog(item){
   if(!reportDialog){
     const dialog=document.createElement('dialog'),panel=document.createElement('div'),close=document.createElement('button'),figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption'),label=document.createElement('span'),question=document.createElement('strong');
-    dialog.className='image-modal';panel.className='image-modal__panel';close.type='button';close.className='image-modal__close';close.setAttribute('aria-label','Close image');close.textContent='×';label.className='meta';caption.append(label,question);figure.append(img,caption);panel.append(close,figure);dialog.append(panel);close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));document.body.append(dialog);reportDialog={dialog,img,label,question};
+    dialog.className='image-modal';dialog.setAttribute('aria-labelledby','project-image-caption');question.id='project-image-caption';panel.className='image-modal__panel';close.type='button';close.className='image-modal__close';close.setAttribute('aria-label','Close image');close.textContent='×';label.className='meta';caption.append(label,question);figure.append(img,caption);panel.append(close,figure);dialog.append(panel);close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));document.body.append(dialog);const disclosure=appendImageDisclosure(caption,' ');
+    disclosure.id='project-image-disclosure';
+    reportDialog={dialog,img,label,question,disclosure};
   }
-  reportDialog.img.src=item.src;reportDialog.img.alt=item.alt||'';if(item.width>0&&item.height>0){reportDialog.img.width=item.width;reportDialog.img.height=item.height}else{reportDialog.img.removeAttribute('width');reportDialog.img.removeAttribute('height')}reportDialog.label.textContent=item.label||'Project evidence';reportDialog.question.textContent=item.question||item.caption||item.alt||'';document.body.classList.add('modal-open');reportDialog.dialog.showModal();
+  reportDialog.dialog.classList.toggle('image-modal--detail',Boolean(item.detailSrc));
+  reportDialog.dialog.scrollTop=0;
+  reportDialog.img.src=item.detailSrc||item.src;reportDialog.img.alt=item.alt||'';const width=item.detailWidth||item.width,height=item.detailHeight||item.height;if(width>0&&height>0){reportDialog.img.width=width;reportDialog.img.height=height}else{reportDialog.img.removeAttribute('width');reportDialog.img.removeAttribute('height')}reportDialog.label.textContent=item.label||'Project evidence';reportDialog.question.textContent=item.question||item.caption||item.alt||'';
+  reportDialog.disclosure.textContent=item.imageDisclosure||'';
+  if(item.imageDisclosure){reportDialog.dialog.setAttribute('aria-describedby',reportDialog.disclosure.id)}
+  else{reportDialog.dialog.removeAttribute('aria-describedby')}document.body.classList.add('modal-open');reportDialog.dialog.showModal();
 }
 const cleanId=(s,i)=>'chapter-'+i+'-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,42);
 
-function createScan(){
+function createScan(summaryOverride,summaryEvidence){
   const section=document.createElement('section');section.className='case-scan';section.setAttribute('aria-labelledby','scan-title');
   const label=document.createElement('div');label.className='kicker';label.textContent='At a glance';
   const title=document.createElement('h2');title.id='scan-title';title.textContent='The project in one minute';
   section.classList.add('case-scan--editorial');
-  const summary=meta.snapshot,snapshot=document.createElement('div');snapshot.className='case-snapshot';
+  const summary=summaryOverride||meta.snapshot,snapshot=document.createElement('div');snapshot.className='case-snapshot';
   const narrative=document.createElement('div');narrative.className='snapshot-narrative';summary.narrative.forEach(text=>{const paragraph=document.createElement('p');paragraph.textContent=text;narrative.append(paragraph)});
   const facts=document.createElement('dl');facts.className='snapshot-facts';summary.facts.forEach(([name,value])=>{const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;row.append(dt,dd);facts.append(row)});snapshot.append(narrative,facts);
+  section.append(label,title,snapshot);
+  if(summaryOverride){
+    summaryOverride.blocks.forEach(block=>appendBlock(section,block,title.textContent));
+    return section;
+  }
   const shift=document.createElement('div');shift.className='snapshot-shift';const shiftLabel=document.createElement('span'),shiftCopy=document.createElement('strong');shiftLabel.className='meta';shiftLabel.textContent='Product shift';shiftCopy.textContent=summary.shift;shift.append(shiftLabel,shiftCopy);
   const story=document.createElement('div');story.className='snapshot-story';summary.story.forEach(([name,value])=>{const item=document.createElement('div'),heading=document.createElement('span'),copy=document.createElement('strong');heading.className='meta';heading.textContent=name;copy.textContent=value;item.append(heading,copy);story.append(item)});
+  section.append(shift,story);
+  if(summaryEvidence){appendBlock(section,summaryEvidence,title.textContent);return section}
   const evidence=document.createElement('div');evidence.className='snapshot-evidence';const evidenceLabel=document.createElement('span'),evidenceCopy=document.createElement('p');evidenceLabel.className='meta';evidenceLabel.textContent='Evidence';evidenceCopy.textContent=summary.evidence;evidence.append(evidenceLabel,evidenceCopy);
-  section.append(label,title,snapshot,shift,story,evidence);return section;
+  section.append(evidence);return section;
+}
+
+function setEvidenceValue(element,text){
+  const [number]=text.match(/^\d+(?:\.\d+)?%?(?: → \d+)?/)||[];
+  if(!number){element.textContent=text;return}
+  const value=document.createElement('span');value.className='case-evidence-value';value.textContent=number;
+  const label=text.slice(number.length).trimStart();
+  if(label){
+    const qualifier=document.createElement('span');qualifier.className='case-evidence-qualifier';
+    qualifier.textContent=text.slice(number.length);element.append(value,qualifier);
+  }else element.append(value);
+}
+
+function appendInline(target,parts,metricValues=false){
+  for(const part of parts){
+    const tag=part.href?'a':part.strong?'strong':null;
+    if(!tag){target.append(part.text);continue}
+    const element=document.createElement(tag);
+    if(metricValues&&part.strong)setEvidenceValue(element,part.text);else element.textContent=part.text;
+    if(part.href)element.href=part.href;
+    target.append(element);
+  }
+}
+
+function createEvidenceHighlights(items,unit){
+  const highlights=document.createElement('dl');highlights.className='case-evidence-highlights';
+  for(const [value,label] of items){
+    const pair=document.createElement('div'),term=document.createElement('dt'),description=document.createElement('dd');
+    term.textContent=label;description.textContent=value;
+    if(unit)description.append(diagramText('span',unit,'ds-metric-unit'));
+    pair.append(term,description);highlights.append(pair);
+  }
+  return highlights;
+}
+
+function diagramConnector(count,merge=false){
+  const ends=Array.from({length:count},(_,i)=>(i+.5)*100/count);
+  const paths='M50 0 V12 '+ends.map(x=>`M50 12 H${x} V29`).join(' ');
+  return `<svg class="ds-connector${merge?' ds-connector--merge':''}" aria-hidden="true" viewBox="0 0 100 29" preserveAspectRatio="none"><path d="${paths}"/></svg>`;
+}
+
+function diagramText(tag,text,className){
+  const element=document.createElement(tag);element.textContent=text;
+  if(className)element.className=className;
+  return element;
+}
+
+function createEditorialDiagram(block){
+  const figure=document.createElement('figure');figure.className='case-editorial-diagram case-editorial-diagram--'+block.variant;
+  if(block.visual)figure.dataset.visual=block.visual;
+  const isTransformation=block.variant==='transformation';
+  figure.append(diagramText(isTransformation?'strong':'figcaption',block.title,isTransformation?'ds-transformation-title':''));
+  const groups=document.createElement(block.variant==='loop'||block.variant==='sequence'?'ol':'ul');
+  groups.className='case-editorial-diagram__groups';groups.setAttribute('role','list');
+  for(const {label,items,summary,description,outcome} of block.groups){
+    const group=document.createElement('li'),heading=document.createElement('strong');heading.textContent=label;group.append(heading);
+    if(summary)group.append(diagramText('p',summary,'ds-concept-summary'));
+    if(description)group.append(diagramText('p',description,'ds-concept-description'));
+    if(items.length){
+      const list=document.createElement(block.ordered||label==='Workflow'?'ol':'ul');list.setAttribute('role','list');
+      for(const text of items){
+        const item=document.createElement('li');item.textContent=text;list.append(item);
+      }
+      group.append(list);
+    }
+    if(outcome){
+      const state=document.createElement('div');state.className='ds-path-outcome';
+      state.append(diagramText('span',outcome[0]),diagramText('strong',outcome[1]),diagramText('p',outcome[2]));
+      group.append(state);
+    }
+    groups.append(group);
+  }
+  const layout=document.createElement('div');layout.className='case-editorial-diagram__layout';
+  const anchor=document.createElement('strong');anchor.className='case-editorial-diagram__anchor';anchor.textContent=block.anchor||'';
+  if(block.task)layout.append(diagramText('p',block.task,'ds-diagram-task'));
+  if(block.variant==='context-paths'){
+    layout.insertAdjacentHTML('beforeend',diagramConnector(block.groups.length));
+    layout.append(groups);
+  }else if(block.variant==='workflow-convergence'){
+    layout.insertAdjacentHTML('beforeend',diagramConnector(block.groups.length));
+    layout.append(groups);
+    layout.insertAdjacentHTML('beforeend',diagramConnector(block.groups.length,true));
+    const steps=document.createElement('ol');steps.className='ds-workflow-steps';
+    steps.setAttribute('role','list');steps.setAttribute('aria-label','Steps shared by both workflows');
+    for(const text of block.sharedSteps)steps.append(diagramText('li',text));
+    layout.append(steps);
+  }else if(block.visual==='V02-A'){
+    layout.append(groups);
+    layout.insertAdjacentHTML('beforeend','<svg class="ds-connector" aria-hidden="true" viewBox="0 0 120 29" preserveAspectRatio="none"><path d="M20 0 V12 H100 V0 M60 0 V29"/></svg>');
+    const output=document.createElement('div');output.className='ds-diagram-output';
+    output.append(anchor);layout.append(output);
+  }else if(isTransformation){
+    const from=document.createElement('div');from.className='ds-transformation-from';
+    from.append(diagramText('strong',block.before[0]),diagramText('span',block.before[1]));
+    const direction=diagramText('span','↓','ds-transformation-arrow');
+    direction.setAttribute('aria-hidden','true');
+    const to=document.createElement('div');to.className='ds-transformation-to';
+    to.append(anchor,groups);
+    layout.append(from,direction,to);
+  }else if(block.visual==='V04-A'){
+    const comparison=document.createElement('div');comparison.className='ds-state-comparison ds-nav-comparison';
+    const before=document.createElement('div'),after=document.createElement('div');
+    const shared=document.createElement('div');
+    shared.append(anchor,diagramText('p',block.afterDescription));
+    before.append(diagramText('span','Before','ds-stage'),groups,diagramText('strong',block.beforeMaintenance,'ds-nav-maintenance'));
+    after.append(diagramText('span','After','ds-stage'),shared,diagramText('strong',block.afterMaintenance,'ds-nav-maintenance'));
+    comparison.append(before,after);layout.append(comparison);
+  }else if(block.variant==='branch'&&block.visual){
+    const head=document.createElement('div');head.className='ds-diagram-output';
+    head.append(anchor);layout.append(head);
+    layout.insertAdjacentHTML('beforeend',diagramConnector(block.groups.length));
+    layout.append(groups);
+  }else if(block.variant==='converge'&&block.groups.length===2){
+    figure.classList.add('case-editorial-diagram--converge-pair');
+    layout.append(groups);
+    layout.insertAdjacentHTML('beforeend','<svg class="case-editorial-diagram__merge" aria-hidden="true" viewBox="0 0 100 32" preserveAspectRatio="none"><path d="M25 0 C25 14 46 8 50 22 M75 0 C75 14 54 8 50 22 M50 22 V32"/></svg>');
+    layout.append(anchor);
+  }else if(block.variant==='converge'||block.variant==='loop'){
+    layout.append(groups,anchor);
+  }else if(block.variant==='environment'){
+    const boundary=document.createElement('div');boundary.className='case-editorial-diagram__boundary';
+    boundary.append(anchor);
+    const workflow=groups.lastElementChild;
+    const workflowGroup=document.createElement('div');workflowGroup.className='case-editorial-diagram__workflow';
+    workflowGroup.append(...workflow.childNodes);workflow.remove();
+    boundary.append(workflowGroup);
+    if(block.note&&block.visual)boundary.append(diagramText('p',block.note,'case-editorial-diagram__note'));
+    layout.append(groups,boundary);
+  }else{
+    if(block.anchor)layout.append(anchor);
+    layout.append(groups);
+  }
+  if(block.variant==='loop'){
+    layout.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 320 320"><path d="M206 45 A123 123 0 0 1 273 111 M267 97 L273 111 L257 107 M274 207 A123 123 0 0 1 207 274 M222 269 L207 274 L212 259 M113 274 A123 123 0 0 1 46 207 M51 222 L46 207 L61 213 M46 113 A123 123 0 0 1 113 46 M98 51 L113 46 L108 61"/></svg>');
+  }
+  if(block.result){
+    const result=document.createElement('p');result.className='case-editorial-diagram__result';result.textContent=block.result;layout.append(result);
+  }
+  figure.append(layout);
+  if(isTransformation)figure.append(diagramText('figcaption',block.caption,'ds-transformation-caption'));
+  if(block.conclusion)figure.append(diagramText('strong',block.conclusion,'ds-path-conclusion'));
+  if(block.takeaway){
+    figure.append(diagramText('strong',block.takeaway[0],'ds-concept-takeaway'),diagramText('p',block.takeaway[1],'ds-concept-description'));
+  }
+  if(block.note&&!(block.variant==='environment'&&block.visual)){const note=document.createElement('p');note.className='case-editorial-diagram__note';note.textContent=block.note;
+    const noteParent=block.variant==='environment'?layout.lastElementChild:figure;noteParent.append(note)}
+  return figure;
 }
 
 function appendBlock(container,block,context){
+  if(block.type==='evidence-table'){
+    const region=document.createElement('div');region.className='case-evidence-table';
+    if(block.visual)region.dataset.visual=block.visual;
+    const table=document.createElement('table');
+    const caption=table.createCaption();caption.textContent=block.title;
+    region.setAttribute('role','region');region.setAttribute('aria-label',block.title);region.tabIndex=0;
+    const heading=table.createTHead().insertRow();
+    block.headings.forEach(text=>{
+      const cell=document.createElement('th');cell.scope='col';cell.textContent=text;heading.append(cell);
+    });
+    const body=table.createTBody();
+    block.rows.forEach(([label,...values])=>{
+      const row=body.insertRow(),head=document.createElement('th');head.scope='row';head.textContent=label;row.append(head);
+      values.forEach(text=>{
+        const cell=row.insertCell();
+        if(block.visual!=='V07-C'){cell.textContent=text;return}
+        const stages=document.createElement('ol');stages.className='ds-risk-stages';stages.setAttribute('role','list');
+        text.split(' → ').forEach(label=>{
+          const stage=document.createElement('li');stage.textContent=label;stages.append(stage);
+        });
+        cell.append(stages);
+      });
+    });
+    const note=document.createElement('p');note.textContent=block.caption;
+    if(block.metricTitle&&block.highlights){
+      const metric=document.createElement('div');metric.className='ds-reuse-metric';
+      const highlights=createEvidenceHighlights(block.highlights,block.metricUnit);
+      metric.append(diagramText('strong',block.metricTitle),highlights,diagramText('p',block.metricDescription));
+      region.append(metric);
+    }
+    region.append(table);
+    if(!block.metricTitle&&block.highlights)region.append(createEvidenceHighlights(block.highlights));
+    container.append(region);if(block.caption)container.append(note);return;
+  }
+  if(block.type==='editorial-diagram'){
+    container.append(createEditorialDiagram(block));return;
+  }
+  if(block.type==='evidence-detail'){
+    container.append(makeDeepDive(block.title,block.blocks));return;
+  }
+  if(block.type==='media-composition'){
+    const composition=document.createElement('figure');composition.className='case-composition';
+    if(block.visual)composition.dataset.visual=block.visual;
+    if(block.width==='expanded')composition.classList.add('case-composition--expanded');
+    const caption=document.createElement('figcaption');caption.className='case-composition__caption';
+    const title=document.createElement('strong');title.textContent=block.title;
+    const note=document.createElement('span');note.textContent=block.caption;caption.append(title,note);
+    if(block.note){
+      const qualification=document.createElement('small');qualification.className='case-composition__note';qualification.textContent=block.note;caption.append(qualification);
+    }
+    const grid=document.createElement('div');grid.className='case-composition__grid'+(block.layout?' case-composition__grid--'+block.layout:'');
+    block.items.forEach(item=>{
+      if(item.src){appendBlock(grid,{...item,type:'image'},context);return}
+      const placeholder=document.createElement('div');placeholder.className='case-composition__placeholder';
+      const label=document.createElement('strong');label.textContent=item.label;
+      const status=document.createElement('span');status.textContent=item.status||'Capture pending publication approval';
+      placeholder.append(label,status);grid.append(placeholder);
+    });
+    composition.append(caption);
+    if(block.highlights)composition.append(createEvidenceHighlights(block.highlights));
+    composition.append(grid);
+    if(block.takeaway){
+      const takeaway=document.createElement('div');takeaway.className='case-composition__takeaway';
+      takeaway.append(diagramText('strong',block.takeaway[0]),diagramText('span',block.takeaway[1]));
+      composition.append(takeaway);
+    }
+    container.append(composition);return;
+  }
   if(block.type==='external-links'){
     const group=document.createElement('div');group.className='case-external-links';
     block.items.forEach(([labelText,href])=>{const link=document.createElement('a');link.className='explore';link.href=href;link.target='_blank';link.rel='noopener noreferrer';const label=document.createElement('span'),arrow=document.createElement('span');label.textContent=labelText;arrow.textContent='↗';link.append(label,arrow);group.append(link)});
@@ -127,10 +371,10 @@ function appendBlock(container,block,context){
     const link=document.createElement('a');link.className='explore case-external-link';link.href=block.href;link.target='_blank';link.rel='noopener noreferrer';const label=document.createElement('span'),arrow=document.createElement('span');label.textContent=block.label;arrow.textContent='↗';link.append(label,arrow);container.append(link);return;
   }
   if(block.type==='report-levels'){
-    const grid=document.createElement('div');grid.className='report-levels';block.items.forEach(item=>{const article=document.createElement('article'),trigger=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span'),question=document.createElement('strong');trigger.type='button';trigger.className='report-levels__trigger';trigger.setAttribute('aria-label','Enlarge '+item.label+' report detail');trigger.addEventListener('click',()=>openImageDialog(item));img.src=item.src;img.alt=item.alt;img.loading='lazy';img.decoding='async';img.width=item.width;img.height=item.height;trigger.append(img);label.className='meta';label.textContent=item.label;question.textContent=item.question;article.append(trigger,label,question);grid.append(article)});container.append(grid);return;
+    const grid=document.createElement('div');grid.className='report-levels';block.items.forEach(item=>{const article=document.createElement('article'),trigger=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span'),question=document.createElement('strong');trigger.type='button';trigger.className='report-levels__trigger';trigger.setAttribute('aria-label','Enlarge '+item.label+' report detail');trigger.addEventListener('click',()=>openImageDialog(item));img.src=item.src;img.alt=item.alt;img.loading='lazy';img.decoding='async';img.width=item.width;img.height=item.height;trigger.append(img);label.className='meta';label.textContent=item.label;question.textContent=item.question;article.append(trigger,label,question);appendImageDisclosure(article,item.imageDisclosure);grid.append(article)});container.append(grid);return;
   }
   if(block.type==='workflow-chain'){
-    const list=document.createElement('ol');list.className='workflow-chain';block.items.forEach(text=>{const item=document.createElement('li');item.textContent=text;list.append(item)});container.append(list);return;
+    const list=document.createElement('ol');list.setAttribute('role','list');list.className='workflow-chain';if(block.items.length!==4)list.classList.add('workflow-chain--flex');block.items.forEach(text=>{const item=document.createElement('li');item.textContent=text;list.append(item)});container.append(list);return;
   }
   if(block.type==='trust-model'){
     const model=document.createElement('div');model.className='trust-model';
@@ -147,7 +391,10 @@ function appendBlock(container,block,context){
     const group=document.createElement('div');group.className='signal-quotes'+(block.items.length===3?' signal-quotes--three':'');block.items.forEach(text=>{const quote=document.createElement('blockquote');quote.textContent=text;group.append(quote)});container.append(group);return;
   }
   if(block.type==='evidence-grid'){
-    const grid=document.createElement('div');grid.className='evidence-grid'+(block.variant?' evidence-grid--'+block.variant:'');block.items.forEach(([name,value])=>{const item=document.createElement('div'),heading=document.createElement('strong'),copy=document.createElement('p');heading.textContent=name;copy.textContent=value;item.append(heading,copy);grid.append(item)});container.append(grid);return;
+    const grid=document.createElement('div');grid.className='evidence-grid'+(block.variant?' evidence-grid--'+block.variant:'');
+    if(block.metricValues)grid.classList.add('evidence-grid--metric-values');block.items.forEach(([name,value])=>{const item=document.createElement('div'),heading=document.createElement('strong'),copy=document.createElement('p');if(block.metricValues)setEvidenceValue(heading,name);else heading.textContent=name;copy.textContent=value;item.append(heading,copy);grid.append(item)});
+    block.entries?.forEach(parts=>{const item=document.createElement('div'),copy=document.createElement('p');appendInline(copy,parts,block.metricValues);item.append(copy);grid.append(item)});
+    container.append(grid);return;
   }
   if(block.type==='stat'){
     const stat=document.createElement('aside');stat.className='chapter-stat';
@@ -162,7 +409,7 @@ function appendBlock(container,block,context){
   if(block.type==='comparison'){
     const comparison=document.createElement('div');comparison.className='workflow-comparison'+(block.variant?' workflow-comparison--'+block.variant:'');
     const labels=block.headings||['Existing workflow','First MVP target'];const headings=document.createElement('div');headings.className='workflow-comparison__head';labels.forEach(text=>{const heading=document.createElement('span');heading.textContent=text;headings.append(heading)});comparison.append(headings);
-    block.rows.forEach(([before,after])=>{const row=document.createElement('div');row.className='workflow-comparison__row';const first=document.createElement('p'),second=document.createElement('p');first.textContent=before;second.textContent=after;second.dataset.label=labels[1];row.append(first,second);comparison.append(row)});container.append(comparison);return;
+    block.rows.forEach(([before,after])=>{const row=document.createElement('div');row.className='workflow-comparison__row';const first=document.createElement('p'),second=document.createElement('p');first.textContent=before;first.dataset.label=labels[0];second.textContent=after;second.dataset.label=labels[1];row.append(first,second);comparison.append(row)});container.append(comparison);return;
   }
   if(block.type==='engineering-evidence'){
     const evidence=document.createElement('aside');evidence.className='engineering-evidence';
@@ -175,11 +422,12 @@ function appendBlock(container,block,context){
   }
   if(block.type==='image'){
     const figure=document.createElement('figure');figure.className='case-figure'+(iconPattern.test(block.src)?' asset-icon':'')+(block.variant?' '+block.variant:'');
+    if(block.imageTitle)figure.append(diagramText('strong',block.imageTitle,'case-figure__title'));
     const img=document.createElement('img');img.src=block.src;img.alt=block.alt||('Visual supporting '+context);img.loading='lazy';img.decoding='async';
     if(block.width>0&&block.height>0){img.width=block.width;img.height=block.height}
     const captionText=block.caption||(slug!=='sproutfull'?block.alt:'');
     if(!iconPattern.test(block.src)){const trigger=document.createElement('button');trigger.type='button';trigger.className='case-figure__trigger';trigger.setAttribute('aria-label','Enlarge project image: '+(block.alt||context));trigger.addEventListener('click',()=>openImageDialog({...block,label:'Project evidence',question:captionText||block.alt}));trigger.append(img);figure.append(trigger)}else figure.append(img);
-    if(captionText){const caption=document.createElement('figcaption');caption.textContent=captionText;figure.append(caption)}container.append(figure);return;
+    if(captionText||block.imageDisclosure){const caption=document.createElement('figcaption');caption.textContent=captionText;appendImageDisclosure(caption,block.imageDisclosure);figure.append(caption)}container.append(figure);return;
   }
   if(block.type==='embed'){
     const figure=document.createElement('figure');figure.className='case-figure';const video=document.createElement('video');video.src=block.src;video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label','TAG design system promotional video');figure.append(video);container.append(figure);return;
@@ -190,7 +438,14 @@ function appendBlock(container,block,context){
   if(block.type==='p'&&/^(For users|For the product|For the team)/.test(block.text)){
     const match=block.text.match(/^(For users|For the product|For the team):?\s*(.+)$/);if(match){const callout=document.createElement('div');callout.className='outcome-callout';const heading=document.createElement('strong');heading.textContent=match[1];const copy=document.createElement('p');copy.textContent=match[2];callout.append(heading,copy);container.append(callout);return}
   }
-  const tag=block.type==='quote'?'blockquote':/^h[3-4]$/.test(block.type)?block.type:'p';const el=document.createElement(tag);el.textContent=block.text;
+  const tag=block.type==='quote'?'blockquote':/^h[3-4]$/.test(block.type)?block.type:'p';const el=document.createElement(tag);if(block.inline)appendInline(el,block.inline);else el.textContent=block.text;
+  if(tag==='h3'&&block.anchor){
+    el.id=block.anchor;el.classList.add('case-subsection-anchor');
+    if(block.previousAnchor){
+      const alias=document.createElement('span');alias.id=block.previousAnchor;
+      alias.className='case-subsection-alias';alias.setAttribute('aria-hidden','true');el.prepend(alias);
+    }
+  }
   if(tag==='p'&&(/^\d{2}\s*-\s*/.test(block.text)||/^(OVERVIEW|SUMMARY|RESEARCH|PROCESS|IMPACT|EXPERIENCE DESIGN|PROTOTYPE, TEST & ITERATE|OUTCOMES & LESSONS)$/.test(block.text)))el.className='section-label';
   container.append(el);
 }
@@ -226,32 +481,77 @@ function makeDeepDive(title,blocks,label='Supporting detail'){
   const body=document.createElement('div');body.className='deep-dive-body';renderBlocks(body,blocks,title);details.append(summary,body);return details;
 }
 
+function addSupportingDetailControl(article,before){
+  const disclosures=[...article.querySelectorAll('details.deep-dive')];
+  if(disclosures.length<2)return;
+
+  const controls=document.createElement('div'),button=document.createElement('button');
+  controls.className='case-controls';button.type='button';
+  const allOpen=()=>disclosures.every(disclosure=>disclosure.open);
+  const sync=()=>{
+    const expanded=allOpen();
+    button.textContent=expanded?'Collapse supporting detail':'Expand all supporting detail';
+    button.setAttribute('aria-expanded',String(expanded));
+  };
+
+  const ids=disclosures.map((disclosure,index)=>{
+    const body=disclosure.querySelector('.deep-dive-body');
+    body.id='case-supporting-detail-'+(index+1);
+    disclosure.addEventListener('toggle',sync);
+    return body.id;
+  });
+  button.setAttribute('aria-controls',ids.join(' '));
+  button.addEventListener('click',()=>{
+    const open=!allOpen();
+    disclosures.forEach(disclosure=>{disclosure.open=open});
+    sync();
+  });
+  sync();
+  controls.append(button);before.before(controls);
+}
+
+function setChapterHeading(heading,title,chapter){
+  const numbered=title.match(/^(\d{2}\. \S+)(.*)$/);
+  if(!numbered){
+    heading.textContent=title;
+    heading.dataset.chapter='Chapter '+String(chapter).padStart(2,'0');
+    return;
+  }
+  const lead=document.createElement('span');
+  lead.className='case-heading-lead';lead.textContent=numbered[1];
+  heading.append(lead,numbered[2]);
+}
+
 async function renderCase(){
   if(!meta)return;
   const response=await fetch('/data/'+slug+'.json');if(!response.ok)throw new Error('Content unavailable');const data=await response.json();
   let blocks=data.blocks.filter(block=>!(block.type==='h2'&&navHeadings.has(block.text))&&!(slug==='sproutfull'&&(block.type==='h1'||(block.type==='p'&&/^\d{2}\s*-\s*/.test(block.text))))).map(block=>meta.promote.includes(block.text)?{...block,type:'h2'}:block);
-  const heroIndex=blocks.findIndex(block=>block.type==='image'),hero=heroIndex>=0?blocks[heroIndex]:null;if(heroIndex>=0)blocks.splice(heroIndex,1);
+  const heroIndex=blocks.findIndex(block=>block.type==='image'),hero=data.hero??blocks[heroIndex];if(!data.hero&&heroIndex>=0)blocks.splice(heroIndex,1);
   document.querySelector('#caseEyebrow').textContent=meta.eyebrow;document.querySelector('#caseTitle').textContent=meta.title;document.querySelector('#caseIntro').textContent=meta.intro;
-  const heroImg=document.querySelector('#caseHeroImage');if(hero){heroImg.loading='eager';heroImg.decoding='async';heroImg.fetchPriority='high';heroImg.src=hero.src;heroImg.alt=hero.alt||meta.title+' project overview';if(hero.width>0&&hero.height>0){heroImg.width=hero.width;heroImg.height=hero.height}}
-  const layout=document.querySelector('.case-layout');layout.before(createScan());
+  const heroImg=document.querySelector('#caseHeroImage');if(hero){heroImg.loading='eager';heroImg.decoding='async';heroImg.fetchPriority='high';heroImg.src=hero.src;heroImg.alt=hero.alt||meta.title+' project overview';if(hero.width>0&&hero.height>0){heroImg.width=hero.width;heroImg.height=hero.height}appendImageDisclosure(heroImg.parentElement,hero.imageDisclosure)}
+  const layout=document.querySelector('.case-layout');layout.before(createScan(data.summary,data.summaryEvidence));
   const firstSection=blocks.findIndex(block=>block.type==='h2'),briefBlocks=firstSection>0?blocks.splice(0,firstSection):[];
   const segments=[];let segment=null;blocks.forEach(block=>{if(block.type==='h2'){segment={heading:block.text,blocks:[]};segments.push(segment)}else if(segment)segment.blocks.push(block);else briefBlocks.push(block)});
   const article=document.querySelector('#caseArticle'),rail=document.querySelector('#chapterLinks');
-  let expand=null;if(slug!=='sproutfull'){const controls=document.createElement('div');controls.className='case-controls';expand=document.createElement('button');expand.type='button';expand.textContent='Expand all supporting detail';expand.setAttribute('aria-expanded','false');controls.append(expand);article.before(controls)}
   const mobileMenu=document.createElement('details');mobileMenu.className='mobile-chapter-menu';mobileMenu.innerHTML='<summary>Jump to a chapter <span aria-hidden="true">+</span></summary><nav aria-label="Case study chapters"></nav>';article.before(mobileMenu);
   if(briefBlocks.length&&slug!=='sproutfull')article.append(makeDeepDive('Project brief, responsibilities and technical contribution',briefBlocks,'Project overview'));
   let chapter=0;
   segments.forEach(segment=>{
-    const isCore=meta.core.includes(segment.heading);
+    const chapterTitle=data.summary?segment.heading.replace(/^\d{2}\. /,''):segment.heading;
+    const isCore=meta.core.includes(chapterTitle);
     if(!isCore){article.append(makeDeepDive(segment.heading,segment.blocks));return}
-    chapter++;const section=document.createElement('section');section.className='case-section';section.id=cleanId(segment.heading,chapter);const heading=document.createElement('h2');heading.textContent=segment.heading;heading.dataset.chapter='Chapter '+String(chapter).padStart(2,'0');section.append(heading);renderSegmentBlocks(section,segment.blocks,segment.heading);article.append(section);
-    [rail,mobileMenu.querySelector('nav')].forEach(nav=>{const link=document.createElement('a');link.href='#'+section.id;link.textContent=String(chapter).padStart(2,'0')+', '+segment.heading;link.addEventListener('click',()=>{mobileMenu.open=false});nav.append(link)});
+    chapter++;const section=document.createElement('section');section.className='case-section';section.id=cleanId(chapterTitle,chapter);const heading=document.createElement('h2');setChapterHeading(heading,segment.heading,chapter);section.append(heading);renderSegmentBlocks(section,segment.blocks,segment.heading);article.append(section);
+    [rail,mobileMenu.querySelector('nav')].forEach(nav=>{const link=document.createElement('a');link.href='#'+section.id;link.textContent=String(chapter).padStart(2,'0')+', '+chapterTitle;link.addEventListener('click',()=>{mobileMenu.open=false});nav.append(link)});
   });
   const prev=meta.prev,next=meta.next;document.querySelector('#prevCase').href='/work/'+prev+'/';document.querySelector('#prevTitle').textContent=LABELS[prev];document.querySelector('#nextCase').href='/work/'+next+'/';document.querySelector('#nextTitle').textContent=LABELS[next];
-  const allDetails=[...article.querySelectorAll('details.deep-dive')];if(expand&&allDetails.length)expand.addEventListener('click',()=>{const open=expand.getAttribute('aria-expanded')!=='true';allDetails.forEach(item=>item.open=open);expand.setAttribute('aria-expanded',String(open));expand.textContent=open?'Collapse supporting detail':'Expand all supporting detail'});else if(expand)expand.parentElement.remove();
+  addSupportingDetailControl(article,mobileMenu);
   const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')}),{rootMargin:'0px 0px -8%'});[...article.children].forEach(element=>reveal.observe(element));
   const sections=[...article.querySelectorAll('.case-section')],links=[...rail.querySelectorAll('a')];const chapterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(link=>link.classList.toggle('active',link.hash==='#'+entry.target.id))}),{rootMargin:'-20% 0px -65%'});sections.forEach(section=>chapterObserver.observe(section));
   document.querySelector('#caseLoading').remove();document.querySelector('#caseContent').hidden=false;
+  // The fragment target is created after the document's initial navigation.
+  const target=document.getElementById(location.hash.slice(1));
+  const heading=target?.matches('.case-subsection-alias')?target.parentElement:target;
+  if(heading?.matches('.case-subsection-anchor, .case-section'))heading.scrollIntoView({behavior:'instant'});
 }
 
 addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('.reading-progress').style.transform='scaleX('+(max?scrollY/max:0)+')'},{passive:true});

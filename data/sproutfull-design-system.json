@@ -1,0 +1,1218 @@
+{
+  "hero": {
+    "src": "/assets/sproutfull-design-system/overview.svg",
+    "alt": "Product Book, Playbook and Design System connect product intent, decision guidance and implementation. Captured montage pending publication approval.",
+    "width": 1200,
+    "height": 630
+  },
+  "summary": {
+    "narrative": [
+      "I designed and built a design system for Sproutfull's sustainability platform, covering visual foundations, reusable components and reporting patterns.",
+      "As I began working with AI, I introduced shared product documentation, instructions and workflows to help preserve design decisions throughout development.",
+      "The experience raised a question I'm still exploring: how do we help people and AI work towards the same product goals while giving people the freedom to choose how they work?"
+    ],
+    "facts": [
+      [
+        "Company:",
+        "Sproutfull"
+      ],
+      [
+        "Role:",
+        "UX Engineer"
+      ],
+      [
+        "Period:",
+        "2025–2026"
+      ],
+      [
+        "Scope:",
+        "Design systems, product design, front-end engineering and AI-assisted development"
+      ],
+      [
+        "Technology:",
+        "React, TypeScript, Tailwind CSS and JSON design tokens"
+      ]
+    ],
+    "blocks": [
+      {
+        "type": "h3",
+        "text": "Selected outcomes"
+      },
+      {
+        "type": "evidence-grid",
+        "variant": "summary",
+        "items": [],
+        "entries": [
+          [
+            {
+              "text": "3 Reporting contexts",
+              "strong": true
+            },
+            {
+              "text": " Shared metric, inspection and traceability components across Organisation, Location and Product."
+            }
+          ],
+          [
+            {
+              "text": "5 → 17 Component reuse",
+              "strong": true
+            },
+            {
+              "text": " The number of source files directly importing the shared disclosure component increased from five to 17 between August and December 2026."
+            }
+          ],
+          [
+            {
+              "text": "35.8% Shorter supporting cards",
+              "strong": true
+            },
+            {
+              "text": " A compact variant reduced the height of supporting comparison cards while retaining the size of headline figures."
+            }
+          ]
+        ],
+        "metricValues": true
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "01. Overview"
+    },
+    {
+      "type": "p",
+      "text": "Environmental reporting is complex. Presenting the results is only part of the challenge. Users also need to understand what those results mean, how much confidence they can have in them and where to find supporting evidence."
+    },
+    {
+      "type": "p",
+      "text": "As the platform evolved, I found myself addressing similar design problems across different reports. These ranged from how we present headline figures to how we communicate uncertainty and make technical information accessible."
+    },
+    {
+      "type": "p",
+      "text": "I wanted to address these problems through a shared system that could adapt to different product requirements."
+    },
+    {
+      "type": "h2",
+      "text": "02. Start with meaning, not components"
+    },
+    {
+      "type": "p",
+      "text": "Two interfaces can look consistent yet communicate information in different ways. At Sproutfull, where users need to interpret environmental data, this was an important distinction."
+    },
+    {
+      "type": "p",
+      "text": "Before developing the visual foundations, I needed to understand what we wanted users to achieve and how that should influence our design decisions."
+    },
+    {
+      "type": "p",
+      "text": "I organised this knowledge into three connected resources: the Product Book, Playbook and Design System."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V02-A",
+      "variant": "converge",
+      "title": "Three sources inform the product",
+      "groups": [
+        {
+          "label": "Product Book",
+          "items": [
+            "What are we trying to achieve?",
+            "Purpose, user needs and product intent."
+          ]
+        },
+        {
+          "label": "Playbook",
+          "items": [
+            "How should the product behave?",
+            "Decision guidance, rules and constraints."
+          ]
+        },
+        {
+          "label": "Design System",
+          "items": [
+            "How should we implement that behaviour?",
+            "Tokens, components and interface patterns."
+          ]
+        }
+      ],
+      "anchor": "Product implementation",
+      "note": "Lessons from implementation inform all three resources."
+    },
+    {
+      "type": "media-composition",
+      "title": "Inside the three resources",
+      "caption": "Sanitised reconstructions of the shared documentation.",
+      "items": [
+        {
+          "key": "book",
+          "label": "Product Book",
+          "alt": "Sanitised reconstruction of the Product Book interface",
+          "caption": "Product Book · sanitised reconstruction",
+          "src": "/assets/sproutfull-review/documentation-intent.png",
+          "detailSrc": "/assets/sproutfull-review/documentation-intent.png",
+          "width": 2500,
+          "height": 1840,
+          "detailWidth": 2500,
+          "detailHeight": 1840,
+          "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
+        },
+        {
+          "key": "playbook",
+          "label": "Playbook",
+          "alt": "Sanitised reconstruction of the Playbook interface",
+          "caption": "Playbook · sanitised reconstruction",
+          "src": "/assets/sproutfull-review/documentation-guidance.png",
+          "detailSrc": "/assets/sproutfull-review/documentation-guidance.png",
+          "width": 2500,
+          "height": 1840,
+          "detailWidth": 2500,
+          "detailHeight": 1840,
+          "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
+        },
+        {
+          "key": "guidelines",
+          "label": "Design System",
+          "alt": "Sanitised reconstruction of the Design System interface",
+          "caption": "Design System · sanitised reconstruction",
+          "src": "/assets/sproutfull-review/documentation-patterns.png",
+          "detailSrc": "/assets/sproutfull-review/documentation-patterns.png",
+          "width": 2500,
+          "height": 1990,
+          "detailWidth": 2500,
+          "detailHeight": 1990,
+          "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
+        }
+      ],
+      "layout": "",
+      "visual": "V02-A"
+    },
+    {
+      "type": "h3",
+      "text": "From principle to implementation"
+    },
+    {
+      "type": "p",
+      "text": "One example is how we present environmental reports."
+    },
+    {
+      "type": "p",
+      "text": "Users should be able to understand their results without first having to understand every calculation behind them."
+    },
+    {
+      "type": "p",
+      "text": "This principle informed how we organise information, starting with headline results and interpretation before introducing supporting evidence."
+    },
+    {
+      "type": "p",
+      "text": "Report summaries, metric cards, disclosures and inspection modules give us reusable ways to support this experience across different areas of the product."
+    },
+    {
+      "type": "h2",
+      "text": "03. Establishing a visual language"
+    },
+    {
+      "type": "h3",
+      "text": "From brand identity to product language"
+    },
+    {
+      "type": "p",
+      "text": "Sproutfull already had brand guidelines centred around a blue-led palette, gradients and the Liter typeface."
+    },
+    {
+      "type": "p",
+      "text": "My challenge was to translate that identity into a visual language suited to a data-heavy software product."
+    },
+    {
+      "type": "p",
+      "text": "I separated product and brand expression within the design system. The product retained its connection to the original palette, supported by neutral and semantic colours."
+    },
+    {
+      "type": "p",
+      "text": "Green was reserved for functional meanings such as success and completion. Whitespace, subtle borders and restrained elevation helped organise information without adding visual noise."
+    },
+    {
+      "type": "p",
+      "text": "Original brand identity designed by Mujtaba Jaffari, February 2025."
+    },
+    {
+      "type": "media-composition",
+      "title": "Brand and product expression",
+      "caption": "Original palette: Sky #00C7FF, Blue #3E5DF1 and Russian Black #0B112E. The product palette assigns colour to interaction and status.",
+      "items": [
+        {
+          "key": "brand",
+          "label": "Brand expression",
+          "alt": "Design System preview showing its brand expression palette and examples",
+          "caption": "Brand expression across editorial and marketing surfaces."
+        },
+        {
+          "key": "palette",
+          "label": "Product palette",
+          "alt": "Product swatches with primitive colour names and hexadecimal values",
+          "caption": "Product colours for interaction and status."
+        }
+      ],
+      "layout": "responsive",
+      "visual": "V03-A"
+    },
+    {
+      "type": "h3",
+      "text": "Designing for hierarchy"
+    },
+    {
+      "type": "p",
+      "text": "Within reports, headline metrics needed to stand apart from supporting figures. Evidence and methodology needed to remain accessible without competing for attention."
+    },
+    {
+      "type": "p",
+      "text": "These requirements informed the typography roles, spacing scales and surface treatments."
+    },
+    {
+      "type": "media-composition",
+      "title": "Typography, spacing and geometry",
+      "caption": "A typography hierarchy above two focused examples of spacing and surface treatment.",
+      "items": [
+        {
+          "key": "type",
+          "label": "Typography",
+          "alt": "Semantic typography extract comparing display, extra-large heading and large heading roles",
+          "caption": "Semantic typography roles"
+        },
+        {
+          "key": "spacing",
+          "label": "Spacing",
+          "alt": "Spacing scale with visual samples of the intervals",
+          "caption": "Spacing and density"
+        },
+        {
+          "key": "geometry",
+          "label": "Geometry",
+          "alt": "Card and raised-surface shadow specimens with different levels of elevation",
+          "caption": "Card and raised-surface elevation"
+        }
+      ],
+      "layout": "lead",
+      "width": "expanded",
+      "visual": "V03-B"
+    },
+    {
+      "type": "h3",
+      "text": "Translating decisions into tokens"
+    },
+    {
+      "type": "p",
+      "text": "I organised the foundations around primitive values, semantic roles and component-specific roles."
+    },
+    {
+      "type": "p",
+      "text": "Semantic tokens allow developers to select a value based on its intended use. A primary action, for example, has an assigned colour role rather than requiring an independent colour decision each time."
+    },
+    {
+      "type": "p",
+      "text": "I used a canonical JSON source, generated CSS variables and a TypeScript representation to connect the foundations to the application."
+    },
+    {
+      "type": "p",
+      "text": "The audit confirmed that all 527 generated CSS token values matched their source after normalisation. It also identified references to 141 different canonical tokens across 56 application source files."
+    },
+    {
+      "type": "p",
+      "text": "While the system is being used within the product, some legacy styling remains."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V03-C roles",
+      "variant": "sequence",
+      "title": "Token responsibilities",
+      "groups": [
+        {
+          "label": "Primitive values",
+          "items": [
+            "Base colour"
+          ]
+        },
+        {
+          "label": "Semantic roles",
+          "items": [
+            "Action colour"
+          ]
+        },
+        {
+          "label": "Component roles",
+          "items": [
+            "Primary button fill"
+          ]
+        }
+      ],
+      "note": "Conceptual example. These roles can be represented directly."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V03-C delivery / V03-D",
+      "variant": "branch",
+      "title": "Technical delivery",
+      "groups": [
+        {
+          "label": "Generated CSS",
+          "items": [
+            "Application styling"
+          ]
+        },
+        {
+          "label": "TypeScript adapter",
+          "items": [
+            "Typed consumers"
+          ]
+        }
+      ],
+      "anchor": "Canonical JSON",
+      "note": "CSS declarations were compared after whitespace and hex-case normalisation. Token reference counts come from static analysis of route-reachable application source and exclude indirect and dynamic references. They are not an adoption rate or proof of runtime usage in every state."
+    },
+    {
+      "type": "h2",
+      "text": "04. From foundations to reusable patterns"
+    },
+    {
+      "type": "p",
+      "text": "I developed the system alongside the product. Real requirements helped me determine which components and patterns should be shared."
+    },
+    {
+      "type": "h3",
+      "text": "Consolidating navigation"
+    },
+    {
+      "type": "p",
+      "text": "The desktop header and TabMenu each contained their own navigation implementation."
+    },
+    {
+      "type": "p",
+      "text": "I consolidated them into a shared component and introduced semantic colour roles for navigation states. Mobile navigation retained its own implementation because it serves different interaction needs."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V04-A",
+      "variant": "comparison",
+      "title": "Desktop navigation",
+      "groups": [
+        {
+          "label": "Header",
+          "items": [
+            "Independent navigation implementation."
+          ]
+        },
+        {
+          "label": "TabMenu",
+          "items": [
+            "Independent navigation implementation."
+          ]
+        }
+      ],
+      "anchor": "Shared TabMenu",
+      "afterDescription": "The Header uses it for desktop page navigation.",
+      "beforeMaintenance": "Two implementations to maintain.",
+      "afterMaintenance": "One implementation to maintain.",
+      "note": "Mobile navigation retains a separate implementation because it serves different interaction needs."
+    },
+    {
+      "type": "h3",
+      "text": "Finding the right level of abstraction"
+    },
+    {
+      "type": "p",
+      "text": "Organisation and Location reporting provided the initial contexts for developing shared patterns. Product reporting provided a third context in which to test those decisions."
+    },
+    {
+      "type": "p",
+      "text": "I considered which responsibilities were common to all three reports and which needed to remain flexible."
+    },
+    {
+      "type": "p",
+      "text": "The reports now share metric cards, inspection modules, audit groups and traceability patterns without relying on an identical report structure."
+    },
+    {
+      "type": "media-composition",
+      "title": "Progressive disclosure in a report",
+      "caption": "Headline metrics provide an overview of the results, with interpretation and supporting evidence available for further inspection.",
+      "note": "The full preview specimen retains table overflow and legacy Reliability labels.",
+      "items": [
+        {
+          "key": "report",
+          "label": "Composed report",
+          "alt": "Report specimen with headline metrics, a priority insight and a supporting evidence sequence",
+          "caption": "Headline metrics above interpretation and supporting evidence. Enlarge to see the full specimen."
+        },
+        {
+          "key": "mobile",
+          "label": "Mobile",
+          "alt": "Mobile report extract with the same three headline metrics stacked vertically",
+          "caption": "Narrow specimen. The same metrics stack vertically."
+        }
+      ],
+      "layout": "responsive",
+      "visual": "V02-B / V04-B"
+    },
+    {
+      "type": "h3",
+      "text": "Extending component reuse"
+    },
+    {
+      "type": "p",
+      "text": "The shared disclosure component provides a consistent way to expand and collapse supporting information."
+    },
+    {
+      "type": "p",
+      "text": "It is used directly by features and indirectly through shared compositions, including inspection modules."
+    },
+    {
+      "type": "p",
+      "text": "Common interaction behaviour can be maintained within one implementation, with the surrounding components responsible for their own content."
+    },
+    {
+      "type": "evidence-table",
+      "title": "Reuse across three report clients",
+      "headings": [
+        "Component",
+        "Organisation",
+        "Location",
+        "Product"
+      ],
+      "rows": [
+        [
+          "ReportMetricCards",
+          "Direct",
+          "Direct",
+          "Direct"
+        ],
+        [
+          "InspectionModule",
+          "Direct",
+          "Direct",
+          "Direct"
+        ],
+        [
+          "AuditGroup",
+          "Direct",
+          "Direct",
+          "Direct"
+        ],
+        [
+          "TraceabilityExpandable",
+          "Direct",
+          "Direct",
+          "Direct"
+        ],
+        [
+          "ReportDisclosure",
+          "Direct",
+          "Direct",
+          "Indirect"
+        ],
+        [
+          "ReportReliabilityCard",
+          "Not found",
+          "Direct",
+          "Indirect"
+        ]
+      ],
+      "caption": "Source dependencies in the principal report clients.",
+      "visual": "V04-B/C",
+      "highlights": [
+        [
+          "5",
+          "August 2026"
+        ],
+        [
+          "17",
+          "December 2026"
+        ]
+      ],
+      "metricTitle": "Growth in shared disclosure component reuse",
+      "metricUnit": "source files",
+      "metricDescription": "The number of source files directly importing ReportDisclosure increased from five in August 2026 to 17 in December 2026. This measures code-level reuse, not user adoption."
+    },
+    {
+      "type": "h3",
+      "text": "Adapting components to different needs"
+    },
+    {
+      "type": "p",
+      "text": "When designing an emissions comparison, I found that supporting metric cards competed visually with the headline figures."
+    },
+    {
+      "type": "p",
+      "text": "I added a compact variant to the existing metric card. The variant adjusts typography and spacing while retaining the component's structure and surface treatment."
+    },
+    {
+      "type": "p",
+      "text": "Browser measurements showed that the supporting cards decreased in height from approximately 119px to 76px, a reduction of 35.8%. Headline figures retained their original size."
+    },
+    {
+      "type": "p",
+      "text": "I reproduced these measurements using the current shared component and synthetic data at desktop and mobile widths."
+    },
+    {
+      "type": "media-composition",
+      "title": "Default and compact metric cards",
+      "caption": "Measured component captures using synthetic data.",
+      "items": [
+        {
+          "key": "density-default-cards",
+          "label": "Default",
+          "imageTitle": "Default",
+          "alt": "Default card capture with the unchanged 400 t CO₂e headline metric and two supporting cards.",
+          "caption": "Approximately 119 px per supporting card.",
+          "status": "Capture pending publication approval"
+        },
+        {
+          "key": "density-compact-cards",
+          "label": "Compact",
+          "imageTitle": "Compact",
+          "alt": "Compact card capture with the unchanged 400 t CO₂e headline metric and two shorter supporting cards.",
+          "caption": "Approximately 76 px per supporting card.",
+          "status": "Capture pending publication approval"
+        }
+      ],
+      "visual": "V04-D",
+      "layout": "paired-captures",
+      "takeaway": [
+        "35.8% reduction in supporting card height.",
+        "Headline metric size remains unchanged."
+      ]
+    },
+    {
+      "type": "evidence-detail",
+      "title": "Measurements and capture provenance",
+      "visual": "V04-D detail",
+      "blocks": [
+        {
+          "type": "evidence-table",
+          "title": "Measured default and compact states",
+          "headings": [
+            "Property",
+            "Default",
+            "Compact"
+          ],
+          "rows": [
+            [
+              "Supporting card height",
+              "118.96875 px",
+              "76.359375 px"
+            ],
+            [
+              "Supporting figure size",
+              "30 px",
+              "24 px"
+            ],
+            [
+              "Vertical padding per edge",
+              "16 px",
+              "4 px"
+            ],
+            [
+              "Internal text gaps",
+              "8 px",
+              "2 px"
+            ],
+            [
+              "Grid gap",
+              "16 px",
+              "16 px"
+            ],
+            [
+              "Headline figure size",
+              "30 px",
+              "30 px"
+            ]
+          ],
+          "caption": "Both states use the shared component at matched widths, with the same structure, surface and horizontal padding. The headline card remains 118.96875 px high."
+        },
+        {
+          "type": "p",
+          "text": "Historical review: 16 November 2026, 375 × 900 viewport, 267 px cards. Compared 0de24608 with 81723bb5."
+        },
+        {
+          "type": "p",
+          "text": "Current synthetic captures: 1440 × 1000 and 390 × 844, DPR 2. Narrow cards are 358 px wide. The current component reproduced the recorded heights."
+        },
+        {
+          "type": "media-composition",
+          "title": "Full desktop and narrow captures",
+          "caption": "Current measured component demonstrations using synthetic data.",
+          "layout": "lead",
+          "items": [
+            {
+              "key": "density-desktop",
+              "label": "Desktop comparison",
+              "alt": "Matched default and compact metric cards at desktop width",
+              "caption": "Current desktop demonstration using synthetic data.",
+              "status": "Capture pending publication approval"
+            },
+            {
+              "key": "density-narrow",
+              "label": "Narrow comparison",
+              "alt": "Matched default and compact metric cards at narrow width",
+              "caption": "Current narrow demonstration using synthetic data.",
+              "status": "Capture pending publication approval"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Defining what reliability means",
+      "anchor": "defining-what-reliability-means",
+      "previousAnchor": "consistency-of-meaning"
+    },
+    {
+      "type": "p",
+      "text": "The way we communicate reliability also evolved during development."
+    },
+    {
+      "type": "p",
+      "text": "Trust was too broad a term to describe several different aspects of environmental reporting. I separated it into confidence, coverage and data quality."
+    },
+    {
+      "type": "p",
+      "text": "Where the evidence was insufficient to assess data quality, the interface needed to say so."
+    },
+    {
+      "type": "p",
+      "text": "These distinctions influenced the component states and the information required to support them."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V04-E",
+      "variant": "transformation",
+      "title": "From Trust to Reliability",
+      "groups": [
+        {
+          "label": "Confidence",
+          "items": [
+            "How certain is the result?"
+          ]
+        },
+        {
+          "label": "Coverage",
+          "items": [
+            "How much is represented?"
+          ]
+        },
+        {
+          "label": "Data quality",
+          "items": [
+            "What supports the data?"
+          ]
+        }
+      ],
+      "anchor": "Reliability",
+      "before": [
+        "Trust",
+        "A broad concept"
+      ],
+      "caption": "Moving from a broad notion of trust to three distinct dimensions of reliability."
+    },
+    {
+      "type": "h2",
+      "text": "05. Designing for people and AI"
+    },
+    {
+      "type": "p",
+      "text": "When I began using AI in my development workflow, I found myself repeatedly providing context that had already been documented elsewhere."
+    },
+    {
+      "type": "p",
+      "text": "AI could help me implement a solution, but it didn't necessarily understand why previous decisions had been made or how a change might affect the wider product."
+    },
+    {
+      "type": "h3",
+      "text": "Moving beyond individual prompts"
+    },
+    {
+      "type": "p",
+      "text": "I introduced repository-level instructions and reusable prompts that reference the Product Book, Playbook and Design System."
+    },
+    {
+      "type": "p",
+      "text": "Before implementing a change, AI is instructed to consult relevant guidance, identify constraints and check whether an existing component or pattern can support the requirement."
+    },
+    {
+      "type": "p",
+      "text": "The product knowledge remains within the repository, where it can be reviewed and updated by the team."
+    },
+    {
+      "type": "h3",
+      "text": "Context in practice"
+    },
+    {
+      "type": "p",
+      "text": "Consider a request to introduce a data quality indicator."
+    },
+    {
+      "type": "p",
+      "text": "At Sproutfull, we had already defined what data quality means, what evidence is required and how to communicate when an assessment cannot be made."
+    },
+    {
+      "type": "p",
+      "text": "Making these decisions available to AI helps reduce the need to revisit questions that the product team has already addressed."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V05-B",
+      "variant": "context-paths",
+      "title": "A data quality indicator",
+      "groups": [
+        {
+          "label": "Without shared context",
+          "summary": "Questions to resolve:",
+          "items": [
+            "What does data quality mean?",
+            "What evidence is required?",
+            "What happens when evidence is missing?"
+          ],
+          "outcome": [
+            "Outcome:",
+            "Further decisions needed.",
+            "Requirements need to be established or retrieved before implementation."
+          ]
+        },
+        {
+          "label": "With shared context",
+          "summary": "Existing product knowledge:",
+          "items": [
+            "Reliability definitions.",
+            "Evidence requirements.",
+            "Established component states."
+          ],
+          "outcome": [
+            "Data quality",
+            "Not assessed",
+            "Insufficient evidence to assess data quality."
+          ]
+        }
+      ],
+      "note": "Illustrative scenario. No AI outputs were measured or compared.",
+      "task": "Introduce a data quality indicator.",
+      "conclusion": "Existing product decisions inform the implementation."
+    },
+    {
+      "type": "h3",
+      "text": "Capturing intent"
+    },
+    {
+      "type": "p",
+      "text": "I also introduced workflow definitions that support the exploration of requirements before implementation."
+    },
+    {
+      "type": "p",
+      "text": "AI helps identify questions, assumptions and constraints. A person reviews the findings and makes decisions, which are recorded for future reference."
+    },
+    {
+      "type": "p",
+      "text": "An early application of this approach was an intent-review workflow for Product Templates."
+    },
+    {
+      "type": "p",
+      "text": "Recording these decisions gives others access to the reasoning behind the work without relying on someone's conversation history."
+    },
+    {
+      "type": "h3",
+      "text": "Carrying context forward"
+    },
+    {
+      "type": "p",
+      "text": "Previous decisions should inform the work before it begins. New decisions and lessons should then feed back into our shared product knowledge."
+    },
+    {
+      "type": "p",
+      "text": "I explored this further in my article, AI made building faster. Context needs to keep up., published by Design Systems Collective.",
+      "inline": [
+        {
+          "text": "I explored this further in my article, "
+        },
+        {
+          "text": "AI made building faster. Context needs to keep up.",
+          "href": "https://www.designsystemscollective.com/ai-made-building-faster-context-needs-to-keep-up-31c75e60a952"
+        },
+        {
+          "text": ", published by Design Systems Collective."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "For me, the opportunity is to make the knowledge we already have part of the work itself."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V05-D",
+      "variant": "loop",
+      "title": "Context feedback loop",
+      "groups": [
+        {
+          "label": "Understand",
+          "items": []
+        },
+        {
+          "label": "Make",
+          "items": []
+        },
+        {
+          "label": "Check",
+          "items": []
+        },
+        {
+          "label": "Learn",
+          "items": []
+        }
+      ],
+      "anchor": "Context travels with the change",
+      "note": "Learn feeds into the next Understand stage."
+    },
+    {
+      "type": "h2",
+      "text": "06. Maintaining the system"
+    },
+    {
+      "type": "p",
+      "text": "Before changing a shared component, I check where it is used and which parts of the product could be affected."
+    },
+    {
+      "type": "p",
+      "text": "I applied this approach when reviewing legacy tokens, identifying their consumers and assessing compatibility before removing them."
+    },
+    {
+      "type": "h3",
+      "text": "Protecting design decisions"
+    },
+    {
+      "type": "p",
+      "text": "I introduced regression checks to help protect selected design and implementation requirements."
+    },
+    {
+      "type": "p",
+      "text": "These checks are useful for identifying changes to styling, component structure and disclosure semantics, but they do not tell us everything about how someone experiences the interface."
+    },
+    {
+      "type": "evidence-grid",
+      "visual": "V06-B",
+      "variant": "validation",
+      "items": [
+        [
+          "16 passed",
+          "Selected regression checks protecting styling, reporting, disclosure, inspection and documentation contracts."
+        ],
+        [
+          "6",
+          "Source-inspection checks."
+        ],
+        [
+          "10",
+          "Server-rendered markup checks."
+        ]
+      ],
+      "metricValues": true
+    },
+    {
+      "type": "p",
+      "visual": "V06-B qualification",
+      "text": "These results cover structural verification. Browser interaction and accessibility testing require separate checks."
+    },
+    {
+      "type": "h3",
+      "text": "Reviewing the system"
+    },
+    {
+      "type": "p",
+      "text": "A broader audit helped me understand where the documented design system and its implementation had started to diverge."
+    },
+    {
+      "type": "p",
+      "text": "One finding was that some preview specimens used a different implementation from their production equivalents."
+    },
+    {
+      "type": "p",
+      "text": "Although they could look the same, this did not guarantee that they behaved in the same way."
+    },
+    {
+      "type": "p",
+      "text": "It highlighted the importance of reviewing the relationship between documentation, implementation and validation as the system evolves."
+    },
+    {
+      "type": "evidence-table",
+      "visual": "V06-C",
+      "title": "Audit findings",
+      "headings": [
+        "Finding",
+        "Implication",
+        "Proposed improvement"
+      ],
+      "rows": [
+        [
+          "Separate preview components",
+          "Appearance does not establish behaviour parity",
+          "Connect preview to production components"
+        ],
+        [
+          "Limited token validation and legacy styles",
+          "Some inconsistencies can escape detection",
+          "Check generated declarations and continue migration"
+        ],
+        [
+          "Structural checks without browser interaction",
+          "Keyboard and responsive behaviour remain unverified",
+          "Extend browser interaction and accessibility testing"
+        ]
+      ],
+      "caption": ""
+    },
+    {
+      "type": "h2",
+      "text": "07. Beyond context: designing the working environment"
+    },
+    {
+      "type": "p",
+      "text": "One limitation I've encountered at Sproutfull is that having shared knowledge and a defined workflow does not guarantee their use."
+    },
+    {
+      "type": "p",
+      "text": "Someone can ask AI to implement a feature without consulting the guidance or checking whether a solution already exists."
+    },
+    {
+      "type": "p",
+      "text": "This is a familiar problem in design system adoption. AI introduces another dimension because of the speed at which people can produce new implementations."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V07-A",
+      "variant": "workflow-convergence",
+      "title": "Two approaches to the same task",
+      "groups": [
+        {
+          "label": "Shared workflow",
+          "items": [
+            "Retrieve shared context.",
+            "Check existing patterns."
+          ]
+        },
+        {
+          "label": "Independent workflow",
+          "items": [
+            "Start with an individual prompt.",
+            "Infer or retrieve context."
+          ]
+        }
+      ],
+      "ordered": true,
+      "note": "The paths start with different information. Both require validation.",
+      "task": "New product requirement.",
+      "sharedSteps": [
+        "Plan and implement.",
+        "Validate."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "I think it's important to understand why someone might choose to work outside an established process."
+    },
+    {
+      "type": "p",
+      "text": "It could be that the process is difficult to follow, the documentation is hard to find or the person doesn't see enough value in following it for the task at hand."
+    },
+    {
+      "type": "p",
+      "text": "Before introducing more rules, I'd like to understand where people encounter friction and how the environment could better support the way they work."
+    },
+    {
+      "type": "p",
+      "text": "These are hypotheses for further exploration, not research findings about Sproutfull employees."
+    },
+    {
+      "type": "h3",
+      "text": "Context, environment and workflow"
+    },
+    {
+      "type": "p",
+      "text": "I've started to distinguish between three areas:"
+    },
+    {
+      "type": "p",
+      "text": "Context: What people and AI need to know about the product.",
+      "inline": [
+        {
+          "text": "Context:",
+          "strong": true
+        },
+        {
+          "text": " What people and AI need to know about the product."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Environment: The tools, resources and constraints available to them.",
+      "inline": [
+        {
+          "text": "Environment:",
+          "strong": true
+        },
+        {
+          "text": " The tools, resources and constraints available to them."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Workflow: How work progresses from intent to implementation and review.",
+      "inline": [
+        {
+          "text": "Workflow:",
+          "strong": true
+        },
+        {
+          "text": " How work progresses from intent to implementation and review."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "We have made progress in documenting product knowledge. I'd like to explore how the environment can make that knowledge easier to use during everyday work."
+    },
+    {
+      "type": "editorial-diagram",
+      "visual": "V07-B",
+      "variant": "concept-comparison",
+      "title": "A proposed working environment",
+      "groups": [
+        {
+          "label": "Context",
+          "summary": "What we know",
+          "description": "Shared product knowledge, intent and previous decisions.",
+          "items": []
+        },
+        {
+          "label": "Environment",
+          "summary": "What supports us",
+          "description": "Access to knowledge, tools, resources and safeguards.",
+          "items": []
+        },
+        {
+          "label": "Workflow",
+          "summary": "How we work",
+          "description": "A process suited to the task and its risks.",
+          "items": []
+        }
+      ],
+      "note": "An area of ongoing exploration at Sproutfull.",
+      "takeaway": [
+        "Shared understanding. Freedom in how we work.",
+        "People and AI work towards the same product goals without being restricted to a single tool or process."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Designing workflows around risk"
+    },
+    {
+      "type": "p",
+      "text": "I don't believe every task needs to follow the same process."
+    },
+    {
+      "type": "p",
+      "text": "Exploring an idea carries different risks from introducing a production feature or changing a component used across the platform."
+    },
+    {
+      "type": "p",
+      "text": "For experiments, a lightweight process may be sufficient. Changes to production need appropriate validation. Changes to shared foundations need greater consideration of their wider impact."
+    },
+    {
+      "type": "p",
+      "text": "I'd like people to retain the freedom to choose suitable AI tools while working with the same product knowledge and standards."
+    },
+    {
+      "type": "p",
+      "text": "Where a rule can be checked through automation, we should consider doing so. Where a decision requires judgement, people should have room to question the guidance and explain their reasoning."
+    },
+    {
+      "type": "evidence-table",
+      "visual": "V07-C",
+      "title": "Proposed workflows by risk",
+      "headings": [
+        "Work",
+        "Workflow"
+      ],
+      "rows": [
+        [
+          "Exploration",
+          "Intent → Explore → Learn"
+        ],
+        [
+          "Production features",
+          "Intent and context → Plan and build → Validate and review"
+        ],
+        [
+          "Shared system changes",
+          "Intent and impact → Plan and build → Test and approve"
+        ]
+      ],
+      "caption": "The level of scrutiny reflects the scope and risk of the change."
+    },
+    {
+      "type": "h3",
+      "text": "Further improvements"
+    },
+    {
+      "type": "p",
+      "text": "I would like to explore:"
+    },
+    {
+      "type": "item",
+      "text": "Providing relevant context at the start of a task."
+    },
+    {
+      "type": "item",
+      "text": "Creating a common entry point for AI-assisted development."
+    },
+    {
+      "type": "item",
+      "text": "Connecting implementation, validation and review through shared workflows."
+    },
+    {
+      "type": "item",
+      "text": "Recording decisions, assumptions and exceptions."
+    },
+    {
+      "type": "item",
+      "text": "Understanding why people follow or bypass established workflows."
+    },
+    {
+      "type": "p",
+      "text": "The next step would be to evaluate these approaches with the people using them and assess whether they improve consistency and collaboration."
+    },
+    {
+      "type": "p",
+      "text": "These are areas for further exploration, not capabilities that have been implemented across the organisation."
+    },
+    {
+      "type": "h2",
+      "text": "08. Reflection"
+    },
+    {
+      "type": "p",
+      "text": "Having worked with design systems as a consumer and co-owner, building one has given me a different perspective on what it takes to maintain a system."
+    },
+    {
+      "type": "p",
+      "text": "What I've found particularly interesting is how AI has changed some of the questions I ask about design systems."
+    },
+    {
+      "type": "p",
+      "text": "I'm increasingly interested in the environments in which we design and build products, how knowledge moves between people and how we support better decisions throughout that process."
+    },
+    {
+      "type": "p",
+      "text": "I see this as an area I'd like to continue exploring."
+    }
+  ]
+}

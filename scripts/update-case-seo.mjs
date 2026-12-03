@@ -7,7 +7,14 @@ const cases = {
     title: 'Environmental Reporting UX Case Study | Aqeel Akbar',
     socialTitle: 'Turning environmental reporting into a decision-support tool',
     description: 'See how Aqeel Akbar helped turn Sproutfull’s environmental reporting into a decision-support tool across UX research, product design and frontend development.',
-    alt: 'Sproutfull case study: turning environmental reporting into a decision-support tool'
+    alt: 'Sproutfull case study: turning environmental reporting into a decision-support tool',
+    imagePath: '/assets/sproutfull-review/social-sharing-card.png'
+  },
+  'sproutfull-design-system': {
+    title: 'Sproutfull Design System Case Study | Aqeel Akbar',
+    socialTitle: 'Building a design system for people and AI',
+    description: 'From reusable reporting patterns to a shared foundation for AI-assisted development.',
+    alt: 'Sproutfull Design System: building a design system for people and AI'
   },
   'how-sure': {
     title: 'How Sure: AI Product Design Case Study | Aqeel Akbar',
@@ -49,7 +56,7 @@ for (const [slug, meta] of Object.entries(cases)) {
   const file = join(root, 'work', slug, 'index.html');
   let html = await readFile(file, 'utf8');
   const url = `https://www.aqeelakbar.me/work/${slug}/`;
-  const image = `https://www.aqeelakbar.me/assets/social/${slug}.png`;
+  const image = `https://www.aqeelakbar.me${meta.imagePath ?? `/assets/social/${slug}.png`}`;
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',

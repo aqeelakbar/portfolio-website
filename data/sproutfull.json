@@ -23,9 +23,10 @@
     {
       "alt": "Sproutfull reporting interface showing environmental results and decision-support information",
       "height": 974,
-      "src": "/assets/sproutfull/01-frame-3.webp",
+      "src": "/assets/sproutfull-review/case-study-hero.png",
       "type": "image",
-      "width": 1363
+      "width": 1363,
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
     },
     {
       "text": "02 - THE ORIGINAL PROBLEM",
@@ -51,12 +52,13 @@
     },
     {
       "alt": "Problem-framing board defining target users, needs, MVP boundaries and success measures",
-      "caption": "Problem-framing exercise used to define the users, their needs, the boundaries of the first MVP and its success measures.",
-      "height": 925,
-      "src": "/assets/sproutfull/02-image-21-08-2026-at-17-36.webp",
+      "caption": "Sanitised reconstruction of the problem-framing board for the first MVP, with the original sticky-note structure and generic framing criteria.",
+      "height": 1018,
+      "src": "/assets/sproutfull-review/research-framing.png",
       "type": "image",
       "variant": "framing-figure",
-      "width": 890
+      "width": 980,
+      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
     },
     {
       "label": "What the framing clarified",
@@ -65,10 +67,22 @@
     },
     {
       "rows": [
-        ["More than 20 manual steps", "Around six structured actions"],
-        ["Results difficult to reproduce", "A repeatable calculation path"],
-        ["Sources separated from the result", "Source and context preserved"],
-        ["Heavy manual preparation", "Less work to reach a usable footprint"]
+        [
+          "More than 20 manual steps",
+          "Around six structured actions"
+        ],
+        [
+          "Results difficult to reproduce",
+          "A repeatable calculation path"
+        ],
+        [
+          "Sources separated from the result",
+          "Source and context preserved"
+        ],
+        [
+          "Heavy manual preparation",
+          "Less work to reach a usable footprint"
+        ]
       ],
       "type": "comparison"
     },
@@ -112,12 +126,27 @@
       "type": "p"
     },
     {
-      "headings": ["First MVP", "New direction"],
+      "headings": [
+        "First MVP",
+        "New direction"
+      ],
       "rows": [
-        ["Reach the footprint", "Understand what it means"],
-        ["Produce the result", "Identify what is driving it"],
-        ["Review the calculation", "Follow the evidence"],
-        ["Finish at the number", "Decide where to focus"]
+        [
+          "Reach the footprint",
+          "Understand what it means"
+        ],
+        [
+          "Produce the result",
+          "Identify what is driving it"
+        ],
+        [
+          "Review the calculation",
+          "Follow the evidence"
+        ],
+        [
+          "Finish at the number",
+          "Decide where to focus"
+        ]
       ],
       "type": "comparison"
     },
@@ -147,23 +176,36 @@
     },
     {
       "items": [
-        ["Lifecycle stages", "Where environmental impact occurs across a product’s lifecycle."],
-        ["Scopes", "How Scope 1, 2 and 3 shape the result and its interpretation."],
-        ["Dependencies", "How formulas, data coverage and source quality affect confidence."],
-        ["Limits", "What the result could reasonably support and where uncertainty remained."]
+        [
+          "Lifecycle stages",
+          "Where environmental impact occurs across a product’s lifecycle."
+        ],
+        [
+          "Scopes",
+          "How Scope 1, 2 and 3 shape the result and its interpretation."
+        ],
+        [
+          "Dependencies",
+          "How formulas, data coverage and source quality affect confidence."
+        ],
+        [
+          "Limits",
+          "What the result could reasonably support and where uncertainty remained."
+        ]
       ],
       "type": "evidence-grid",
       "variant": "topics"
     },
     {
       "alt": "Synthesised journey comparing Sproutfull with the sustainability team's existing footprinting process",
-      "caption": "The synthesised journey connected the calculation workflow, emotional friction and opportunities for decision support. Select the image to inspect the full map.",
-      "height": 1231,
-      "src": "/assets/sproutfull/03-sproutfull-vs-vreugenhil-synthesised-as-is-user-journe.webp",
+      "caption": "Sanitised reconstruction of the journey map with illustrative analyst tasks, friction and design opportunities. Select the image to inspect the full map.",
+      "height": 1811,
+      "src": "/assets/sproutfull-review/research-journey.png",
       "type": "image",
       "variant": "domain-map",
-      "width": 1500,
-      "zoom": true
+      "width": 2207,
+      "zoom": true,
+      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
     },
     {
       "text": "How I tested the direction",
@@ -171,9 +213,18 @@
     },
     {
       "items": [
-        ["Users", "Showed whether the experience and product questions made sense."],
-        ["Sustainability specialists", "Challenged the environmental interpretation and its boundaries."],
-        ["Implementation", "Exposed what the underlying data could actually support."]
+        [
+          "Users",
+          "Showed whether the experience and product questions made sense."
+        ],
+        [
+          "Sustainability specialists",
+          "Challenged the environmental interpretation and its boundaries."
+        ],
+        [
+          "Implementation",
+          "Exposed what the underlying data could actually support."
+        ]
       ],
       "type": "evidence-grid",
       "variant": "validation"
@@ -218,28 +269,31 @@
       "alt": "Early Organisation report combining environmental metrics, scopes, locations, products and breakdown tables",
       "caption": "Early Organisation concept. Brought the result, scopes, priority locations and contributors into one view, but asked the reader to process too much at once.",
       "height": 1463,
-      "src": "/assets/sproutfull/04-localhost-3000-ui-dashboard.webp",
+      "src": "/assets/sproutfull-review/organisation-early.png",
       "type": "image",
       "variant": "concept-primary",
-      "width": 1500
+      "width": 1500,
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
     },
     {
       "alt": "Early Location report with environmental impact, Scope breakdown and main contributor information",
       "caption": "Early Location concept. Connected the location result with its main Scope and contributor signals.",
       "height": 1463,
-      "src": "/assets/sproutfull/05-localhost-3000-ui-locations-13075-uti.webp",
+      "src": "/assets/sproutfull-review/location-early.png",
       "type": "image",
       "variant": "concept-secondary",
-      "width": 1500
+      "width": 1500,
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
     },
     {
       "alt": "Early Product report organised around lifecycle stages, hotspots and contributor analysis",
       "caption": "Early Product concept. Introduced lifecycle stages, hotspots and contributor analysis around a selected product.",
       "height": 1837,
-      "src": "/assets/sproutfull/06-localhost-3000-ui-products-473086-uti.webp",
+      "src": "/assets/sproutfull-review/product-early.png",
       "type": "image",
       "variant": "concept-secondary",
-      "width": 1425
+      "width": 1425,
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
     },
     {
       "text": "These versions moved interpretation closer to the result, but useful information now competed for attention.",
@@ -263,7 +317,7 @@
       "type": "h2"
     },
     {
-      "text": "I ran a focused usability test with a member of Vreugdenhil’s sustainability team: could they identify what mattered, understand the priority, judge the result and know where to investigate next?",
+      "text": "I ran a focused usability test with a sustainability specialist at a customer organisation: could they identify what mattered, understand the priority, judge the result and know where to investigate next?",
       "type": "p"
     },
     {
@@ -271,11 +325,23 @@
       "type": "p"
     },
     {
-      "headings": ["What worked", "What created friction"],
+      "headings": [
+        "What worked",
+        "What created friction"
+      ],
       "rows": [
-        ["The main priority was understood", "Trust information appeared too late"],
-        ["The participant followed the evidence trail", "The page was difficult to scan"],
-        ["Contributor breakdowns supported investigation", "Linked-product context felt too peripheral"]
+        [
+          "The main priority was understood",
+          "Trust information appeared too late"
+        ],
+        [
+          "The participant followed the evidence trail",
+          "The page was difficult to scan"
+        ],
+        [
+          "Contributor breakdowns supported investigation",
+          "Linked-product context felt too peripheral"
+        ]
       ],
       "type": "comparison",
       "variant": "findings"
@@ -286,8 +352,14 @@
     },
     {
       "items": [
-        ["Scanability", "“I just want to be able to scan quickly where is the most impact.”"],
-        ["Context", "“The linked products I would put more central.”"]
+        [
+          "Scanability",
+          "“I just want to be able to scan quickly where is the most impact.”"
+        ],
+        [
+          "Context",
+          "“The linked products I would put more central.”"
+        ]
       ],
       "type": "evidence-grid",
       "variant": "signals"
@@ -297,13 +369,31 @@
       "type": "p"
     },
     {
-      "headings": ["Test signal", "Design response"],
+      "headings": [
+        "Test signal",
+        "Design response"
+      ],
       "rows": [
-        ["Trust determined whether someone continued", "Move reliability earlier"],
-        ["The main impact needed to be immediately scannable", "Prioritise result and focus"],
-        ["Supporting explanation competed for attention", "Use progressive disclosure"],
-        ["Linked products helped explain location impact", "Bring product context into the main decision path"],
-        ["Evidence was useful but dense", "Focus the initial evidence trail"]
+        [
+          "Trust determined whether someone continued",
+          "Move reliability earlier"
+        ],
+        [
+          "The main impact needed to be immediately scannable",
+          "Prioritise result and focus"
+        ],
+        [
+          "Supporting explanation competed for attention",
+          "Use progressive disclosure"
+        ],
+        [
+          "Linked products helped explain location impact",
+          "Bring product context into the main decision path"
+        ],
+        [
+          "Evidence was useful but dense",
+          "Focus the initial evidence trail"
+        ]
       ],
       "type": "comparison",
       "variant": "responses"
@@ -312,17 +402,25 @@
       "alt": "First revised Location report with a clearer priority, evidence trail and trust information",
       "caption": "First revision after testing. Reliability moved earlier and the evidence trail became more explicit. The structure was clearer, but still exposed too much supporting information at once.",
       "height": 2048,
-      "src": "/assets/sproutfull/07-localhost-3000-ui-products-467592-uti.webp",
+      "src": "/assets/sproutfull-review/location-hierarchy-revision.png",
       "type": "image",
       "variant": "test-revision",
-      "width": 1423
+      "width": 1423,
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
     },
     {
       "text": "Reviewing the first revision against the feedback, I simplified the hierarchy again. The refined reporting sequence became:",
       "type": "p"
     },
     {
-      "items": ["Result", "Focus", "Reliability", "Evidence", "Traceability", "Detailed inspection"],
+      "items": [
+        "Result",
+        "Focus",
+        "Reliability",
+        "Evidence",
+        "Traceability",
+        "Detailed inspection"
+      ],
       "type": "hierarchy-sequence"
     },
     {
@@ -383,16 +481,17 @@
       "alt": "Product report showing reliability, evidence, traceability and detailed calculation information",
       "caption": "The Product report follows one path from a scannable result to the evidence and calculation detail behind it.",
       "height": 3027,
-      "src": "/assets/sproutfull/08-localhost-3000-ui-products-1424751-uti.webp",
+      "src": "/assets/sproutfull-review/product-inspection-report.png",
       "type": "image",
       "variant": "trust-overview",
-      "width": 1500
+      "width": 1500,
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
     },
     {
       "alt": "Reliability section showing confidence, lifecycle-stage coverage and data quality",
       "caption": "Reliability makes the basis for confidence explicit: the dominant lifecycle stage, coverage and unresolved data issues.",
       "height": 245,
-      "src": "/media/sproutfull/trust-reliability.png",
+      "src": "/assets/sproutfull-review/reliability-detail.png",
       "type": "image",
       "variant": "trust-detail",
       "width": 748
@@ -401,16 +500,17 @@
       "alt": "Evidence trail connecting the impact category to the hotspot and main contributor",
       "caption": "Evidence explains why the current focus was selected, step by step.",
       "height": 405,
-      "src": "/media/sproutfull/trust-evidence.png",
+      "src": "/assets/sproutfull-review/evidence-detail.png",
       "type": "image",
       "variant": "trust-detail",
-      "width": 730
+      "width": 730,
+      "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
     },
     {
       "alt": "Traceability and detailed inspection controls for verifying the product result",
       "caption": "Traceability and inspection keep the source path and underlying calculation available without competing with the main result.",
       "height": 385,
-      "src": "/media/sproutfull/trust-verification.png",
+      "src": "/assets/sproutfull-review/verification-detail.png",
       "type": "image",
       "variant": "trust-detail",
       "width": 748
@@ -487,11 +587,26 @@
       "label": "Inside the build",
       "title": "The shared contract behind “main contributor”",
       "items": [
-        ["candidate.value != null", "Missing data stays unknown rather than becoming zero."],
-        ["candidate.value > 0", "Only a meaningful positive contribution can lead."],
-        ["value === highestValue", "Equal values remain visible as joint leaders."],
-        ["percentage = value / validTotal", "Each reporting level uses its valid denominator."],
-        ["same cases × 3 routes", "Regression coverage protects Organisation, Location and Product." ]
+        [
+          "candidate.value != null",
+          "Missing data stays unknown rather than becoming zero."
+        ],
+        [
+          "candidate.value > 0",
+          "Only a meaningful positive contribution can lead."
+        ],
+        [
+          "value === highestValue",
+          "Equal values remain visible as joint leaders."
+        ],
+        [
+          "percentage = value / validTotal",
+          "Each reporting level uses its valid denominator."
+        ],
+        [
+          "same cases × 3 routes",
+          "Regression coverage protects Organisation, Location and Product."
+        ]
       ],
       "type": "engineering-evidence"
     },
@@ -577,11 +692,12 @@
     },
     {
       "alt": "Sproutfull Product Book documenting the intent behind the reporting model",
-      "caption": "The Product Book preserves the stakeholder narrative and intent behind the reporting model.",
-      "height": 1874,
-      "src": "/assets/sproutfull/09-localhost-3000-ui-product-book-4.webp",
+      "caption": "Sanitised reconstruction of the Product Book interface showing product purpose, audience and related resources.",
+      "height": 1840,
+      "src": "/assets/sproutfull-review/documentation-intent.png",
       "type": "image",
-      "width": 1500
+      "width": 2500,
+      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
     },
     {
       "text": "Playbook: Rules",
@@ -593,11 +709,12 @@
     },
     {
       "alt": "Sproutfull Playbook documenting reusable product and UX rules",
-      "caption": "The Playbook turns product intent into reusable reporting and transparency rules.",
-      "height": 1874,
-      "src": "/assets/sproutfull/10-localhost-3000-ui-product-book-5.webp",
+      "caption": "Sanitised reconstruction of the Playbook interface showing illustrative guidance for presenting a result and its supporting detail.",
+      "height": 1840,
+      "src": "/assets/sproutfull-review/documentation-guidance.png",
       "type": "image",
-      "width": 1500
+      "width": 2500,
+      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
     },
     {
       "text": "Design system: Patterns",
@@ -609,11 +726,12 @@
     },
     {
       "alt": "Sproutfull Design System documenting reusable reporting interface patterns",
-      "caption": "The design system connects the rules to tokens, components and applied patterns.",
-      "height": 1875,
-      "src": "/assets/sproutfull/11-localhost-3000-ui-product-book-6.webp",
+      "caption": "Sanitised reconstruction of the Design System interface showing a reusable metric summary and disclosure patterns with fictional data.",
+      "height": 1990,
+      "src": "/assets/sproutfull-review/documentation-patterns.png",
       "type": "image",
-      "width": 1500
+      "width": 2500,
+      "imageDisclosure": "* AI-assisted reconstruction of the original material, with confidential information removed."
     },
     {
       "text": "New reporting work could now start from an established product model rather than reopening the same structural questions each time.",
@@ -650,24 +768,27 @@
           "height": 400,
           "label": "Organisation",
           "question": "Where is impact concentrated, and where should we focus?",
-          "src": "/media/sproutfull/final-organisation.png",
-          "width": 720
+          "src": "/assets/sproutfull-review/organisation-final.png",
+          "width": 720,
+          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
         },
         {
           "alt": "Location report tracing the main driver and linked product context",
           "height": 400,
           "label": "Location",
           "question": "What is driving the footprint here?",
-          "src": "/media/sproutfull/final-location.png",
-          "width": 720
+          "src": "/assets/sproutfull-review/location-final.png",
+          "width": 720,
+          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
         },
         {
           "alt": "Product report showing the main contributor and reliability information",
           "height": 400,
           "label": "Product",
           "question": "What is contributing most to this footprint?",
-          "src": "/media/sproutfull/final-product.png",
-          "width": 720
+          "src": "/assets/sproutfull-review/product-final.png",
+          "width": 720,
+          "imageDisclosure": "* AI-assisted edit of the original screenshot. Names and data have been replaced with fictional examples to protect client confidentiality."
         }
       ],
       "type": "report-levels"
@@ -690,7 +811,7 @@
       "type": "p"
     },
     {
-      "text": "One Vreugdenhil sustainability specialist could identify the main priority, understand why it had been selected and follow the evidence into the underlying contributors. They also connected the model to a practical commercial use case: identifying higher-impact products and considering lower-impact alternatives for customers.",
+      "text": "One sustainability specialist could identify the main priority, understand why it had been selected and follow the evidence into the underlying contributors. They also connected the model to a practical commercial use case: identifying higher-impact products and considering lower-impact alternatives for customers.",
       "type": "p"
     },
     {
