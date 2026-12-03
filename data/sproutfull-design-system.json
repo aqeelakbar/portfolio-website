@@ -111,7 +111,7 @@
     },
     {
       "type": "p",
-      "text": "Before establishing the visual foundations, I needed to understand what users were trying to achieve, how the product should behave and which decisions needed to remain consistent across different reporting contexts."
+      "text": "As the visual foundations evolved, I needed to understand what users were trying to achieve, how the product should behave and which decisions needed to remain consistent across different reporting contexts."
     },
     {
       "type": "h3",
@@ -147,7 +147,8 @@
             "Practical, not burdensome",
             "Intelligent but human",
             "Calm confidence",
-            "Structured and fresh"
+            "Structured and fresh",
+            "Product-connected expression"
           ]
         },
         {
@@ -470,7 +471,11 @@
     },
     {
       "type": "p",
-      "text": "At Sproutfull, I developed the design system in code alongside the product. This allowed me to explore visual decisions in the context of actual components, data and interactions."
+      "text": "Given the pace of development at Sproutfull and my responsibility for both design and front-end implementation, I often moved directly from wireframes into code."
+    },
+    {
+      "type": "p",
+      "text": "This allowed me to refine design decisions in the context of actual data, responsive behaviour and interactions, rather than maintaining a separate high-fidelity design for every product change. The design system evolved alongside this process, providing shared foundations and reusable patterns that could be applied directly within the product."
     },
     {
       "type": "p",
@@ -1372,6 +1377,57 @@
     },
     {
       "type": "h3",
+      "text": "Challenging existing design decisions"
+    },
+    {
+      "type": "p",
+      "text": "One of the principles I've placed considerable emphasis on at Sproutfull is transparency. I believe users should understand the information they're presented with, including its limitations."
+    },
+    {
+      "type": "p",
+      "text": "However, usability testing with Vreugdenhil and feedback from our CEO challenged how far we had taken this. While supporting evidence was useful, the amount of information, repeated explanations and competing visual elements made the experience harder to scan."
+    },
+    {
+      "type": "editorial-diagram",
+      "variant": "sequence",
+      "title": "Rethinking transparency",
+      "groups": [
+        {
+          "label": "Research and stakeholder feedback",
+          "items": [
+            "Too much text and repeated explanation.",
+            "Reliability information needed earlier.",
+            "A clearer distinction between the basics and deeper inspection."
+          ]
+        },
+        {
+          "label": "Implementation response",
+          "items": [
+            "Bring relevant results and reliability forward.",
+            "Separate evidence, traceability and detailed inspection.",
+            "Reduce competing visual emphasis and repeated explanations."
+          ]
+        },
+        {
+          "label": "Ongoing refinement",
+          "items": [
+            "Does the user need this information at this point?",
+            "Will it help them move forward?"
+          ]
+        }
+      ],
+      "note": "Synthesis of a June 2026 unmoderated questionnaire with one Vreugdenhil sustainability-team participant, subsequent internal implementation reviews and CEO feedback. No subsequent customer retest is established."
+    },
+    {
+      "type": "p",
+      "text": "The feedback informed changes to the reporting hierarchy, bringing relevant results and reliability information forward while separating evidence, traceability and detailed inspection. These decisions subsequently informed our shared reporting patterns and components."
+    },
+    {
+      "type": "p",
+      "text": "It's an area I want to continue refining. I find myself revisiting a question throughout the design process: does the user need this information at this point, and will it help them move forward? Transparency should empower users to make informed decisions, not become an obstacle in their workflow."
+    },
+    {
+      "type": "h3",
       "text": "An evolving design system"
     },
     {
@@ -1396,11 +1452,19 @@
     },
     {
       "type": "p",
-      "text": "The shared documentation, component previews and implementation guidance provide a foundation for developer enablement. However, making these resources available does not guarantee their use."
+      "text": "At Sproutfull, I was responsible for both product design and front-end implementation. The design system was initially developed around the needs of the product, but its foundations also had value beyond engineering."
     },
     {
       "type": "p",
-      "text": "I'd like to better understand how developers discover existing components, interpret guidance and decide when to introduce something new."
+      "text": "I worked with marketing to incorporate design tokens into their workflow, extending the use of our shared visual language beyond the product interface."
+    },
+    {
+      "type": "p",
+      "text": "The shared documentation, component previews and implementation guidance provide a foundation for developer enablement, but technical consumption is not evidence of adoption across a wider engineering team."
+    },
+    {
+      "type": "p",
+      "text": "This raised an interesting consideration: how can we establish common foundations that support different disciplines without prescribing how each person should work?"
     },
     {
       "type": "h2",
