@@ -200,35 +200,68 @@ function diagramText(tag,text,className){
   return element;
 }
 
+function createEcosystemTerms(items,className){
+  const terms=document.createElement('dl');
+  terms.className=className;
+  for(const item of items){
+    const group=document.createElement('div');
+    group.append(diagramText('dt',item.label),diagramText('dd',item.description));
+    terms.append(group);
+  }
+  return terms;
+}
+
 function createEcosystemDiagram(block){
+  const [foundations,knowledge,environments,judgement]=block.layers;
   const figure=document.createElement('figure');
   figure.className='case-editorial-diagram ds-ecosystem';
   figure.append(diagramText('figcaption',block.title));
-  const layers=document.createElement('ol');
-  layers.className='ds-ecosystem__layers';
-  layers.setAttribute('role','list');
 
-  for(const layer of block.layers){
-    const row=document.createElement('li');
-    row.className='ds-ecosystem__layer ds-ecosystem__layer--'+layer.id;
-    row.append(diagramText('strong',layer.label,'ds-ecosystem__label'));
-    if(layer.description)row.append(diagramText('p',layer.description,'ds-ecosystem__description'));
-    if(layer.items){
-      const terms=document.createElement('dl');
-      terms.className='ds-ecosystem__items';
-      for(const item of layer.items){
-        const group=document.createElement('div');
-        const term=diagramText('dt',item.label);
-        if(item.status)term.append(diagramText('span',item.status,'ds-ecosystem__status'));
-        group.append(term,diagramText('dd',item.description));
-        terms.append(group);
-      }
-      row.append(terms);
+  const architecture=document.createElement('div');
+  architecture.className='ds-ecosystem__architecture';
+  const scope=document.createElement('div');
+  scope.className='ds-ecosystem__scope';
+  scope.append(diagramText('strong',judgement.label),diagramText('p',judgement.description));
+
+  const map=document.createElement('div');
+  map.className='ds-ecosystem__map';
+  map.append(
+    diagramText('strong',foundations.label,'ds-ecosystem__label'),
+    createEcosystemTerms(foundations.items,'ds-ecosystem__foundations')
+  );
+  map.insertAdjacentHTML('beforeend',diagramConnector(foundations.items.length,true));
+  map.append(
+    diagramText('strong',knowledge.label,'ds-ecosystem__knowledge'),
+    diagramText('strong',environments.label,'ds-ecosystem__label ds-ecosystem__label--environments')
+  );
+  map.insertAdjacentHTML('beforeend',diagramConnector(environments.items.length));
+
+  const branches=document.createElement('ul');
+  branches.className='ds-ecosystem__branches';
+  branches.setAttribute('role','list');
+  for(const environment of environments.items){
+    const branch=document.createElement('li');
+    branch.append(
+      diagramText('strong',environment.label),
+      diagramText('span',environment.status,'ds-ecosystem__status'),
+      diagramText('p',environment.description)
+    );
+    if(environment.skills){
+      const skills=environment.skills;
+      const examples=document.createElement('div');
+      examples.className='ds-ecosystem__skills';
+      examples.append(
+        diagramText('strong',skills.label),
+        diagramText('p',skills.description),
+        createEcosystemTerms(skills.items,'ds-ecosystem__skill-list')
+      );
+      branch.append(examples);
     }
-    layers.append(row);
+    branches.append(branch);
   }
-
-  figure.append(layers,diagramText('p',block.note,'ds-ecosystem__note'));
+  map.append(branches);
+  architecture.append(scope,map);
+  figure.append(architecture,diagramText('p',block.note,'ds-ecosystem__note'));
   return figure;
 }
 
@@ -246,8 +279,11 @@ function createEditorialDiagram(block){
     if(description)group.append(diagramText('p',description,'ds-concept-description'));
     if(items.length){
       const list=document.createElement(block.ordered||label==='Workflow'?'ol':'ul');list.setAttribute('role','list');
-      for(const text of items){
-        const item=document.createElement('li');item.textContent=text;list.append(item);
+      for(const entry of items){
+        const item=document.createElement('li');
+        if(typeof entry==='string')item.textContent=entry;
+        else item.append(diagramText('strong',entry.label,'ds-sequence__prompt'),' ',entry.text);
+        list.append(item);
       }
       group.append(list);
     }

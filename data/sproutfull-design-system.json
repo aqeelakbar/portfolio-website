@@ -129,30 +129,29 @@
                   {
                     "label": "AI-assisted working environments",
                     "description": "Shared context and task-specific guidance.",
-                    "status": "Evolving"
-                  }
-                ]
-              },
-              {
-                "id": "skills",
-                "label": "Specialist AI skills and workflows",
-                "description": "Examples within AI-assisted working environments.",
-                "items": [
-                  {
-                    "label": "Engineering",
-                    "description": "Implementation and validation."
-                  },
-                  {
-                    "label": "Sproutfull Social Images",
-                    "description": "Branded social content."
-                  },
-                  {
-                    "label": "PowerPoint",
-                    "description": "Presentation creation."
-                  },
-                  {
-                    "label": "Framer Design Guardian",
-                    "description": "Website review and governance."
+                    "status": "Evolving",
+                    "skills": {
+                      "label": "Specialist AI skills and workflows",
+                      "description": "Examples within AI-assisted working environments.",
+                      "items": [
+                        {
+                          "label": "Engineering",
+                          "description": "Implementation and validation."
+                        },
+                        {
+                          "label": "Sproutfull Social Images",
+                          "description": "Branded social content."
+                        },
+                        {
+                          "label": "PowerPoint",
+                          "description": "Presentation creation."
+                        },
+                        {
+                          "label": "Framer Design Guardian",
+                          "description": "Website review and governance."
+                        }
+                      ]
+                    }
                   }
                 ]
               },
@@ -227,10 +226,22 @@
         {
           "label": "Team workshop",
           "items": [
-            "Should feel: trustworthy, actionable, intelligent and human.",
-            "Should never feel: overly technical, aggressive, unreliable or unnecessarily complex.",
-            "Sounds like: calm, confident, honest and knowledgeable.",
-            "Look like: clean, structured, minimal and fresh."
+            {
+              "label": "Should feel:",
+              "text": "trustworthy, actionable, intelligent and human."
+            },
+            {
+              "label": "Should never feel:",
+              "text": "overly technical, aggressive, unreliable or unnecessarily complex."
+            },
+            {
+              "label": "Sounds like:",
+              "text": "calm, confident, honest and knowledgeable."
+            },
+            {
+              "label": "Look like:",
+              "text": "clean, structured, minimal and fresh."
+            }
           ]
         },
         {
@@ -1555,7 +1566,7 @@
           "label": "Ongoing refinement",
           "items": [
             "Does the user need this information at this point?",
-            "Will it help them move forward?"
+            "Will this information help the user move forward?"
           ]
         }
       ],
@@ -1563,11 +1574,11 @@
     },
     {
       "type": "p",
-      "text": "The feedback informed changes to the reporting hierarchy, bringing relevant results and reliability information forward while separating evidence, traceability and detailed inspection. These decisions subsequently informed our shared reporting patterns and components."
+      "text": "These decisions subsequently informed our shared reporting patterns and components."
     },
     {
       "type": "p",
-      "text": "It's an area I want to continue refining. I find myself revisiting a question throughout the design process: does the user need this information at this point, and will it help them move forward? Transparency should empower users to make informed decisions, not become an obstacle in their workflow."
+      "text": "It's an area I want to continue refining. Transparency should empower users to make informed decisions, not become an obstacle in their workflow."
     },
     {
       "type": "h3",
