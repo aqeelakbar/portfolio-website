@@ -18,12 +18,19 @@ class ReportHierarchyFigure extends HTMLElement {
       const specimen = element('div', '', 'report-wireframe');
       const structure = element('ol', '', 'report-wireframe__areas');
       structure.setAttribute('role', 'list');
-      for (const { label, items } of areas) {
+      for (const { label, items, layout } of areas) {
         const area = element('li');
+        area.dataset.layout = layout;
         const details = element('ul');
         details.setAttribute('role', 'list');
         for (const text of items) details.append(element('li', text));
         area.append(element('strong', label), details);
+        if (layout === 'metrics') {
+          const metrics = element('span', '', 'report-wireframe__metrics');
+          metrics.setAttribute('aria-hidden', 'true');
+          metrics.append(element('span'), element('span'), element('span'));
+          area.append(metrics);
+        }
         structure.append(area);
       }
       specimen.append(element('h4', name), structure, element('p', annotation));

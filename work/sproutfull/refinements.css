@@ -1,3 +1,73 @@
+/* Shared text roles on the environmental reporting page. */
+.case-figure figcaption,
+.report-editorial > figcaption {
+  margin-block-start: 12px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.workflow-comparison,
+.trust-model {
+  overflow-wrap: anywhere;
+}
+
+.workflow-comparison__row p,
+.trust-model__row p {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.trust-model__head {
+  font-size: .75rem;
+}
+
+.evidence-grid--outcomes > div {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.evidence-grid--outcomes strong {
+  margin-block-end: 12px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.evidence-grid--outcomes p {
+  text-wrap: pretty;
+}
+
+.evidence-grid--outcomes:has(+ .evidence-grid--outcomes) {
+  margin-block-end: clamp(20px, 3vw, 36px);
+  border-block-end: 0;
+}
+
+.evidence-grid--outcomes + .evidence-grid--outcomes {
+  border-block-start: 0;
+}
+
+/* Subgrid shares the title row while each item keeps its reading order. */
+@media (min-width: 901px) {
+  @supports (grid-template-rows: subgrid) {
+    .evidence-grid--outcomes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .evidence-grid--outcomes > div {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+      row-gap: 12px;
+    }
+
+    .evidence-grid--outcomes strong,
+    .case-article .evidence-grid--outcomes .case-evidence-qualification {
+      margin-block: 0;
+    }
+  }
+}
+
 sproutfull-report-hierarchy-figure,
 sproutfull-contributor-demo {
   display: block;
@@ -12,14 +82,6 @@ sproutfull-contributor-demo {
 
 .case-article .report-editorial__title {
   margin: 24px 0;
-}
-
-.report-editorial > figcaption {
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: .875rem;
-  line-height: 1.5;
-  text-wrap: pretty;
 }
 
 .report-wireframes {
@@ -56,10 +118,8 @@ sproutfull-contributor-demo {
   grid-row: span 3;
 }
 
-
-.case-article .report-wireframe__areas > li {
+.report-wireframe__areas > li {
   padding: 12px;
-  background: var(--soft);
   border: 1px solid var(--line);
 }
 
@@ -67,21 +127,82 @@ sproutfull-contributor-demo {
   display: block;
   margin-bottom: 5px;
   font-size: .875rem;
+  line-height: 1.4;
 }
 
 .case-article .report-wireframe__areas ul li {
   margin: 0;
-  padding: 5px 0;
+  padding: 6px 0;
   font-size: .875rem;
-  line-height: 1.35;
+  line-height: 1.5;
 }
 
-.report-wireframe__areas ul li + li {
-  border-top: 1px solid var(--line);
+.report-wireframe__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-block-start: 4px;
 }
 
-.report-wireframe:last-child .report-wireframe__areas > li:nth-last-child(-n+2) {
+.report-wireframe__metrics span {
+  block-size: 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.report-wireframe__areas [data-layout="focus"] li:first-child {
+  font-weight: 700;
+}
+
+.report-wireframe__areas [data-layout="focus"] li + li {
+  padding-inline: 8px;
+  background: var(--soft);
+}
+
+.case-article .report-wireframe__areas :is([data-layout="expanded"], [data-layout="progressive"]) li {
+  padding: 8px;
+}
+
+.report-wireframe__areas [data-layout="expanded"] li:first-child {
+  background: var(--soft);
+}
+
+.report-wireframe__areas [data-layout="expanded"] li:first-child::after {
+  content: "";
+  display: block;
+  margin-block-start: 6px;
+  inline-size: 80%;
+  block-size: 18px;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 2px, transparent 2px 6px);
+}
+
+.report-wireframe__areas [data-layout="expanded"] li + li {
+  margin-block-start: 6px;
+  border-block-start: 1px solid var(--line);
+}
+
+.report-wireframe__areas [data-layout="progressive"] li:first-child {
+  background: var(--soft);
   border-inline-start: 3px solid #45698b;
+  font-weight: 700;
+}
+
+.report-wireframe__areas [data-layout="progressive"] li + li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-block-start: 6px;
+  border: 1px solid var(--line);
+}
+
+.report-wireframe__areas [data-layout="progressive"] li + li::before {
+  content: "" / "";
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  transform: translateY(-2px) rotate(45deg);
+  border-inline-end: 1px solid var(--muted);
+  border-block-start: 1px solid var(--muted);
 }
 
 .case-article .report-wireframe > p {

@@ -443,14 +443,16 @@
               "label": "Result",
               "items": [
                 "Headline metrics"
-              ]
+              ],
+              "layout": "metrics"
             },
             {
               "label": "Focus",
               "items": [
                 "Priority and interpretation",
                 "Reliability moved earlier"
-              ]
+              ],
+              "layout": "focus"
             },
             {
               "label": "Supporting investigation",
@@ -458,7 +460,8 @@
                 "Evidence steps exposed together",
                 "Full calculation details",
                 "Linked-product context lower on the page"
-              ]
+              ],
+              "layout": "expanded"
             }
           ],
           "annotation": "Reliability moved closer to the result, but evidence still competed for attention. Linked-product context remained separate from the investigation path."
@@ -470,14 +473,16 @@
               "label": "Result",
               "items": [
                 "Headline metrics"
-              ]
+              ],
+              "layout": "metrics"
             },
             {
               "label": "Focus",
               "items": [
                 "Priority and interpretation",
                 "Reliability in the decision path"
-              ]
+              ],
+              "layout": "focus"
             },
             {
               "label": "Supporting investigation",
@@ -485,7 +490,8 @@
                 "Focused evidence with linked-product context",
                 "Traceability",
                 "Detailed inspection"
-              ]
+              ],
+              "layout": "progressive"
             }
           ],
           "annotation": "Product context became part of the evidence trail. Supporting detail became available progressively."
